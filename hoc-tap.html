@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Ứng dụng học tập Toán 12 KNTT tập 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=STIX+Two+Math&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{--blue:#063a7d;--deep:#04264f;--mid:#0a55a5;--cyan:#57c8ff;--yellow:#ffe45c;--white:#fff;--muted:#cfe6ff;--card:rgba(255,255,255,.10);--card2:rgba(255,255,255,.16);--line:rgba(255,255,255,.28);--green:#1fbf75;--red:#ff5d6c}
+html{scroll-behavior:smooth;background:#063a7d}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white);background:radial-gradient(1100px 600px at 85% -5%,#1b7fd4 0%,transparent 55%),radial-gradient(900px 700px at -10% 30%,#0d6ab8 0%,transparent 50%),linear-gradient(160deg,#0a4d94 0%,var(--blue) 42%,var(--deep) 100%);background-color:#063a7d;min-height:100vh;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(4,38,79,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px;white-space:nowrap}
+.brand span{color:var(--cyan)}
+.topright{margin-left:auto;display:flex;align-items:center;gap:14px}
+.teacher{font-weight:900;letter-spacing:.06em;color:var(--yellow);font-size:15px;text-align:right;white-space:nowrap}
+.music-btn{white-space:nowrap;background:rgba(255,255,255,.14);color:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px}
+.music-btn.on{background:var(--yellow);color:#063a7d;border-color:var(--yellow)}
+.hero{padding:38px 0 10px}
+.hero h1{font-size:clamp(30px,5.4vw,54px);line-height:1.14;margin:0 0 14px;font-weight:900;max-width:900px}
+.hero h1 .hl{color:var(--yellow)}
+.hero p{color:var(--muted);font-size:clamp(15px,2vw,18px);line-height:1.65;max-width:860px;margin:0 0 22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.13);color:#fff;border-radius:14px;padding:12px 22px;font-weight:800;font-size:15px;transition:transform .15s,background .15s}
+.btn:hover{background:rgba(255,255,255,.24)}
+.btn.primary{background:var(--yellow);color:#063a7d;border-color:var(--yellow)}
+.btn.primary:hover{background:#fff0a0}
+.btn.cyan{background:#0e8fd6;border-color:#0e8fd6}
+.btn:disabled{opacity:.55;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center}
+.stat b{display:block;font-size:28px;color:var(--yellow)}
+.stat span{color:var(--muted);font-size:13px}
+.chapter-title{font-size:clamp(19px,2.6vw,25px);font-weight:900;margin:34px 0 6px}
+.chapter-sub{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.lesson-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lesson-card{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;color:#fff;width:100%;transition:background .15s,transform .15s}
+.lesson-card:hover{background:var(--card2);transform:translateY(-2px)}
+.lesson-num{display:inline-block;background:var(--yellow);color:#063a7d;font-weight:900;border-radius:999px;padding:3px 12px;font-size:13px;margin-bottom:10px}
+.lesson-card h3{margin:0 0 8px;font-size:19px;line-height:1.35}
+.lesson-card p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+.lesson-card .go{margin-top:14px;font-weight:800;color:var(--cyan);font-size:14px}
+.exam-banner{margin-top:38px;background:linear-gradient(120deg,rgba(255,228,92,.20),rgba(87,200,255,.18));border:1.5px solid var(--yellow);border-radius:20px;padding:26px}
+.exam-banner h2{margin:0 0 10px;font-size:clamp(21px,3vw,30px)}
+.exam-banner p{color:#eaf4ff;line-height:1.7;margin:0 0 18px;max-width:900px}
+.note{color:var(--yellow);background:rgba(255,228,92,.10);border:1px solid rgba(255,228,92,.55);border-radius:14px;padding:14px 18px;line-height:1.7;margin:16px 0;font-weight:600}
+.note b{color:var(--yellow)}
+.hidden{display:none!important}
+.lesson-head{padding:26px 0 6px}
+.back-btn{background:none;border:none;color:var(--cyan);font-weight:800;padding:8px 0;font-size:15px}
+.lesson-head h2{font-size:clamp(26px,4.4vw,42px);margin:4px 0 8px;line-height:1.2}
+.lesson-head .meta{color:var(--muted);line-height:1.65;margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px;position:sticky;top:61px;z-index:20;background:rgba(4,38,79,.94);padding:10px;border-radius:16px;border:1px solid var(--line)}
+.tab{flex:1 1 auto;border:1px solid var(--line);background:rgba(255,255,255,.10);color:#fff;border-radius:12px;padding:11px 10px;font-weight:800;font-size:14.5px;white-space:nowrap}
+.tab.active{background:var(--yellow);color:#063a7d;border-color:var(--yellow)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;line-height:1.75;font-size:16px}
+.panel h3{margin:22px 0 10px;font-size:20px;color:#fff}
+.panel h3:first-child{margin-top:0}
+.panel p{margin:0 0 12px}
+.panel ul,.panel ol{margin:0 0 14px;padding-left:24px}
+.panel li{margin-bottom:7px}
+.formula{font-family:"STIX Two Math","Times New Roman",serif;font-size:1.14em;background:rgba(3,30,64,.55);border:1px solid rgba(87,200,255,.5);border-radius:14px;padding:14px 18px;margin:12px 0;text-align:center;line-height:1.9;overflow-wrap:break-word}
+.formula.left{text-align:left;white-space:normal}
+.fx{font-family:"STIX Two Math","Times New Roman",serif;font-size:1.08em}
+.frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .14em}
+.frac>span{display:block;padding:0 .32em;line-height:1.25}
+.frac>span:first-child{border-bottom:1.6px solid currentColor}
+sup,sub{font-size:.68em}
+table.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+table.tbl th{background:rgba(87,200,255,.20)}
+.example{background:rgba(3,30,64,.45);border:1px solid rgba(87,200,255,.45);border-radius:16px;padding:20px;margin-bottom:16px}
+.example h4{margin:0 0 10px;color:var(--cyan);font-size:17px}
+.example .sol{border-top:1px dashed var(--line);margin-top:14px;padding-top:14px}
+.example .ans{color:var(--yellow);font-weight:800}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.toolbar .spacer{flex:1}
+.qcard{background:rgba(3,30,64,.45);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.qhead{display:flex;gap:10px;align-items:flex-start;margin-bottom:12px}
+.qnum{background:var(--cyan);color:#04264f;font-weight:900;border-radius:10px;padding:3px 11px;white-space:nowrap;font-size:14px}
+.qtopic{color:var(--muted);font-size:13px;font-weight:700;padding-top:4px}
+.qtext{font-size:16.5px;line-height:1.75;overflow-wrap:break-word}
+.qfig{display:block;margin:14px auto 4px;max-width:100%;height:auto;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.opt{text-align:left;background:rgba(255,255,255,.10);border:1.5px solid var(--line);color:#fff;border-radius:13px;padding:13px 15px;line-height:1.6;font-size:15.5px;overflow-wrap:break-word}
+.opt:hover{background:rgba(255,255,255,.20)}
+.opt.selected{border-color:var(--yellow);background:rgba(255,228,92,.20)}
+.opt.correct{border-color:var(--green);background:rgba(31,191,117,.28)}
+.opt.wrong{border-color:var(--red);background:rgba(255,93,108,.28)}
+.opt .letter{font-weight:900;color:var(--yellow);margin-right:8px}
+.tf-row{display:flex;gap:12px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:13px;padding:13px 15px;margin-top:10px;line-height:1.65}
+.tf-row .stmt{flex:1;overflow-wrap:break-word}
+.tf-btns{display:flex;gap:8px;flex-shrink:0}
+.tf-btn{border:1.5px solid var(--line);background:rgba(255,255,255,.10);color:#fff;border-radius:10px;padding:8px 16px;font-weight:800;min-width:64px}
+.tf-btn.selected{border-color:var(--yellow);background:rgba(255,228,92,.25)}
+.tf-btn.correct{border-color:var(--green);background:rgba(31,191,117,.35)}
+.tf-btn.wrong{border-color:var(--red);background:rgba(255,93,108,.35)}
+.sa-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.sa-input{background:rgba(255,255,255,.12);border:1.5px solid var(--line);color:#fff;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:700;width:220px;max-width:100%}
+.sa-input::placeholder{color:#9fc4e8;font-weight:500}
+.sa-input.correct{border-color:var(--green);background:rgba(31,191,117,.25)}
+.sa-input.wrong{border-color:var(--red);background:rgba(255,93,108,.25)}
+.solution{display:none;margin-top:16px;border-top:1px dashed var(--line);padding-top:14px;line-height:1.75}
+.solution.show{display:block}
+.solution .verdict{font-weight:900;margin-bottom:8px}
+.verdict.ok{color:#5df0a5}.verdict.bad{color:#ff9aa4}
+.solution .final{color:var(--yellow);font-weight:800}
+.sim-wrap{background:rgba(3,30,64,.55);border:1px solid rgba(87,200,255,.5);border-radius:16px;padding:16px}
+.sim-canvas{display:block;width:100%;height:auto;border-radius:12px;background:linear-gradient(180deg,#073763,#04264f)}
+.sim-canvas.drag{cursor:grab;touch-action:none}
+.sim-canvas.drag:active{cursor:grabbing}
+.sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px;margin-top:18px}
+.sim-ctl label{display:flex;justify-content:space-between;font-weight:700;font-size:14.5px;margin-bottom:6px;gap:10px}
+.sim-ctl label output{color:var(--yellow);font-weight:900;white-space:nowrap}
+.sim-ctl input[type=range]{width:100%;accent-color:var(--yellow);height:36px;margin:0}
+.sim-readout{margin-top:16px;background:rgba(255,228,92,.10);border:1px solid rgba(255,228,92,.5);border-radius:13px;padding:14px 18px;line-height:1.75;color:#fff}
+.sim-readout b{color:var(--yellow)}
+.sim-hint{color:var(--muted);font-size:14px;margin-top:10px;line-height:1.6}
+.part-title{font-size:clamp(20px,3vw,26px);font-weight:900;margin:34px 0 4px;color:#fff}
+.part-sub{color:var(--muted);margin:0 0 18px;line-height:1.65}
+.exam-top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+.timer{background:rgba(3,30,64,.6);border:1.5px solid var(--cyan);border-radius:14px;padding:10px 20px;font-weight:900;font-size:20px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.timer.low{border-color:var(--red);color:#ff9aa4}
+.result{display:none;border-radius:18px;padding:24px;margin:22px 0;background:linear-gradient(120deg,rgba(255,228,92,.22),rgba(31,191,117,.20));border:1.5px solid var(--yellow);line-height:1.75}
+.result.show{display:block}
+.result .score{font-size:clamp(30px,5vw,44px);font-weight:900;color:var(--yellow);line-height:1.15}
+footer{color:#9fc4e8;text-align:center;padding:30px 18px 10px;line-height:1.7;font-size:14px}
+.student-chip{display:none;align-items:center;gap:8px;background:rgba(255,228,92,.16);border:1px solid rgba(255,228,92,.6);color:#fff;border-radius:999px;padding:6px 8px 6px 14px;font-weight:700;font-size:13.5px;max-width:100%;min-width:0}
+.student-chip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.student-chip.show{display:inline-flex}
+.student-chip b{color:var(--yellow);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.student-chip button{background:rgba(255,255,255,.16);color:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:700;font-size:12.5px;min-height:30px;white-space:nowrap}
+.gate{position:fixed;inset:0;z-index:200;background:rgba(2,24,52,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px}
+.gate.hidden{display:none}
+.gate-card{width:min(460px,100%);background:linear-gradient(160deg,#0a55a5,#04264f);border:1.5px solid rgba(255,228,92,.65);border-radius:22px;padding:28px 26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.gate-card .gate-teacher{color:var(--yellow);font-weight:900;letter-spacing:.06em;font-size:13px;text-align:right;margin-bottom:6px}
+.gate-card h2{margin:0 0 8px;font-size:26px;line-height:1.3}
+.gate-card p{color:var(--muted);line-height:1.65;margin:0 0 18px}
+.gate-card label{display:block;font-weight:800;margin:14px 0 7px}
+.gate-card input{width:100%;background:rgba(255,255,255,.13);border:1.5px solid var(--line);color:#fff;border-radius:13px;padding:13px 15px;font-size:16.5px;font-weight:600}
+.gate-card input::placeholder{color:#9fc4e8;font-weight:500}
+.gate-card input:focus{outline:2px solid var(--yellow);outline-offset:1px}
+.gate-error{display:none;color:#ffb3ba;font-weight:700;margin-top:12px;line-height:1.5}
+.gate-error.show{display:block}
+.gate-card .btn{width:100%;margin-top:20px;font-size:16.5px;padding:15px}
+.gate-note{font-size:13.5px;color:#9fc4e8;margin-top:14px;line-height:1.6;text-align:center}
+@media(max-width:900px){.lesson-grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+ .wrap{padding:0 13px 48px}.topbar-in{padding:9px 13px;gap:9px}
+ .topbar-in{flex-wrap:wrap;row-gap:2px}
+ .brand{font-size:13px}
+ .topright{gap:9px}
+ .teacher{order:3;flex-basis:100%;text-align:right;font-size:13px;letter-spacing:.04em;padding-bottom:2px}
+ .music-btn{padding:7px 11px;font-size:13px}
+ .lesson-grid{grid-template-columns:1fr}.options{grid-template-columns:1fr}
+ .panel{padding:18px 15px}.qcard{padding:16px 14px}
+ .tabs{top:96px;padding:7px}.tab{font-size:13.5px;padding:10px 6px}
+ .tf-row{flex-direction:column;align-items:stretch}.tf-btns{justify-content:flex-end}
+ .formula{font-size:1.02em;padding:12px 10px}
+}
+</style>
+</head>
+<body>
+<div class="gate" id="studentGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <form class="gate-card" id="studentForm" novalidate>
+    <div class="gate-teacher">NGUYỄN THỊ THUỲ DUNG</div>
+    <h2 id="gateTitle">Chào em đến với ứng dụng học Toán 12</h2>
+    <p>Em nhập đúng họ tên và lớp trước khi học để cô ghi nhận quá trình học tập, điểm luyện tập và điểm đề ôn luyện của em.</p>
+    <label for="studentName">Họ và tên học sinh</label>
+    <input id="studentName" name="studentName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
+    <label for="studentClass">Lớp</label>
+    <input id="studentClass" name="studentClass" type="text" autocomplete="off" placeholder="Ví dụ: 12D7">
+    <div class="gate-error" id="gateError">Em nhập đầy đủ họ tên và lớp nhé.</div>
+    <button class="btn primary" type="submit">Vào học</button>
+    <div class="gate-note">Thông tin chỉ dùng để cô theo dõi việc học của lớp.</div>
+  </form>
+</div>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">TOÁN 12 <span>· KNTT TẬP 2</span></div>
+    <div class="student-chip" id="studentChip"><span>Học sinh: <b id="studentChipText"></b></span><button type="button" id="changeStudentBtn">Đổi học sinh</button></div>
+    <div class="topright">
+      <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♪ Bật nhạc dân ca</button>
+      <div class="teacher">NGUYỄN THỊ THUỲ DUNG</div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section id="homeView">
+    <div class="hero">
+      <h1>Học Toán 12 Kết nối tri thức <span class="hl">Tập 2</span> bằng hình vẽ, mô phỏng và đề luyện đổi số liệu</h1>
+      <p>Đủ 9 bài của ba chương Nguyên hàm – Tích phân, Phương pháp tọa độ trong không gian và Xác suất có điều kiện. Mỗi bài có tóm tắt lý thuyết, ví dụ có lời giải, luyện tập chấm ngay, mô phỏng Canvas 2D có thanh trượt, 3D kéo xoay được và đề ôn tập riêng. Làm lại là đổi thứ tự câu, đổi số liệu và đổi hình minh họa.</p>
+      <div class="hero-actions">
+        <button class="btn primary" type="button" id="startLearnBtn">Bắt đầu học Bài 11</button>
+        <button class="btn cyan" type="button" id="startExamBtn">Làm đề ôn luyện 22 câu</button>
+        <button class="btn" type="button" id="heroMusicBtn">♪ Nghe nhạc dân ca trữ tình</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>9</b><span>bài học đầy đủ</span></div>
+        <div class="stat"><b>3</b><span>chương kiến thức</span></div>
+        <div class="stat"><b>22</b><span>câu đề chuẩn THPT 2025</span></div>
+        <div class="stat"><b>∞</b><span>biến thể khi làm lại</span></div>
+      </div>
+    </div>
+    <div id="lessonHome"></div>
+    <div class="exam-banner">
+      <h2>Đề ôn luyện tổng hợp 22 câu — chuẩn cấu trúc thi tốt nghiệp THPT 2025</h2>
+      <p><b>Phần I:</b> 12 câu trắc nghiệm nhiều phương án lựa chọn (0,25 điểm/câu). <b>Phần II:</b> 4 câu trắc nghiệm đúng – sai, mỗi câu 4 ý (đúng 1/2/3/4 ý được 0,1 / 0,25 / 0,5 / 1 điểm). <b>Phần III:</b> 6 câu trả lời ngắn (0,5 điểm/câu). Tổng điểm 10, thời gian gợi ý 90 phút. Nộp bài xong xem lời giải từng câu; bấm “Làm lại – đề mới” để nhận đề khác hẳn về thứ tự, số liệu và hình vẽ.</p>
+      <button class="btn primary" type="button" id="bannerExamBtn">Vào làm đề 22 câu</button>
+    </div>
+  </section>
+
+  <section id="lessonView" class="hidden">
+    <div class="lesson-head">
+      <button class="back-btn" type="button" id="backHomeBtn">← Về danh sách bài</button>
+      <h2 id="lessonTitle"></h2>
+      <p class="meta" id="lessonMeta"></p>
+    </div>
+    <nav class="tabs" id="lessonTabs" aria-label="Nội dung bài học">
+      <button class="tab active" type="button" data-tab="theory">Lý thuyết</button>
+      <button class="tab" type="button" data-tab="examples">Ví dụ</button>
+      <button class="tab" type="button" data-tab="practice">Luyện tập</button>
+      <button class="tab" type="button" data-tab="sim">Mô phỏng</button>
+      <button class="tab" type="button" data-tab="mini">Đề ôn tập bài</button>
+    </nav>
+    <div class="panel" id="panel-theory"></div>
+    <div class="panel hidden" id="panel-examples"></div>
+    <div class="panel hidden" id="panel-practice"></div>
+    <div class="panel hidden" id="panel-sim"></div>
+    <div class="panel hidden" id="panel-mini"></div>
+  </section>
+
+  <section id="examView" class="hidden">
+    <div class="lesson-head">
+      <button class="back-btn" type="button" id="backHomeBtn2">← Về trang chủ</button>
+      <h2>Đề ôn luyện 22 câu</h2>
+      <p class="meta">Toán 12 (Kết nối tri thức) Tập 2 · Cấu trúc thi tốt nghiệp THPT 2025 · Thang điểm 10</p>
+    </div>
+    <div class="exam-top">
+      <div class="timer" id="examTimer">90:00</div>
+      <button class="btn" type="button" id="examRedoTopBtn">↻ Làm lại – đề mới (đổi câu, đổi số, đổi hình)</button>
+    </div>
+    <div class="note">Lưu ý quan trọng: Phần II mỗi câu có 4 ý a, b, c, d — hãy chọn Đúng hoặc Sai cho từng ý. Phần III chỉ nhập đáp số (dùng dấu phẩy hoặc dấu chấm thập phân đều được), không nhập đơn vị trừ khi đề yêu cầu nhập số phần trăm.</div>
+    <div class="result" id="examResult"></div>
+    <div id="examBody"></div>
+    <div class="toolbar" style="margin-top:26px">
+      <button class="btn primary" type="button" id="examSubmitBtn" style="font-size:17px;padding:15px 34px">Nộp bài và xem lời giải</button>
+      <button class="btn" type="button" id="examRedoBtn">↻ Làm lại – đề mới</button>
+    </div>
+    <div class="result" id="examResultBottom"></div>
+  </section>
+</main>
+<footer>Ứng dụng học tập Toán 12 — Kết nối tri thức với cuộc sống, Tập 2 · Chương IV, V, VI<br>Nhạc nền là giai điệu ngũ cung trữ tình do ứng dụng tự tổng hợp, không dùng bản ghi có bản quyền.</footer>
+<script>
+"use strict";
+/* ---------- Theo dõi học tập (Google Sheets qua Apps Script) ----------
+   Giáo viên dán link ứng dụng web kết thúc bằng /exec vào GAS_URL bên dưới
+   sau khi triển khai Code.gs. Để trống thì ứng dụng vẫn chạy bình thường,
+   chỉ không gửi dữ liệu học tập về bảng tính. */
+var GAS_URL = "";
+var studentInfo = {name:"", className:""};
+var sessionStartedAt = Date.now();
+function loadStudentInfo(){
+  try{
+    var raw = localStorage.getItem("toan12-kntt-hoc-sinh");
+    if(raw){
+      var saved = JSON.parse(raw);
+      if(saved && saved.name && saved.className) studentInfo = saved;
+    }
+  }catch(e){}
+}
+function saveStudentInfo(){
+  try{ localStorage.setItem("toan12-kntt-hoc-sinh", JSON.stringify(studentInfo)); }catch(e){}
+}
+function updateStudentChip(){
+  var chip = document.getElementById("studentChip");
+  var text = document.getElementById("studentChipText");
+  if(studentInfo.name && studentInfo.className){
+    text.textContent = studentInfo.name + " · " + studentInfo.className;
+    chip.classList.add("show");
+  }else{
+    chip.classList.remove("show");
+  }
+}
+function showStudentGate(){
+  document.getElementById("studentName").value = studentInfo.name || "";
+  document.getElementById("studentClass").value = studentInfo.className || "12D7";
+  document.getElementById("gateError").classList.remove("show");
+  document.getElementById("studentGate").classList.remove("hidden");
+  setTimeout(function(){ document.getElementById("studentName").focus(); }, 60);
+}
+function hideStudentGate(){
+  document.getElementById("studentGate").classList.add("hidden");
+}
+function logLearningEvent(activity, lesson, score, durationSeconds, detail){
+  if(!GAS_URL || !studentInfo.name || !studentInfo.className) return;
+  var payload = {
+    hoTen: studentInfo.name,
+    lop: studentInfo.className,
+    hoatDong: activity || "",
+    bai: lesson || "",
+    diem: (score === null || score === undefined) ? "" : score,
+    thoiGianHocGiay: (durationSeconds === null || durationSeconds === undefined) ? "" : Math.round(durationSeconds),
+    chiTiet: detail || "",
+    thoiDiem: new Date().toISOString()
+  };
+  try{
+    fetch(GAS_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function(){});
+  }catch(e){}
+}
+function initStudentGate(){
+  loadStudentInfo();
+  updateStudentChip();
+  document.getElementById("studentForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var name = document.getElementById("studentName").value.trim().replace(/\s+/g, " ");
+    var className = document.getElementById("studentClass").value.trim().replace(/\s+/g, " ");
+    if(!name || !className){
+      document.getElementById("gateError").classList.add("show");
+      return;
+    }
+    studentInfo = {name:name, className:className};
+    saveStudentInfo();
+    updateStudentChip();
+    hideStudentGate();
+    sessionStartedAt = Date.now();
+    logLearningEvent("Vào ứng dụng học tập", "Trang chủ", "", 0, "Bắt đầu phiên học");
+  });
+  document.getElementById("changeStudentBtn").addEventListener("click", showStudentGate);
+  if(studentInfo.name && studentInfo.className){
+    hideStudentGate();
+    logLearningEvent("Vào ứng dụng học tập", "Trang chủ", "", 0, "Mở lại ứng dụng");
+  }else{
+    showStudentGate();
+  }
+}
+/* ---------- Tiện ích ---------- */
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+function shuffle(arr){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(n){if(n===null||n===undefined||isNaN(n))return "?";var r=Math.round(n*10000)/10000;var s=String(r);return s.replace("-", "−").replace(".", ",");}
+function sgn(n){return n<0?"− "+fmt(-n):"+ "+fmt(n);}
+function fr(a,b){return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>';}
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=a%b;a=b;b=t;}return a||1;}
+function fracStr(a,b){if(b<0){a=-a;b=-b;}var g=gcd(a,b);a/=g;b/=g;if(b===1)return fmt(a);return (a<0?"−":"")+fr(Math.abs(a),b);}
+function poly(terms){ /* terms: [[coef, suffix],...] */
+  var out="";
+  terms.forEach(function(t,i){
+    var c=t[0],suf=t[1]||"";
+    if(c===0)return;
+    var abs=Math.abs(c);
+    var coefStr=(abs===1&&suf!=="")?"":fmt(abs);
+    var piece=coefStr+suf;
+    if(out===""){out=(c<0?"−":"")+piece;}
+    else{out+=(c<0?" − ":" + ")+piece;}
+  });
+  return out===""?"0":out;
+}
+function pt(x,y,z){return "("+fmt(x)+"; "+fmt(y)+"; "+fmt(z)+")";}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* ---------- Dữ liệu 9 bài ---------- */
+var CHAPTERS=[
+ {name:"Chương IV · Nguyên hàm và tích phân",sub:"Từ bài toán ngược của đạo hàm đến diện tích, thể tích và quãng đường.",lessons:[11,12,13]},
+ {name:"Chương V · Phương pháp tọa độ trong không gian",sub:"Mặt phẳng, đường thẳng, góc và mặt cầu trong hệ trục Oxyz.",lessons:[14,15,16,17]},
+ {name:"Chương VI · Xác suất có điều kiện",sub:"Sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes.",lessons:[18,19]}
+];
+var LESSONS={
+11:{title:"Nguyên hàm",desc:"Định nghĩa, bảng nguyên hàm cơ bản, tính chất, đổi biến số và nguyên hàm từng phần.",
+ theory:`<h3>1. Định nghĩa</h3>
+ <p>Hàm số <span class="fx">F(x)</span> được gọi là một <b>nguyên hàm</b> của <span class="fx">f(x)</span> trên khoảng <span class="fx">K</span> nếu <span class="fx">F′(x) = f(x)</span> với mọi <span class="fx">x ∈ K</span>. Họ tất cả các nguyên hàm của <span class="fx">f</span> là:</p>
+ <div class="formula">∫ f(x) dx = F(x) + C &nbsp;(C là hằng số tùy ý)</div>
+ <p>Muốn kiểm tra một nguyên hàm, chỉ cần <b>đạo hàm ngược lại</b>: kết quả phải bằng đúng hàm dưới dấu tích phân.</p>
+ <h3>2. Bảng nguyên hàm cơ bản</h3>
+ <table class="tbl"><tr><th>Hàm số</th><th>Nguyên hàm</th><th>Hàm số</th><th>Nguyên hàm</th></tr>
+ <tr><td class="fx">x<sup>α</sup> (α ≠ −1)</td><td class="fx">${fr("x<sup>α+1</sup>","α+1")} + C</td><td class="fx">sin x</td><td class="fx">−cos x + C</td></tr>
+ <tr><td class="fx">${fr("1","x")}</td><td class="fx">ln|x| + C</td><td class="fx">cos x</td><td class="fx">sin x + C</td></tr>
+ <tr><td class="fx">e<sup>x</sup></td><td class="fx">e<sup>x</sup> + C</td><td class="fx">${fr("1","cos²x")}</td><td class="fx">tan x + C</td></tr>
+ <tr><td class="fx">a<sup>x</sup> (0&lt;a≠1)</td><td class="fx">${fr("a<sup>x</sup>","ln a")} + C</td><td class="fx">${fr("1","sin²x")}</td><td class="fx">−cot x + C</td></tr></table>
+ <div class="formula left">Nguyên hàm hàm hợp: &nbsp; ∫ f(ax+b) dx = ${fr("1","a")} F(ax+b) + C &nbsp;(a ≠ 0), &nbsp; trong đó F là một nguyên hàm của f.</div>
+ <h3>3. Tính chất và hai phương pháp chính</h3>
+ <div class="formula">∫ [f(x) ± g(x)] dx = ∫ f(x) dx ± ∫ g(x) dx, &nbsp;&nbsp; ∫ k·f(x) dx = k ∫ f(x) dx</div>
+ <ul><li><b>Đổi biến số:</b> đặt <span class="fx">t = u(x)</span> thì <span class="fx">dt = u′(x) dx</span>; dùng khi biểu thức chứa một hàm hợp cùng đạo hàm của hàm trong.</li>
+ <li><b>Nguyên hàm từng phần:</b> <span class="fx">∫ u dv = uv − ∫ v du</span>; dùng cho tích của đa thức với <span class="fx">e<sup>x</sup>, sin x, cos x</span> (đặt u là đa thức) hoặc chứa <span class="fx">ln x</span> (đặt u = ln x).</li>
+ <li><b>Tìm hằng số C:</b> nếu biết <span class="fx">F(x₀) = y₀</span>, thay vào <span class="fx">F(x) = … + C</span> để giải ra C.</li></ul>
+ <div class="note">Lưu ý quan trọng: nguyên hàm của ${fr("1","x")} là ln|x| + C (có dấu giá trị tuyệt đối); kết quả nguyên hàm không xác định luôn phải có “+ C”. Khi lấy nguyên hàm của x<sup>α</sup> phải tăng số mũ lên 1 rồi chia cho số mũ mới — quên chia là lỗi hay gặp nhất.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Nguyên hàm đa thức và lượng giác",body:`<p>Tìm <span class="fx">∫ (3x² − 2x + 5 + 4cos x) dx</span>.</p>`,sol:`<p>Áp dụng tính chất tuyến tính và bảng nguyên hàm:</p><div class="formula">∫ (3x² − 2x + 5 + 4cos x) dx = x³ − x² + 5x + 4sin x + C</div><p>Kiểm tra lại bằng đạo hàm: <span class="fx">(x³ − x² + 5x + 4sin x)′ = 3x² − 2x + 5 + 4cos x</span> ✓</p><p class="ans">Đáp số: x³ − x² + 5x + 4sin x + C.</p>`},
+  {title:"Ví dụ 2 · Nguyên hàm từng phần và tìm C",body:`<p>a) Tính <span class="fx">∫ x·e<sup>x</sup> dx</span>. &nbsp; b) Tìm nguyên hàm F của <span class="fx">f(x) = 2x + 1</span> biết <span class="fx">F(0) = 3</span>.</p>`,sol:`<p>a) Đặt <span class="fx">u = x, dv = e<sup>x</sup>dx</span> ⇒ <span class="fx">du = dx, v = e<sup>x</sup></span>. Vậy <span class="fx">∫ x e<sup>x</sup> dx = x e<sup>x</sup> − ∫ e<sup>x</sup> dx = (x − 1)e<sup>x</sup> + C</span>.</p><p>b) <span class="fx">F(x) = x² + x + C</span>; <span class="fx">F(0) = C = 3</span>.</p><p class="ans">Đáp số: a) (x − 1)e<sup>x</sup> + C; &nbsp; b) F(x) = x² + x + 3.</p>`}]},
+12:{title:"Tích phân",desc:"Định nghĩa qua công thức Newton–Leibniz, tính chất, đổi biến và tích phân từng phần.",
+ theory:`<h3>1. Định nghĩa — công thức Newton–Leibniz</h3>
+ <p>Nếu <span class="fx">F</span> là một nguyên hàm của <span class="fx">f</span> liên tục trên <span class="fx">[a; b]</span> thì:</p>
+ <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = F(x) |<sub>a</sub><sup>b</sup> = F(b) − F(a)</div>
+ <p>Kết quả là một <b>số</b> (không còn hằng số C, không còn biến x). Về hình học, với <span class="fx">f(x) ≥ 0</span> trên <span class="fx">[a; b]</span>, tích phân bằng diện tích hình thang cong giới hạn bởi đồ thị, trục Ox và hai đường thẳng <span class="fx">x = a, x = b</span>.</p>
+ <h3>2. Tính chất</h3>
+ <div class="formula left">∫<sub>a</sub><sup>a</sup> f = 0; &nbsp; ∫<sub>a</sub><sup>b</sup> f = −∫<sub>b</sub><sup>a</sup> f; &nbsp; ∫<sub>a</sub><sup>b</sup> f + ∫<sub>b</sub><sup>c</sup> f = ∫<sub>a</sub><sup>c</sup> f; &nbsp; ∫<sub>a</sub><sup>b</sup> [f ± g] = ∫<sub>a</sub><sup>b</sup> f ± ∫<sub>a</sub><sup>b</sup> g; &nbsp; ∫<sub>a</sub><sup>b</sup> k·f = k∫<sub>a</sub><sup>b</sup> f</div>
+ <h3>3. Phương pháp tính</h3>
+ <ul><li><b>Đổi biến số:</b> đặt <span class="fx">t = u(x)</span> thì phải <b>đổi cả cận</b>: <span class="fx">x = a ⇒ t = u(a)</span>, <span class="fx">x = b ⇒ t = u(b)</span>.</li>
+ <li><b>Tích phân từng phần:</b> <span class="fx">∫<sub>a</sub><sup>b</sup> u dv = uv |<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du</span>.</li>
+ <li>Hàm chẵn trên <span class="fx">[−a; a]</span>: <span class="fx">∫<sub>−a</sub><sup>a</sup> f = 2∫<sub>0</sub><sup>a</sup> f</span>; hàm lẻ: tích phân bằng 0.</li></ul>
+ <div class="note">Lưu ý quan trọng: đổi biến mà quên đổi cận là lỗi sai kinh điển. Tích phân có thể âm (khi đồ thị nằm dưới trục Ox) — đó là “diện tích có dấu”, khác với diện tích hình học luôn dương ở Bài 13.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Tính trực tiếp",body:`<p>Tính <span class="fx">I = ∫<sub>0</sub><sup>2</sup> (3x² − 2x + 1) dx</span>.</p>`,sol:`<div class="formula">I = (x³ − x² + x) |<sub>0</sub><sup>2</sup> = (8 − 4 + 2) − 0 = 6</div><p class="ans">Đáp số: I = 6.</p>`},
+  {title:"Ví dụ 2 · Tích phân từng phần",body:`<p>Tính <span class="fx">I = ∫<sub>0</sub><sup>1</sup> x·e<sup>x</sup> dx</span>.</p>`,sol:`<p>Đặt <span class="fx">u = x, dv = e<sup>x</sup>dx</span>: <span class="fx">I = x e<sup>x</sup> |<sub>0</sub><sup>1</sup> − ∫<sub>0</sub><sup>1</sup> e<sup>x</sup> dx = e − (e − 1) = 1</span>.</p><p class="ans">Đáp số: I = 1.</p>`}]},
+13:{title:"Ứng dụng hình học của tích phân",desc:"Diện tích hình phẳng, thể tích khối tròn xoay và quãng đường chuyển động.",
+ theory:`<h3>1. Diện tích hình phẳng</h3>
+ <div class="formula">S = ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx</div>
+ <p>là diện tích miền giới hạn bởi hai đồ thị <span class="fx">y = f(x), y = g(x)</span> và hai đường thẳng <span class="fx">x = a, x = b</span>. Trường hợp riêng với trục Ox (<span class="fx">g(x) = 0</span>): <span class="fx">S = ∫<sub>a</sub><sup>b</sup> |f(x)| dx</span>.</p>
+ <ul><li>Nếu đề không cho <span class="fx">a, b</span>: giải phương trình <span class="fx">f(x) = g(x)</span> tìm hoành độ giao điểm làm cận.</li>
+ <li>Phá dấu giá trị tuyệt đối bằng cách xét dấu <span class="fx">f(x) − g(x)</span> trên từng khoảng; đồ thị nằm trên trừ đồ thị nằm dưới.</li></ul>
+ <h3>2. Thể tích khối tròn xoay</h3>
+ <div class="formula">Quay quanh Ox: &nbsp; V = π ∫<sub>a</sub><sup>b</sup> [f(x)]² dx &nbsp;&nbsp;|&nbsp;&nbsp; Giữa hai đồ thị: &nbsp; V = π ∫<sub>a</sub><sup>b</sup> |[f(x)]² − [g(x)]²| dx</div>
+ <h3>3. Quãng đường</h3>
+ <p>Vật chuyển động với vận tốc <span class="fx">v(t)</span> từ <span class="fx">t = a</span> đến <span class="fx">t = b</span>: quãng đường <span class="fx">s = ∫<sub>a</sub><sup>b</sup> |v(t)| dt</span>; độ dịch chuyển là <span class="fx">∫<sub>a</sub><sup>b</sup> v(t) dt</span> (không có dấu giá trị tuyệt đối).</p>
+ <div class="note">Lưu ý quan trọng: diện tích và thể tích luôn không âm — thiếu dấu giá trị tuyệt đối khi đồ thị cắt trục Ox (hoặc hai đồ thị cắt nhau trong khoảng) sẽ cho kết quả sai, thậm chí âm. Thể tích phải bình phương hàm số rồi nhân π, đừng nhầm với công thức diện tích.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Diện tích giữa hai đồ thị",body:`<p>Tính diện tích hình phẳng giới hạn bởi <span class="fx">y = x²</span> và <span class="fx">y = 2x</span>.</p>`,sol:`<p>Giao điểm: <span class="fx">x² = 2x ⇔ x = 0</span> hoặc <span class="fx">x = 2</span>. Trên <span class="fx">[0; 2]</span>, <span class="fx">2x ≥ x²</span> nên:</p><div class="formula">S = ∫<sub>0</sub><sup>2</sup> (2x − x²) dx = (x² − ${fr("x³","3")}) |<sub>0</sub><sup>2</sup> = 4 − ${fr("8","3")} = ${fr("4","3")}</div><p class="ans">Đáp số: S = 4/3 (đơn vị diện tích).</p>`},
+  {title:"Ví dụ 2 · Thể tích khối tròn xoay",body:`<p>Hình phẳng giới hạn bởi <span class="fx">y = √x</span>, trục Ox, <span class="fx">x = 0, x = 4</span> quay quanh Ox. Tính thể tích khối tròn xoay tạo thành.</p>`,sol:`<div class="formula">V = π ∫<sub>0</sub><sup>4</sup> (√x)² dx = π ∫<sub>0</sub><sup>4</sup> x dx = π·${fr("x²","2")} |<sub>0</sub><sup>4</sup> = 8π</div><p class="ans">Đáp số: V = 8π (đơn vị thể tích).</p>`}]},
+14:{title:"Phương trình mặt phẳng",desc:"Vectơ pháp tuyến, phương trình tổng quát, khoảng cách từ điểm đến mặt phẳng.",
+ theory:`<h3>1. Vectơ pháp tuyến và phương trình tổng quát</h3>
+ <p>Vectơ <span class="fx">n⃗ ≠ 0⃗</span> vuông góc với mặt phẳng <span class="fx">(P)</span> gọi là <b>vectơ pháp tuyến</b> (VTPT) của <span class="fx">(P)</span>. Mặt phẳng qua <span class="fx">M₀(x₀; y₀; z₀)</span> có VTPT <span class="fx">n⃗ = (a; b; c)</span>:</p>
+ <div class="formula">a(x − x₀) + b(y − y₀) + c(z − z₀) = 0 &nbsp;⇔&nbsp; ax + by + cz + d = 0 &nbsp;(a² + b² + c² &gt; 0)</div>
+ <p>Đọc ngược: mặt phẳng <span class="fx">ax + by + cz + d = 0</span> có một VTPT là <span class="fx">n⃗ = (a; b; c)</span> — chính là các hệ số của x, y, z.</p>
+ <h3>2. Cách tìm VTPT</h3>
+ <ul><li>Qua ba điểm A, B, C không thẳng hàng: <span class="fx">n⃗ = [AB⃗, AC⃗]</span> (tích có hướng).</li>
+ <li>Song song với mặt phẳng đã biết: dùng chung VTPT. Vuông góc với đường thẳng d: VTPT là vectơ chỉ phương của d.</li>
+ <li>Mặt phẳng tọa độ: <span class="fx">(Oxy): z = 0</span>, <span class="fx">(Oxz): y = 0</span>, <span class="fx">(Oyz): x = 0</span>.</li></ul>
+ <h3>3. Khoảng cách và vị trí tương đối</h3>
+ <div class="formula">d(M, (P)) = ${fr("|ax<sub>M</sub> + by<sub>M</sub> + cz<sub>M</sub> + d|","√(a² + b² + c²)")}</div>
+ <ul><li>Hai mặt phẳng song song/trùng nhau khi VTPT tỉ lệ; vuông góc khi <span class="fx">n⃗₁·n⃗₂ = 0</span>.</li>
+ <li>Điểm thuộc mặt phẳng khi tọa độ thỏa mãn phương trình.</li></ul>
+ <div class="note">Lưu ý quan trọng: VTPT nhân với bất kì số k ≠ 0 nào cũng vẫn là VTPT, nên một mặt phẳng có vô số phương trình — khi so sánh hai phương án hãy kiểm tra tính tỉ lệ của cả bốn hệ số a, b, c, d. Khoảng cách luôn có dấu giá trị tuyệt đối ở tử số.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Viết phương trình mặt phẳng",body:`<p>Viết phương trình mặt phẳng qua <span class="fx">A(1; 2; 3)</span> có VTPT <span class="fx">n⃗ = (2; −1; 3)</span>.</p>`,sol:`<div class="formula">2(x − 1) − 1(y − 2) + 3(z − 3) = 0 ⇔ 2x − y + 3z − 9 = 0</div><p>Thử lại điểm A: <span class="fx">2 − 2 + 9 − 9 = 0</span> ✓</p><p class="ans">Đáp số: 2x − y + 3z − 9 = 0.</p>`},
+  {title:"Ví dụ 2 · Khoảng cách điểm – mặt phẳng",body:`<p>Tính khoảng cách từ <span class="fx">M(1; 0; 1)</span> đến <span class="fx">(P): x + 2y + 2z − 6 = 0</span>.</p>`,sol:`<div class="formula">d(M,(P)) = ${fr("|1 + 0 + 2 − 6|","√(1 + 4 + 4)")} = ${fr("3","3")} = 1</div><p class="ans">Đáp số: d = 1.</p>`}]},
+15:{title:"Phương trình đường thẳng trong không gian",desc:"Vectơ chỉ phương, phương trình tham số, chính tắc và vị trí tương đối.",
+ theory:`<h3>1. Vectơ chỉ phương và phương trình tham số</h3>
+ <p>Vectơ <span class="fx">u⃗ ≠ 0⃗</span> có giá song song hoặc trùng với đường thẳng d gọi là <b>vectơ chỉ phương</b> (VTCP). Đường thẳng qua <span class="fx">M₀(x₀; y₀; z₀)</span> có VTCP <span class="fx">u⃗ = (a; b; c)</span>:</p>
+ <div class="formula">x = x₀ + at, &nbsp; y = y₀ + bt, &nbsp; z = z₀ + ct &nbsp;&nbsp;(t ∈ ℝ)</div>
+ <p>Điểm thuộc đường thẳng ứng với một giá trị t cụ thể: <span class="fx">M(x₀+at; y₀+bt; z₀+ct)</span>.</p>
+ <h3>2. Phương trình chính tắc</h3>
+ <div class="formula">${fr("x − x₀","a")} = ${fr("y − y₀","b")} = ${fr("z − z₀","c")} &nbsp;&nbsp;(khi a, b, c đều khác 0)</div>
+ <ul><li>Qua hai điểm A, B: VTCP là <span class="fx">u⃗ = AB⃗</span>.</li>
+ <li>Song song với đường thẳng đã biết: dùng chung VTCP. Vuông góc với mặt phẳng (P): VTCP là VTPT của (P).</li>
+ <li>Là giao tuyến của hai mặt phẳng: <span class="fx">u⃗ = [n⃗₁, n⃗₂]</span>.</li></ul>
+ <h3>3. Vị trí tương đối và khoảng cách</h3>
+ <ul><li>Hai đường thẳng song song/trùng nhau khi VTCP tỉ lệ (kèm kiểm tra điểm chung); cắt nhau khi hệ phương trình tham số có nghiệm; còn lại là chéo nhau.</li>
+ <li>Đường thẳng song song mặt phẳng khi <span class="fx">u⃗·n⃗ = 0</span> và điểm của đường thẳng không thuộc mặt phẳng; vuông góc mặt phẳng khi <span class="fx">u⃗</span> tỉ lệ <span class="fx">n⃗</span>.</li></ul>
+ <div class="formula">d(M, d) = ${fr("|[u⃗, M₀M⃗]|","|u⃗|")} &nbsp;(M₀ là điểm thuộc d)</div>
+ <div class="note">Lưu ý quan trọng: trong phương trình tham số, hệ số của t là tọa độ VTCP, số hạng tự do là tọa độ điểm đi qua — tráo hai vai trò này là lỗi phổ biến nhất. Phương trình chính tắc chỉ viết được khi cả ba thành phần của VTCP đều khác 0.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Viết phương trình tham số",body:`<p>Viết phương trình tham số của đường thẳng qua <span class="fx">A(1; 2; 3)</span> có VTCP <span class="fx">u⃗ = (2; −1; 4)</span>. Tìm điểm ứng với <span class="fx">t = 2</span>.</p>`,sol:`<div class="formula">x = 1 + 2t, &nbsp; y = 2 − t, &nbsp; z = 3 + 4t</div><p>Với <span class="fx">t = 2</span>: <span class="fx">x = 5, y = 0, z = 11</span>.</p><p class="ans">Đáp số: điểm (5; 0; 11).</p>`},
+  {title:"Ví dụ 2 · Đường thẳng qua hai điểm",body:`<p>Viết phương trình chính tắc của đường thẳng qua <span class="fx">A(1; 0; 2)</span> và <span class="fx">B(3; 2; 6)</span>.</p>`,sol:`<p>VTCP <span class="fx">u⃗ = AB⃗ = (2; 2; 4)</span>, rút gọn thành <span class="fx">(1; 1; 2)</span>:</p><div class="formula">${fr("x − 1","1")} = ${fr("y","1")} = ${fr("z − 2","2")}</div><p class="ans">Đáp số: (x−1)/1 = y/1 = (z−2)/2.</p>`}]},
+16:{title:"Công thức tính góc trong không gian",desc:"Góc giữa hai đường thẳng, hai mặt phẳng, đường thẳng và mặt phẳng.",
+ theory:`<p>Nguyên tắc chung: góc trong không gian luôn lấy <b>góc nhọn</b> (từ 0° đến 90°), nên các công thức cos đều có dấu giá trị tuyệt đối ở tử số.</p>
+ <h3>1. Góc giữa hai đường thẳng</h3>
+ <div class="formula">cos(d₁, d₂) = ${fr("|u⃗₁·u⃗₂|","|u⃗₁|·|u⃗₂|")} &nbsp;(u⃗₁, u⃗₂ là hai VTCP)</div>
+ <h3>2. Góc giữa hai mặt phẳng</h3>
+ <div class="formula">cos((P₁), (P₂)) = ${fr("|n⃗₁·n⃗₂|","|n⃗₁|·|n⃗₂|")} &nbsp;(n⃗₁, n⃗₂ là hai VTPT)</div>
+ <h3>3. Góc giữa đường thẳng và mặt phẳng</h3>
+ <p>Là góc giữa đường thẳng và hình chiếu của nó lên mặt phẳng; là góc phụ với góc giữa VTCP và VTPT nên dùng <b>sin</b>:</p>
+ <div class="formula">sin(d, (P)) = ${fr("|u⃗·n⃗|","|u⃗|·|n⃗|")} &nbsp;(u⃗ là VTCP của d, n⃗ là VTPT của (P))</div>
+ <ul><li><span class="fx">u⃗₁·u⃗₂ = 0</span> ⇒ hai đường thẳng vuông góc; <span class="fx">n⃗₁·n⃗₂ = 0</span> ⇒ hai mặt phẳng vuông góc.</li>
+ <li><span class="fx">u⃗·n⃗ = 0</span> ⇒ đường thẳng song song hoặc nằm trong mặt phẳng (góc 0°).</li>
+ <li><span class="fx">u⃗</span> tỉ lệ <span class="fx">n⃗</span> ⇒ đường thẳng vuông góc mặt phẳng (góc 90°).</li></ul>
+ <div class="note">Lưu ý quan trọng: góc đường thẳng – mặt phẳng dùng sin, hai loại góc còn lại dùng cos. Quên dấu giá trị tuyệt đối có thể cho cos âm và góc tù — không đúng quy ước góc trong không gian.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Góc giữa hai đường thẳng",body:`<p>Hai đường thẳng có VTCP <span class="fx">u⃗₁ = (1; 0; 0)</span> và <span class="fx">u⃗₂ = (1; 1; 0)</span>. Tính góc giữa chúng.</p>`,sol:`<div class="formula">cos φ = ${fr("|1·1 + 0 + 0|","1·√2")} = ${fr("1","√2")} ⇒ φ = 45°</div><p class="ans">Đáp số: 45°.</p>`},
+  {title:"Ví dụ 2 · Góc đường thẳng – mặt phẳng",body:`<p>Đường thẳng d có VTCP <span class="fx">u⃗ = (1; 2; 2)</span>, mặt phẳng (P) có VTPT <span class="fx">n⃗ = (0; 0; 1)</span>. Tính sin của góc giữa d và (P).</p>`,sol:`<div class="formula">sin φ = ${fr("|1·0 + 2·0 + 2·1|","√(1+4+4)·1")} = ${fr("2","3")} ⇒ φ ≈ 41,8°</div><p class="ans">Đáp số: sin φ = 2/3, φ ≈ 41,8°.</p>`}]},
+17:{title:"Phương trình mặt cầu",desc:"Tâm, bán kính, dạng khai triển và vị trí tương đối với điểm, mặt phẳng.",
+ theory:`<h3>1. Phương trình mặt cầu</h3>
+ <p>Mặt cầu tâm <span class="fx">I(a; b; c)</span>, bán kính <span class="fx">R &gt; 0</span>:</p>
+ <div class="formula">(x − a)² + (y − b)² + (z − c)² = R²</div>
+ <p>Khai triển được dạng tổng quát:</p>
+ <div class="formula">x² + y² + z² − 2ax − 2by − 2cz + d = 0, &nbsp; với R = √(a² + b² + c² − d)</div>
+ <p>Điều kiện để phương trình trên là phương trình mặt cầu: <span class="fx">a² + b² + c² − d &gt; 0</span>. Đọc tâm: lấy <b>một nửa hệ số của x, y, z rồi đổi dấu</b>.</p>
+ <h3>2. Vị trí tương đối</h3>
+ <ul><li>Điểm M: <span class="fx">IM &lt; R</span> nằm trong; <span class="fx">IM = R</span> nằm trên; <span class="fx">IM &gt; R</span> nằm ngoài mặt cầu.</li>
+ <li>Mặt phẳng (P) với <span class="fx">h = d(I, (P))</span>: <span class="fx">h &gt; R</span> không cắt; <span class="fx">h = R</span> tiếp xúc (mặt phẳng tiếp diện); <span class="fx">h &lt; R</span> cắt theo đường tròn bán kính <span class="fx">r = √(R² − h²)</span>.</li>
+ <li>Mặt cầu qua điểm A với tâm I: <span class="fx">R = IA</span>. Mặt cầu đường kính AB: tâm là trung điểm AB, <span class="fx">R = AB/2</span>.</li></ul>
+ <div class="note">Lưu ý quan trọng: vế phải của dạng chính tắc là R² chứ không phải R — thấy “= 16” thì bán kính là 4. Khi đọc tâm từ dạng khai triển phải đổi dấu: hệ số của x là −2a nên a bằng trừ một nửa hệ số đó.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Viết phương trình mặt cầu",body:`<p>Viết phương trình mặt cầu tâm <span class="fx">I(1; −2; 3)</span>, bán kính <span class="fx">R = 4</span>.</p>`,sol:`<div class="formula">(x − 1)² + (y + 2)² + (z − 3)² = 16</div><p class="ans">Đáp số: (x−1)² + (y+2)² + (z−3)² = 16.</p>`},
+  {title:"Ví dụ 2 · Đọc tâm và bán kính",body:`<p>Tìm tâm và bán kính của mặt cầu <span class="fx">x² + y² + z² − 2x + 4y − 6z − 2 = 0</span>.</p>`,sol:`<p><span class="fx">a = 1, b = −2, c = 3</span> nên tâm <span class="fx">I(1; −2; 3)</span>; <span class="fx">R = √(1 + 4 + 9 + 2) = √16 = 4</span>.</p><p class="ans">Đáp số: I(1; −2; 3), R = 4.</p>`}]},
+18:{title:"Xác suất có điều kiện",desc:"Định nghĩa, công thức nhân xác suất, sơ đồ hình cây và biến cố độc lập.",
+ theory:`<h3>1. Định nghĩa</h3>
+ <p>Xác suất của biến cố A <b>với điều kiện</b> B đã xảy ra (<span class="fx">P(B) &gt; 0</span>):</p>
+ <div class="formula">P(A | B) = ${fr("P(A ∩ B)","P(B)")}</div>
+ <p>Ý nghĩa: thu hẹp không gian mẫu xuống chỉ còn các kết quả thuộc B, rồi tính tỉ lệ của A trong phần đó.</p>
+ <h3>2. Công thức nhân và sơ đồ hình cây</h3>
+ <div class="formula">P(A ∩ B) = P(B)·P(A | B) = P(A)·P(B | A)</div>
+ <ul><li>Trên sơ đồ hình cây: nhân xác suất dọc theo một nhánh để được xác suất của đường đi đó; cộng các nhánh cùng dẫn tới biến cố cần tính.</li>
+ <li>Lấy không hoàn lại: xác suất ở lượt sau phải tính lại theo số lượng còn lại — đây chính là xác suất có điều kiện.</li></ul>
+ <h3>3. Biến cố độc lập</h3>
+ <p>A và B độc lập khi <span class="fx">P(A ∩ B) = P(A)·P(B)</span>, tương đương <span class="fx">P(A | B) = P(A)</span>: việc B xảy ra không làm thay đổi xác suất của A.</p>
+ <div class="note">Lưu ý quan trọng: P(A | B) và P(B | A) nói chung khác nhau — đọc kĩ biến cố nào là điều kiện (đứng sau dấu “|”). Mẫu số của P(A | B) là P(B), không phải P(A).</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Công thức nhân",body:`<p>Cho <span class="fx">P(A) = 0,6</span> và <span class="fx">P(B | A) = 0,5</span>. Tính <span class="fx">P(A ∩ B)</span>.</p>`,sol:`<div class="formula">P(A ∩ B) = P(A)·P(B | A) = 0,6 × 0,5 = 0,3</div><p class="ans">Đáp số: 0,3.</p>`},
+  {title:"Ví dụ 2 · Lấy không hoàn lại",body:`<p>Hộp có 4 bi đỏ, 3 bi xanh. Lấy ngẫu nhiên lần lượt 2 bi không hoàn lại. Tính xác suất lần đầu đỏ, lần hai xanh.</p>`,sol:`<div class="formula">P = ${fr("4","7")} × ${fr("3","6")} = ${fr("2","7")} ≈ 0,286</div><p class="ans">Đáp số: 2/7.</p>`}]},
+19:{title:"Công thức xác suất toàn phần và công thức Bayes",desc:"Phân hoạch không gian mẫu, xác suất toàn phần và xác suất hậu nghiệm Bayes.",
+ theory:`<h3>1. Phân hoạch và công thức xác suất toàn phần</h3>
+ <p>Nếu <span class="fx">A₁, A₂, …, Aₙ</span> là một phân hoạch của không gian mẫu (đôi một xung khắc, hợp bằng toàn bộ không gian mẫu) thì với mọi biến cố B:</p>
+ <div class="formula">P(B) = P(A₁)P(B|A₁) + P(A₂)P(B|A₂) + … + P(Aₙ)P(B|Aₙ)</div>
+ <p>Trên sơ đồ hình cây: cộng xác suất của mọi nhánh dẫn tới B.</p>
+ <h3>2. Công thức Bayes</h3>
+ <div class="formula">P(A<sub>k</sub> | B) = ${fr("P(A<sub>k</sub>)·P(B | A<sub>k</sub>)","P(B)")}</div>
+ <p>Bayes cho phép “đảo ngược điều kiện”: từ xác suất nguyên nhân → kết quả suy ra xác suất kết quả đến từ nguyên nhân nào (xác suất hậu nghiệm). Mẫu số <span class="fx">P(B)</span> tính bằng công thức xác suất toàn phần.</p>
+ <h3>3. Quy trình giải bài toán hai giai đoạn</h3>
+ <ol><li>Xác định phân hoạch ở giai đoạn 1 (máy A/máy B, có bệnh/không bệnh, hộp 1/hộp 2…).</li>
+ <li>Vẽ sơ đồ hình cây, ghi xác suất trên từng nhánh.</li>
+ <li>Cần P(B): cộng các nhánh tới B (toàn phần). Cần “B đến từ đâu”: dùng Bayes.</li></ol>
+ <div class="note">Lưu ý quan trọng: khi dùng Bayes, mẫu số phải gồm đủ mọi nguyên nhân có thể gây ra B — bỏ sót một nhánh của phân hoạch là lỗi hay gặp nhất. Xác suất hậu nghiệm luôn nằm trong [0; 1]; ra ngoài khoảng này là đã tính sai.</div>`,
+ examples:[
+  {title:"Ví dụ 1 · Xác suất toàn phần",body:`<p>Máy A sản xuất 60% sản phẩm với tỉ lệ lỗi 2%; máy B sản xuất 40% với tỉ lệ lỗi 5%. Lấy ngẫu nhiên một sản phẩm, tính xác suất nó bị lỗi.</p>`,sol:`<div class="formula">P(lỗi) = 0,6 × 0,02 + 0,4 × 0,05 = 0,012 + 0,020 = 0,032</div><p class="ans">Đáp số: 0,032 (3,2%).</p>`},
+  {title:"Ví dụ 2 · Công thức Bayes",body:`<p>Với dữ kiện Ví dụ 1, biết sản phẩm lấy ra bị lỗi. Tính xác suất nó do máy A sản xuất.</p>`,sol:`<div class="formula">P(A | lỗi) = ${fr("0,6 × 0,02","0,032")} = ${fr("0,012","0,032")} = 0,375</div><p class="ans">Đáp số: 37,5%.</p>`}]}
+};
+
+/* ---------- Bộ sinh câu hỏi: đáp án tính trong code ---------- */
+function mcq(topic,q,correct,distractors,solution,fig){
+  var opts=shuffle([correct].concat(distractors));
+  return {kind:"mcq",topic:topic,q:q,options:opts,answer:opts.indexOf(correct),solution:solution,fig:fig||null};
+}
+function mcqNum(topic,q,correct,distractors,solution,unit,fig){
+  unit=unit||"";
+  var vals=[correct];
+  distractors.forEach(function(d){
+    var v=d,guard=0;
+    while(vals.some(function(x){return Math.abs(x-v)<1e-9;})&&guard<20){v+= (Math.abs(correct)>=10?2:1);guard++;}
+    vals.push(v);
+  });
+  var strs=vals.map(function(v){return fmt(v)+unit;});
+  return mcq(topic,q,strs[0],strs.slice(1),solution,fig);
+}
+function saQ(topic,q,answer,solution,hint,fig){
+  return {kind:"sa",topic:topic,q:q,answer:answer,solution:solution,hint:hint||"Nhập đáp số",fig:fig||null};
+}
+function tfQ(topic,q,stmts,solution,fig){
+  return {kind:"tf",topic:topic,q:q,statements:shuffle(stmts),solution:solution,fig:fig||null};
+}
+/* Bài 11 */
+function g11a(){
+  var n=pick([2,3]),k=ri(1,3),a=k*(n+1),b=pick([-6,-4,-2,2,4,6]);
+  var f=poly([[a,"x<sup>"+n+"</sup>"],[b,"x"]]);
+  var correct=poly([[k,"x<sup>"+(n+1)+"</sup>"],[b/2,"x²"]])+" + C";
+  var d1=poly([[a,"x<sup>"+(n+1)+"</sup>"],[b/2,"x²"]])+" + C";
+  var d2=poly([[k,"x<sup>"+(n+1)+"</sup>"],[b,"x²"]])+" + C";
+  var d3=poly([[a*n,"x<sup>"+(n-1)+"</sup>"],[b,""]])+" + C";
+  return mcq("Bài 11 · Nguyên hàm",'Họ nguyên hàm của hàm số <span class="fx">f(x) = '+f+'</span> là:',
+    '<span class="fx">'+correct+'</span>',['<span class="fx">'+d1+'</span>','<span class="fx">'+d2+'</span>','<span class="fx">'+d3+'</span>'],
+    'Áp dụng ∫x<sup>'+n+'</sup>dx = x<sup>'+(n+1)+'</sup>/'+(n+1)+' + C và ∫x dx = x²/2 + C: ∫('+f+')dx = <b>'+correct+'</b>. Kiểm tra bằng đạo hàm cho lại đúng f(x).',
+    {type:"curve",a:1,b:2});
+}
+function g11b(){
+  var a=ri(2,6),b=ri(2,6); if(b===a)b=a+1;
+  var correct=poly([[a,"sin x"],[b,"cos x"]])+" + C";
+  return mcq("Bài 11 · Nguyên hàm",'Họ nguyên hàm của <span class="fx">f(x) = '+a+'cos x − '+b+'sin x</span> là:',
+    '<span class="fx">'+correct+'</span>',
+    ['<span class="fx">'+poly([[a,"sin x"],[-b,"cos x"]])+' + C</span>',
+     '<span class="fx">'+poly([[-a,"sin x"],[b,"cos x"]])+' + C</span>',
+     '<span class="fx">'+poly([[-a,"sin x"],[-b,"cos x"]])+' + C</span>'],
+    '∫cos x dx = sin x + C và ∫sin x dx = −cos x + C nên ∫('+a+'cos x − '+b+'sin x)dx = <b>'+correct+'</b>.');
+}
+function g11c(){
+  var a=pick([2,4,6]),b=ri(-3,4),C=ri(-3,4),x1=pick([2,3]);
+  var y0=C; /* F(0)=C */
+  var val=a/2*x1*x1+b*x1+C;
+  return mcqNum("Bài 11 · Nguyên hàm",
+    'Cho F là một nguyên hàm của <span class="fx">f(x) = '+poly([[a,"x"],[b,""]])+'</span> thỏa mãn <span class="fx">F(0) = '+fmt(y0)+'</span>. Giá trị <span class="fx">F('+x1+')</span> bằng:',
+    val,[val-a*x1,val+2*b+1,a*x1+b],
+    'F(x) = '+poly([[a/2,"x²"],[b,"x"]])+' + C. F(0) = C = '+fmt(y0)+' nên F('+x1+') = '+fmt(a/2*x1*x1)+' '+sgn(b*x1)+' '+sgn(C)+' = <b>'+fmt(val)+'</b>.');
+}
+function g11d(){
+  var a=pick([2,4,6,8]),b=ri(-4,5),C=ri(-4,5),x1=pick([2,3]);
+  var val=a/2*x1*x1+b*x1+C;
+  return saQ("Bài 11 · Nguyên hàm",
+    'Cho F là một nguyên hàm của <span class="fx">f(x) = '+poly([[a,"x"],[b,""]])+'</span> thỏa mãn <span class="fx">F(0) = '+fmt(C)+'</span>. Tính <span class="fx">F('+x1+')</span>.',
+    val,'F(x) = '+poly([[a/2,"x²"],[b,"x"]])+' + '+fmt(C)+' nên F('+x1+') = '+fmt(a/2*x1*x1)+' '+sgn(b*x1)+' '+sgn(C)+' = <b>'+fmt(val)+'</b>.');
+}
+/* Bài 12 */
+function g12a(){
+  var a=pick([2,4,6,8]),b=ri(1,3),val=a*b*b/2;
+  return mcqNum("Bài 12 · Tích phân",
+    'Tích phân <span class="fx">∫<sub>0</sub><sup>'+b+'</sup> '+a+'x dx</span> bằng:',
+    val,[a*b*b,a*b/2,val+a],
+    '∫<sub>0</sub><sup>'+b+'</sup> '+a+'x dx = '+(a/2)+'x² |<sub>0</sub><sup>'+b+'</sup> = '+(a/2)+'·'+(b*b)+' = <b>'+fmt(val)+'</b>.',
+    "",{type:"integral",b:b});
+}
+function g12b(){
+  var a=pick([3,6,9]),b=ri(1,5),val=a/3+b;
+  return mcqNum("Bài 12 · Tích phân",
+    'Tích phân <span class="fx">∫<sub>0</sub><sup>1</sup> ('+a+'x² + '+b+') dx</span> bằng:',
+    val,[a+b,a/3-b,val+2],
+    '∫<sub>0</sub><sup>1</sup> ('+a+'x² + '+b+')dx = ('+(a/3)+'x³ + '+b+'x)|<sub>0</sub><sup>1</sup> = '+(a/3)+' + '+b+' = <b>'+fmt(val)+'</b>.',
+    "",{type:"integral",b:1});
+}
+function g12c(){
+  var p=ri(2,7),q=ri(1,6),m=pick([2,3]),n=pick([-1,-2]);
+  var val=m*p+n*q;
+  return mcqNum("Bài 12 · Tích phân",
+    'Cho <span class="fx">∫<sub>0</sub><sup>2</sup> f(x)dx = '+p+'</span> và <span class="fx">∫<sub>0</sub><sup>2</sup> g(x)dx = '+q+'</span>. Tích phân <span class="fx">∫<sub>0</sub><sup>2</sup> ['+m+'f(x) '+(n<0?"− "+(-n):"+ "+n)+'g(x)]dx</span> bằng:',
+    val,[m*p-n*q,p+q,val+m],
+    'Theo tính chất tuyến tính: '+m+'·'+p+' '+(n<0?"− "+(-n):"+ "+n)+'·'+q+' = <b>'+fmt(val)+'</b>.');
+}
+function g12d(){
+  if(Math.random()<0.5){
+    var a=ri(2,9);
+    return saQ("Bài 12 · Tích phân",'Tính <span class="fx">∫<sub>0</sub><sup>π/2</sup> '+a+'sin x dx</span>.',
+      a,'∫<sub>0</sub><sup>π/2</sup> '+a+'sin x dx = −'+a+'cos x |<sub>0</sub><sup>π/2</sup> = 0 − (−'+a+') = <b>'+a+'</b>.');
+  }
+  var b=ri(2,8);
+  return saQ("Bài 12 · Tích phân",'Tính <span class="fx">∫<sub>1</sub><sup>e</sup> '+fr(b,"x")+' dx</span>.',
+    b,'∫<sub>1</sub><sup>e</sup> '+b+'/x dx = '+b+'ln x |<sub>1</sub><sup>e</sup> = '+b+'·1 − 0 = <b>'+b+'</b>.');
+}
+/* Bài 13 */
+function g13a(){
+  var a=pick([3,6]),b=ri(1,3),val=a*b*b*b/3;
+  return mcqNum("Bài 13 · Ứng dụng tích phân",
+    'Diện tích hình phẳng giới hạn bởi <span class="fx">y = '+a+'x²</span>, trục Ox, <span class="fx">x = 0</span> và <span class="fx">x = '+b+'</span> bằng:',
+    val,[a*b*b*b,a*b*b/3,val+a],
+    'S = ∫<sub>0</sub><sup>'+b+'</sup> '+a+'x²dx = '+(a/3)+'x³|<sub>0</sub><sup>'+b+'</sup> = <b>'+fmt(val)+'</b> (đơn vị diện tích).',
+    "",{type:"integral",b:b});
+}
+function g13b(){
+  if(Math.random()<0.5){
+    var a=pick([3,6]),val=a*a*a/6;
+    return mcqNum("Bài 13 · Ứng dụng tích phân",
+      'Diện tích hình phẳng giới hạn bởi <span class="fx">y = x²</span> và <span class="fx">y = '+a+'x</span> bằng:',
+      val,[a*a*a/3,a*a/2,val+3],
+      'Giao điểm x = 0 và x = '+a+'. S = ∫<sub>0</sub><sup>'+a+'</sup> ('+a+'x − x²)dx = ['+(a/2)+'x² − x³/3]<sub>0</sub><sup>'+a+'</sup> = <b>'+fmt(val)+'</b>.',
+      "",{type:"area",a:a});
+  }
+  var k=pick([6,12,18]),val=k/6;
+  return mcqNum("Bài 13 · Ứng dụng tích phân",
+    'Diện tích hình phẳng giới hạn bởi <span class="fx">y = '+k+'x</span> và <span class="fx">y = '+k+'x²</span> bằng:',
+    val,[k/3,k/2,val+1],
+    'Giao điểm x = 0 và x = 1. S = ∫<sub>0</sub><sup>1</sup> '+k+'(x − x²)dx = '+k+'(1/2 − 1/3) = <b>'+fmt(val)+'</b>.',
+    "",{type:"area",a:2});
+}
+function g13c(){
+  var a=pick([1,2,3]),b=pick([2,4]),coef=a*b*b/2;
+  function opt(c){return '<span class="fx">'+fmt(c)+'π</span>';}
+  return mcq("Bài 13 · Ứng dụng tích phân",
+    'Hình phẳng giới hạn bởi <span class="fx">y = √('+a+'x)</span>, trục Ox, <span class="fx">x = 0, x = '+b+'</span> quay quanh Ox tạo khối tròn xoay có thể tích:',
+    opt(coef),[opt(coef*2),opt(coef/2),opt(coef*3)],
+    'V = π∫<sub>0</sub><sup>'+b+'</sup> '+a+'x dx = π·'+a+'·x²/2|<sub>0</sub><sup>'+b+'</sup> = <b>'+fmt(coef)+'π</b>.',
+    {type:"integral",b:b});
+}
+function g13d(){
+  var a=pick([2,4,6]),b=ri(2,4),val=a*b*b/2;
+  return saQ("Bài 13 · Ứng dụng tích phân",
+    'Tính diện tích hình phẳng giới hạn bởi <span class="fx">y = '+a+'x</span>, trục Ox, <span class="fx">x = 0</span> và <span class="fx">x = '+b+'</span>.',
+    val,'S = ∫<sub>0</sub><sup>'+b+'</sup> '+a+'x dx = '+(a/2)+'x²|<sub>0</sub><sup>'+b+'</sup> = <b>'+fmt(val)+'</b>.',
+    "Nhập đáp số",{type:"integral",b:b});
+}
+/* Bài 14 */
+function planeEqStr(n,d){return poly([[n[0],"x"],[n[1],"y"],[n[2],"z"],[d,""]])+" = 0";}
+function g14a(){
+  var p=[ri(-2,3),ri(-2,3),ri(-2,3)];
+  var n=pick([[1,2,2],[2,-1,3],[1,-2,1],[3,1,-2],[2,2,-1]]);
+  var d=-(n[0]*p[0]+n[1]*p[1]+n[2]*p[2]);
+  return mcq("Bài 14 · Mặt phẳng",
+    'Mặt phẳng qua <span class="fx">A'+pt(p[0],p[1],p[2])+'</span> có vectơ pháp tuyến <span class="fx">n⃗ = '+pt(n[0],n[1],n[2])+'</span> có phương trình:',
+    '<span class="fx">'+planeEqStr(n,d)+'</span>',
+    ['<span class="fx">'+planeEqStr(n,d+3)+'</span>',
+     '<span class="fx">'+planeEqStr([n[0],n[1],-n[2]],d)+'</span>',
+     '<span class="fx">'+planeEqStr(n,-d===d?d+5:-d)+'</span>'],
+    'Phương trình: '+n[0]+'(x '+(p[0]>=0?"− "+p[0]:"+ "+(-p[0]))+') '+sgn(n[1])+'(y '+(p[1]>=0?"− "+p[1]:"+ "+(-p[1]))+') '+sgn(n[2])+'(z '+(p[2]>=0?"− "+p[2]:"+ "+(-p[2]))+') = 0 ⇔ <b>'+planeEqStr(n,d)+'</b>.',
+    {type:"plane",n:n});
+}
+function distPlaneData(){
+  var cand=[[[1,2,2],3],[[2,3,6],7],[[2,-1,2],3],[[1,2,-2],3],[[3,4,0],5]];
+  var c=pick(cand),n=c[0],norm=c[1];
+  var p=[ri(-2,3),ri(-2,3),ri(-2,3)],k=ri(1,3),sign=pick([1,-1]);
+  var d=sign*k*norm-(n[0]*p[0]+n[1]*p[1]+n[2]*p[2]);
+  return {n:n,norm:norm,p:p,k:k,d:d};
+}
+function g14b(){
+  var t=distPlaneData();
+  return mcqNum("Bài 14 · Mặt phẳng",
+    'Khoảng cách từ điểm <span class="fx">M'+pt(t.p[0],t.p[1],t.p[2])+'</span> đến mặt phẳng <span class="fx">(P): '+planeEqStr(t.n,t.d)+'</span> bằng:',
+    t.k,[t.k*t.norm,t.k+1,Math.abs(t.d)],
+    'd(M,(P)) = |'+t.n[0]+'·'+fmt(t.p[0])+' '+sgn(t.n[1]*t.p[1])+' '+sgn(t.n[2]*t.p[2])+' '+sgn(t.d)+'| / '+t.norm+' = '+(t.k*t.norm)+'/'+t.norm+' = <b>'+t.k+'</b>.',
+    "",{type:"plane",n:t.n});
+}
+function g14c(){
+  var n=pick([[2,-1,3],[1,3,-2],[4,1,2],[-2,3,1]]),d=ri(-6,6);
+  if(d===n[2])d+=3;
+  return mcq("Bài 14 · Mặt phẳng",
+    'Mặt phẳng <span class="fx">(P): '+planeEqStr(n,d)+'</span> có một vectơ pháp tuyến là:',
+    '<span class="fx">n⃗ = '+pt(n[0],n[1],n[2])+'</span>',
+    ['<span class="fx">n⃗ = '+pt(n[0],n[1],d)+'</span>',
+     '<span class="fx">n⃗ = '+pt(-n[0],n[1],n[2])+'</span>',
+     '<span class="fx">n⃗ = '+pt(n[1],n[0],n[2])+'</span>'],
+    'VTPT là bộ hệ số của x, y, z: <b>n⃗ = '+pt(n[0],n[1],n[2])+'</b>. Hằng số tự do '+fmt(d)+' không thuộc VTPT.');
+}
+function g14d(){
+  var t=distPlaneData();
+  return saQ("Bài 14 · Mặt phẳng",
+    'Tính khoảng cách từ điểm <span class="fx">M'+pt(t.p[0],t.p[1],t.p[2])+'</span> đến mặt phẳng <span class="fx">(P): '+planeEqStr(t.n,t.d)+'</span>.',
+    t.k,'d = |'+(t.n[0]*t.p[0]+t.n[1]*t.p[1]+t.n[2]*t.p[2]+t.d)+'| / '+t.norm+' = <b>'+t.k+'</b>.',
+    "Nhập đáp số",{type:"plane",n:t.n});
+}
+/* Bài 15 */
+function paramStr(p,u){
+  function c(v,a,vn){return vn+" = "+fmt(v)+(a<0?" − "+fmt(-a):" + "+fmt(a))+"t";}
+  return c(p[0],u[0],"x")+", &nbsp; "+c(p[1],u[1],"y")+", &nbsp; "+c(p[2],u[2],"z");
+}
+function g15a(){
+  var p=[ri(-2,3),ri(-2,3),ri(-2,3)];
+  var u=pick([[2,-1,4],[1,3,-2],[-2,1,3],[3,2,-1]]);
+  if(p[0]===u[0]&&p[1]===u[1]&&p[2]===u[2])p[0]++;
+  return mcq("Bài 15 · Đường thẳng",
+    'Đường thẳng qua <span class="fx">A'+pt(p[0],p[1],p[2])+'</span> có vectơ chỉ phương <span class="fx">u⃗ = '+pt(u[0],u[1],u[2])+'</span> có phương trình tham số:',
+    '<span class="fx">'+paramStr(p,u)+'</span>',
+    ['<span class="fx">'+paramStr(u,p)+'</span>',
+     '<span class="fx">'+paramStr(p,[-u[0],u[1],u[2]])+'</span>',
+     '<span class="fx">'+paramStr([p[0]+1,p[1],p[2]],u)+'</span>'],
+    'Số hạng tự do là tọa độ điểm A, hệ số của t là tọa độ VTCP: <b>'+paramStr(p,u)+'</b>.',
+    {type:"line",u:u});
+}
+function g15b(){
+  var p=[ri(-2,2),ri(-2,2),ri(-2,2)];
+  var u=pick([[1,2,-1],[2,-1,3],[-1,3,2],[3,1,-2]]);
+  var t=pick([-2,-1,2,3]);
+  var q=[p[0]+u[0]*t,p[1]+u[1]*t,p[2]+u[2]*t];
+  return mcq("Bài 15 · Đường thẳng",
+    'Cho đường thẳng <span class="fx">d: '+paramStr(p,u)+'</span>. Điểm nào sau đây thuộc d?',
+    '<span class="fx">'+pt(q[0],q[1],q[2])+'</span>',
+    ['<span class="fx">'+pt(q[0]+1,q[1],q[2])+'</span>',
+     '<span class="fx">'+pt(q[0],q[1]+2,q[2])+'</span>',
+     '<span class="fx">'+pt(q[0],q[1],q[2]-1)+'</span>'],
+    'Ứng với t = '+t+': điểm ('+fmt(p[0])+' '+sgn(u[0]*t)+'; '+fmt(p[1])+' '+sgn(u[1]*t)+'; '+fmt(p[2])+' '+sgn(u[2]*t)+') = <b>'+pt(q[0],q[1],q[2])+'</b> thuộc d.',
+    {type:"line",u:u});
+}
+function g15c(){
+  var a=[pick([-2,-1,1,2]),pick([-2,-1,1,2]),pick([-2,-1,1,2])];
+  var u=pick([[2,2,4],[3,-3,6],[2,4,-2],[-4,2,6]]);
+  var b=[a[0]+u[0],a[1]+u[1],a[2]+u[2]];
+  return mcq("Bài 15 · Đường thẳng",
+    'Đường thẳng qua <span class="fx">A'+pt(a[0],a[1],a[2])+'</span> và <span class="fx">B'+pt(b[0],b[1],b[2])+'</span> có một vectơ chỉ phương là:',
+    '<span class="fx">u⃗ = '+pt(u[0],u[1],u[2])+'</span>',
+    ['<span class="fx">u⃗ = '+pt(a[0]+b[0],a[1]+b[1],a[2]+b[2])+'</span>',
+     '<span class="fx">u⃗ = '+pt(u[0],u[1],-u[2])+'</span>',
+     '<span class="fx">u⃗ = '+pt(b[0],b[1],b[2])+'</span>'],
+    'VTCP là AB⃗ = B − A = <b>'+pt(u[0],u[1],u[2])+'</b> (mọi vectơ tỉ lệ với nó cũng là VTCP).');
+}
+function g15d(){
+  var p=[ri(-2,3),ri(-2,3),ri(-2,3)];
+  var u=pick([[2,-1,4],[1,3,-2],[-2,1,3],[3,-2,1]]);
+  var t=pick([-2,2,3]),val=p[2]+u[2]*t;
+  return saQ("Bài 15 · Đường thẳng",
+    'Cho đường thẳng <span class="fx">d: '+paramStr(p,u)+'</span>. Điểm thuộc d ứng với <span class="fx">t = '+t+'</span> có cao độ z bằng bao nhiêu?',
+    val,'z = '+fmt(p[2])+' '+sgn(u[2])+'·('+t+') = <b>'+fmt(val)+'</b>.',
+    "Nhập đáp số",{type:"line",u:u});
+}
+/* Bài 16 */
+function g16a(){
+  var tpl=pick([
+    {u:[1,0,0],v:[1,1,0],ang:45},
+    {u:[1,1,0],v:[1,-1,0],ang:90},
+    {u:[1,0,0],v:[0,1,0],ang:90},
+    {u:[1,0,0],v:[1,0,1],ang:45},
+    {u:[2,0,0],v:[1,1,1],ang:null}
+  ]);
+  if(tpl.ang===null){ /* cos = 2/(2√3)=1/√3 */
+    return mcq("Bài 16 · Góc trong không gian",
+      'Hai đường thẳng có vectơ chỉ phương <span class="fx">u⃗₁ = '+pt(2,0,0)+'</span> và <span class="fx">u⃗₂ = '+pt(1,1,1)+'</span>. Cosin của góc giữa hai đường thẳng bằng:',
+      '<span class="fx">'+fr("1","√3")+'</span>',
+      ['<span class="fx">'+fr("1","2")+'</span>','<span class="fx">'+fr("√3","2")+'</span>','<span class="fx">'+fr("1","√2")+'</span>'],
+      'cos φ = |2·1+0+0| / (2·√3) = <b>1/√3</b>.', {type:"angle",deg:55});
+  }
+  return mcqNum("Bài 16 · Góc trong không gian",
+    'Hai đường thẳng có vectơ chỉ phương <span class="fx">u⃗₁ = '+pt(tpl.u[0],tpl.u[1],tpl.u[2])+'</span> và <span class="fx">u⃗₂ = '+pt(tpl.v[0],tpl.v[1],tpl.v[2])+'</span>. Góc giữa hai đường thẳng bằng:',
+    tpl.ang,[tpl.ang===45?60:45,tpl.ang===90?60:30,120],
+    'cos φ = |u⃗₁·u⃗₂|/(|u⃗₁||u⃗₂|) cho φ = <b>'+tpl.ang+'°</b> (lấy góc nhọn).',
+    "°",{type:"angle",deg:tpl.ang});
+}
+function g16b(){
+  var tpl=pick([
+    {n1:[0,0,1],n2:[0,1,1],cos:fr("1","√2")},
+    {n1:[1,0,0],n2:[1,1,0],cos:fr("1","√2")},
+    {n1:[1,0,0],n2:[0,1,0],cos:"0"},
+    {n1:[1,1,0],n2:[1,-1,0],cos:"0"}
+  ]);
+  var others=['<span class="fx">'+fr("1","2")+'</span>','<span class="fx">'+fr("√3","2")+'</span>','<span class="fx">1</span>'];
+  if(tpl.cos==="0")others=['<span class="fx">'+fr("1","√2")+'</span>','<span class="fx">'+fr("1","2")+'</span>','<span class="fx">1</span>'];
+  return mcq("Bài 16 · Góc trong không gian",
+    'Hai mặt phẳng có vectơ pháp tuyến <span class="fx">n⃗₁ = '+pt(tpl.n1[0],tpl.n1[1],tpl.n1[2])+'</span> và <span class="fx">n⃗₂ = '+pt(tpl.n2[0],tpl.n2[1],tpl.n2[2])+'</span>. Cosin của góc giữa hai mặt phẳng bằng:',
+    '<span class="fx">'+tpl.cos+'</span>',others,
+    'cos φ = |n⃗₁·n⃗₂|/(|n⃗₁||n⃗₂|) = <b>'+tpl.cos+'</b>.',
+    {type:"plane",n:tpl.n2});
+}
+function g16c(){
+  var tpl=pick([
+    {u:[1,2,2],n:[0,0,1],sin:fr("2","3")},
+    {u:[2,3,6],n:[1,0,0],sin:fr("2","7")},
+    {u:[1,0,0],n:[0,1,0],sin:"0"},
+    {u:[0,3,4],n:[0,0,1],sin:fr("4","5")}
+  ]);
+  var others=['<span class="fx">'+fr("1","3")+'</span>','<span class="fx">'+fr("√5","3")+'</span>','<span class="fx">1</span>'];
+  if(tpl.sin==="0")others=['<span class="fx">'+fr("1","2")+'</span>','<span class="fx">'+fr("1","√2")+'</span>','<span class="fx">1</span>'];
+  return mcq("Bài 16 · Góc trong không gian",
+    'Đường thẳng d có vectơ chỉ phương <span class="fx">u⃗ = '+pt(tpl.u[0],tpl.u[1],tpl.u[2])+'</span>, mặt phẳng (P) có vectơ pháp tuyến <span class="fx">n⃗ = '+pt(tpl.n[0],tpl.n[1],tpl.n[2])+'</span>. Sin của góc giữa d và (P) bằng:',
+    '<span class="fx">'+tpl.sin+'</span>',others,
+    'Góc đường thẳng – mặt phẳng dùng sin: sin φ = |u⃗·n⃗|/(|u⃗||n⃗|) = <b>'+tpl.sin+'</b>.',
+    {type:"angle",deg:42});
+}
+function g16d(){
+  var tpl=pick([{v:[3,4,0],c:0.6},{v:[5,12,0],c:0.3846},{v:[4,3,0],c:0.8},{v:[0,3,4],c:0}]);
+  var exact=tpl.v[0]/Math.sqrt(tpl.v[0]*tpl.v[0]+tpl.v[1]*tpl.v[1]+tpl.v[2]*tpl.v[2]);
+  return saQ("Bài 16 · Góc trong không gian",
+    'Hai đường thẳng có vectơ chỉ phương <span class="fx">u⃗₁ = (1; 0; 0)</span> và <span class="fx">u⃗₂ = '+pt(tpl.v[0],tpl.v[1],tpl.v[2])+'</span>. Tính cosin của góc giữa hai đường thẳng (làm tròn đến 4 chữ số thập phân nếu cần).',
+    Math.round(exact*10000)/10000,
+    'cos φ = |1·'+tpl.v[0]+'| / (1·'+fmt(Math.sqrt(tpl.v[0]*tpl.v[0]+tpl.v[1]*tpl.v[1]+tpl.v[2]*tpl.v[2]))+') = <b>'+fmt(Math.round(exact*10000)/10000)+'</b>.',
+    "Nhập số thập phân",{type:"angle",deg:Math.round(Math.acos(Math.min(1,exact))*180/Math.PI)});
+}
+/* Bài 17 */
+function sphereExpanded(c,R){
+  var d=c[0]*c[0]+c[1]*c[1]+c[2]*c[2]-R*R;
+  return poly([[1,"x²"],[1,"y²"],[1,"z²"],[-2*c[0],"x"],[-2*c[1],"y"],[-2*c[2],"z"],[d,""]])+" = 0";
+}
+function g17a(){
+  var c=[ri(-3,3),ri(-3,3),ri(-3,3)],R=ri(2,5);
+  if(c[0]===0&&c[1]===0&&c[2]===0)c[0]=1;
+  if(c[0]===1&&c[1]===0&&c[2]===0)c[1]=1;
+  if(Math.random()<0.5){
+    return mcq("Bài 17 · Mặt cầu",
+      'Mặt cầu <span class="fx">'+sphereExpanded(c,R)+'</span> có tâm là:',
+      '<span class="fx">I'+pt(c[0],c[1],c[2])+'</span>',
+      ['<span class="fx">I'+pt(-c[0],-c[1],-c[2])+'</span>',
+       '<span class="fx">I'+pt(2*c[0],2*c[1],2*c[2])+'</span>',
+       '<span class="fx">I'+pt(c[0]+1,c[1],c[2])+'</span>'],
+      'Tâm lấy trừ một nửa hệ số của x, y, z: <b>I'+pt(c[0],c[1],c[2])+'</b> (bán kính R = '+R+').',
+      {type:"sphere",R:R});
+  }
+  return mcqNum("Bài 17 · Mặt cầu",
+    'Mặt cầu <span class="fx">'+sphereExpanded(c,R)+'</span> có bán kính bằng:',
+    R,[R*R,R+2,Math.abs(c[0])+Math.abs(c[1])+Math.abs(c[2])],
+    'Tâm I'+pt(c[0],c[1],c[2])+', R = √('+(c[0]*c[0]+c[1]*c[1]+c[2]*c[2])+' − '+(c[0]*c[0]+c[1]*c[1]+c[2]*c[2]-R*R)+') = √'+(R*R)+' = <b>'+R+'</b>.',
+    "",{type:"sphere",R:R});
+}
+function g17b(){
+  var c=[ri(-3,3),ri(-3,3),ri(-3,3)],R=ri(2,5);
+  if(c[0]===0&&c[1]===0&&c[2]===0)c[0]=1;
+  function eq(cc,rr){
+    function term(v,name){return "("+name+(v>0?" − "+v:v<0?" + "+(-v):"")+")²";}
+    return term(cc[0],"x")+" + "+term(cc[1],"y")+" + "+term(cc[2],"z")+" = "+rr;
+  }
+  return mcq("Bài 17 · Mặt cầu",
+    'Mặt cầu tâm <span class="fx">I'+pt(c[0],c[1],c[2])+'</span>, bán kính <span class="fx">R = '+R+'</span> có phương trình:',
+    '<span class="fx">'+eq(c,R*R)+'</span>',
+    ['<span class="fx">'+eq(c,R)+'</span>',
+     '<span class="fx">'+eq([-c[0],-c[1],-c[2]],R*R)+'</span>',
+     '<span class="fx">'+eq(c,(R+1)*(R+1))+'</span>'],
+    'Dạng chính tắc (x−a)²+(y−b)²+(z−c)² = R² với R² = '+(R*R)+': <b>'+eq(c,R*R)+'</b>.',
+    {type:"sphere",R:R});
+}
+function g17c(){
+  var c=[ri(-2,2),ri(-2,2),ri(-2,2)],R=pick([3,4,5]);
+  var d=pick([R-1,R,R+2]);
+  var m=[c[0]+d,c[1],c[2]];
+  var correct=d<R?"Nằm trong mặt cầu":d===R?"Nằm trên mặt cầu":"Nằm ngoài mặt cầu";
+  var opts=["Nằm trong mặt cầu","Nằm trên mặt cầu","Nằm ngoài mặt cầu","Trùng với tâm mặt cầu"];
+  return mcq("Bài 17 · Mặt cầu",
+    'Cho mặt cầu tâm <span class="fx">I'+pt(c[0],c[1],c[2])+'</span>, bán kính <span class="fx">R = '+R+'</span> và điểm <span class="fx">M'+pt(m[0],m[1],m[2])+'</span>. Vị trí của M đối với mặt cầu là:',
+    correct,opts.filter(function(o){return o!==correct;}),
+    'IM = |'+d+'| = '+d+' '+(d<R?"<":d===R?"=":">")+' R = '+R+' nên M <b>'+correct.toLowerCase()+'</b>.',
+    {type:"sphere",R:R});
+}
+function g17d(){
+  var c=[ri(-3,3),ri(-3,3),ri(-3,3)],R=ri(2,6);
+  return saQ("Bài 17 · Mặt cầu",
+    'Mặt cầu <span class="fx">'+sphereExpanded(c,R)+'</span> có bán kính bằng bao nhiêu?',
+    R,'Tâm I'+pt(c[0],c[1],c[2])+', R = √(a²+b²+c²−d) = √'+(R*R)+' = <b>'+R+'</b>.',
+    "Nhập đáp số",{type:"sphere",R:R});
+}
+/* Bài 18 */
+function g18a(){
+  var tpl=pick([{ab:0.2,b:0.5},{ab:0.3,b:0.6},{ab:0.12,b:0.4},{ab:0.24,b:0.8},{ab:0.18,b:0.6}]);
+  var val=tpl.ab/tpl.b;
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Cho hai biến cố A, B với <span class="fx">P(A ∩ B) = '+fmt(tpl.ab)+'</span> và <span class="fx">P(B) = '+fmt(tpl.b)+'</span>. Xác suất <span class="fx">P(A | B)</span> bằng:',
+    Math.round(val*100)/100,[Math.round(tpl.ab*tpl.b*100)/100,Math.round((tpl.b-tpl.ab)*100)/100,Math.round((tpl.ab+0.1)*100)/100],
+    'P(A|B) = P(A∩B)/P(B) = '+fmt(tpl.ab)+'/'+fmt(tpl.b)+' = <b>'+fmt(Math.round(val*100)/100)+'</b>.');
+}
+function g18b(){
+  var r=ri(3,6),b=ri(2,5),tot=r+b;
+  var num=r*b,den=tot*(tot-1);
+  var correct=fracStr(num,den);
+  var cand=[fracStr(r*b,tot*tot),fracStr(b*r,tot*(tot+1)),fracStr(r*(b-1),den),fracStr((r-1)*b,den),fracStr((r+1)*b,den),fracStr(r*(b+1),den)];
+  var ds=[];cand.forEach(function(c){if(c!==correct&&ds.indexOf(c)<0&&ds.length<3)ds.push(c);});
+  var d1=ds[0],d2=ds[1],d3=ds[2];
+  return mcq("Bài 18 · Xác suất có điều kiện",
+    'Hộp có '+r+' bi đỏ và '+b+' bi xanh. Lấy ngẫu nhiên lần lượt 2 bi <b>không hoàn lại</b>. Xác suất lần đầu lấy bi đỏ, lần hai lấy bi xanh bằng:',
+    '<span class="fx">'+correct+'</span>',
+    ['<span class="fx">'+d1+'</span>','<span class="fx">'+d2+'</span>','<span class="fx">'+d3+'</span>'],
+    'P = '+r+'/'+tot+' × '+b+'/'+(tot-1)+' = <b>'+correct+'</b> (lần hai chỉ còn '+(tot-1)+' bi).',
+    {type:"tree",p:r/tot});
+}
+function g18c(){
+  var tpl=pick([{a:0.6,c:0.5},{a:0.4,c:0.3},{a:0.7,c:0.4},{a:0.5,c:0.6},{a:0.8,c:0.25}]);
+  var val=Math.round(tpl.a*tpl.c*1000)/1000;
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Cho <span class="fx">P(A) = '+fmt(tpl.a)+'</span> và <span class="fx">P(B | A) = '+fmt(tpl.c)+'</span>. Xác suất <span class="fx">P(A ∩ B)</span> bằng:',
+    val,[Math.round((tpl.a+tpl.c)/2*100)/100,Math.round(tpl.c/tpl.a*100)/100>1?0.9:Math.round(tpl.c/tpl.a*100)/100,Math.round((1-val)*100)/100],
+    'Công thức nhân: P(A∩B) = P(A)·P(B|A) = '+fmt(tpl.a)+' × '+fmt(tpl.c)+' = <b>'+fmt(val)+'</b>.');
+}
+function g18d(){
+  var tpl=pick([{both:18,b:45},{both:12,b:40},{both:24,b:60},{both:15,b:50},{both:21,b:60}]);
+  var val=tpl.both/tpl.b;
+  return saQ("Bài 18 · Xác suất có điều kiện",
+    'Trong 100 học sinh có '+tpl.b+' học sinh thích môn Toán, trong đó '+tpl.both+' học sinh vừa thích Toán vừa thích Tin. Chọn ngẫu nhiên một học sinh <b>trong số học sinh thích Toán</b>, tính xác suất học sinh đó thích Tin (nhập số thập phân).',
+    Math.round(val*1000)/1000,
+    'Thu hẹp không gian mẫu còn '+tpl.b+' học sinh thích Toán: P = '+tpl.both+'/'+tpl.b+' = <b>'+fmt(Math.round(val*1000)/1000)+'</b>.',
+    "Nhập số thập phân");
+}
+/* Bài 19 */
+var BAYES_TPL=[
+ {p:0.6,r1:0.02,r2:0.05},{p:0.5,r1:0.02,r2:0.06},{p:0.8,r1:0.01,r2:0.04},
+ {p:0.4,r1:0.03,r2:0.02},{p:0.7,r1:0.03,r2:0.07},{p:0.75,r1:0.04,r2:0.08}
+];
+function g19a(){
+  var t=pick(BAYES_TPL);
+  var total=t.p*t.r1+(1-t.p)*t.r2;
+  var val=Math.round(total*10000)/10000;
+  return mcqNum("Bài 19 · Xác suất toàn phần",
+    'Máy A sản xuất '+fmt(t.p*100)+'% sản phẩm với tỉ lệ lỗi '+fmt(t.r1*100)+'%; máy B sản xuất phần còn lại với tỉ lệ lỗi '+fmt(t.r2*100)+'%. Lấy ngẫu nhiên một sản phẩm, xác suất nó bị lỗi bằng:',
+    val,[Math.round((t.r1+t.r2)/2*10000)/10000,Math.round(t.p*t.r1*10000)/10000,Math.round((1-total)*10000)/10000],
+    'P(lỗi) = '+fmt(t.p)+'×'+fmt(t.r1)+' + '+fmt(1-t.p)+'×'+fmt(t.r2)+' = <b>'+fmt(val)+'</b> (công thức xác suất toàn phần).',
+    "",{type:"tree",p:t.p});
+}
+function g19b(){
+  var t=pick(BAYES_TPL);
+  var post=t.p*t.r1/(t.p*t.r1+(1-t.p)*t.r2);
+  var val=Math.round(post*1000)/10;
+  return mcqNum("Bài 19 · Công thức Bayes",
+    'Máy A sản xuất '+fmt(t.p*100)+'% sản phẩm với tỉ lệ lỗi '+fmt(t.r1*100)+'%; máy B sản xuất phần còn lại với tỉ lệ lỗi '+fmt(t.r2*100)+'%. Biết sản phẩm lấy ra bị lỗi, xác suất nó do máy A sản xuất (tính theo %) bằng:',
+    val,[Math.round((100-val)*10)/10,Math.round(t.p*100),Math.round(t.r1*1000)/10],
+    'P(A|lỗi) = ('+fmt(t.p)+'×'+fmt(t.r1)+') / ('+fmt(t.p)+'×'+fmt(t.r1)+' + '+fmt(1-t.p)+'×'+fmt(t.r2)+') = <b>'+fmt(val)+'%</b>.',
+    "%",{type:"tree",p:t.p});
+}
+function g19c(){
+  var tpl=pick([
+    {p:0.01,sens:0.99,fp:0.05},{p:0.02,sens:0.95,fp:0.04},{p:0.005,sens:0.98,fp:0.02}
+  ]);
+  var total=tpl.p*tpl.sens+(1-tpl.p)*tpl.fp;
+  var val=Math.round(total*10000)/10000;
+  return mcqNum("Bài 19 · Xác suất toàn phần",
+    'Tỉ lệ người mắc một bệnh là '+fmt(tpl.p*100)+'%. Xét nghiệm cho kết quả dương tính ở '+fmt(tpl.sens*100)+'% người mắc bệnh và ở '+fmt(tpl.fp*100)+'% người không mắc bệnh. Chọn ngẫu nhiên một người, xác suất xét nghiệm dương tính bằng:',
+    val,[Math.round(tpl.p*tpl.sens*10000)/10000,Math.round(tpl.fp*10000)/10000,Math.round((tpl.sens+tpl.fp)/2*10000)/10000],
+    'P(+) = '+fmt(tpl.p)+'×'+fmt(tpl.sens)+' + '+fmt(1-tpl.p)+'×'+fmt(tpl.fp)+' = <b>'+fmt(val)+'</b>.',
+    "",{type:"tree",p:tpl.p});
+}
+function g19d(){
+  var t=pick(BAYES_TPL);
+  var post=t.p*t.r1/(t.p*t.r1+(1-t.p)*t.r2);
+  var val=Math.round(post*1000)/10;
+  return saQ("Bài 19 · Công thức Bayes",
+    'Hộp I chứa '+fmt(t.p*100)+'% số bi của cả hai hộp với tỉ lệ bi đỏ '+fmt(t.r1*100)+'%; hộp II chứa phần còn lại với tỉ lệ bi đỏ '+fmt(t.r2*100)+'%. Lấy ngẫu nhiên một bi từ một hộp được chọn ngẫu nhiên theo tỉ lệ trên và thấy bi đỏ. Tính xác suất bi đó thuộc hộp I, nhập theo <b>phần trăm</b> (ví dụ 37,5).',
+    val,'P(I|đỏ) = ('+fmt(t.p)+'×'+fmt(t.r1)+')/('+fmt(t.p)+'×'+fmt(t.r1)+' + '+fmt(1-t.p)+'×'+fmt(t.r2)+') = <b>'+fmt(val)+'%</b>.',
+    "Nhập số phần trăm",{type:"tree",p:t.p});
+}
+var GEN={11:[g11a,g11b,g11c,g11d],12:[g12a,g12b,g12c,g12d],13:[g13a,g13b,g13c,g13d],
+14:[g14a,g14b,g14c,g14d],15:[g15a,g15b,g15c,g15d],16:[g16a,g16b,g16c,g16d],
+17:[g17a,g17b,g17c,g17d],18:[g18a,g18b,g18c,g18d],19:[g19a,g19b,g19c,g19d]};
+/* Câu đúng – sai */
+function tfCalc(){
+  var a=pick([2,4,6]),b=ri(1,4),c=pick([1,2]);
+  var integral=a/2*c*c+b*c;
+  var pattern=shuffle([true,true,false,false]);
+  function claim(actual,delta,truth){return truth?actual:actual+delta;}
+  var v1=claim(a/2,1,pattern[0]),v2=claim(integral,2,pattern[1]),v3=claim(2*integral,3,pattern[2]),v4=claim(integral,-1,pattern[3]);
+  return tfQ("Bài 11–13 · Nguyên hàm, tích phân",
+    'Cho hàm số <span class="fx">f(x) = '+poly([[a,"x"],[b,""]])+'</span>. Xét tính đúng – sai của các mệnh đề sau:',
+    [{text:'Một nguyên hàm của f là <span class="fx">F(x) = '+poly([[v1,"x²"],[b,"x"]])+'</span>.',truth:pattern[0]},
+     {text:'<span class="fx">∫<sub>0</sub><sup>'+c+'</sup> f(x)dx = '+fmt(v2)+'</span>.',truth:pattern[1]},
+     {text:'<span class="fx">∫<sub>0</sub><sup>'+c+'</sup> 2f(x)dx = '+fmt(v3)+'</span>.',truth:pattern[2]},
+     {text:'Diện tích hình phẳng giới hạn bởi đồ thị f, trục Ox, <span class="fx">x = 0, x = '+c+'</span> bằng '+fmt(v4)+'.',truth:pattern[3]}],
+    'F(x) = '+poly([[a/2,"x²"],[b,"x"]])+' + C; ∫<sub>0</sub><sup>'+c+'</sup>f = '+fmt(integral)+'; ∫2f = '+fmt(2*integral)+'. Vì f &gt; 0 trên [0; '+c+'] nên diện tích bằng tích phân, tức '+fmt(integral)+'.',
+    {type:"integral",b:c});
+}
+function tfGeom(){
+  var n=[1,2,2],p=[ri(-1,2),ri(-1,2),ri(-1,2)];
+  var d=-(n[0]*p[0]+n[1]*p[1]+n[2]*p[2]);
+  var u=pick([[2,-1,0],[2,0,-1],[0,1,-1]]); /* u·n = 0 */
+  var pattern=shuffle([true,true,false,false]);
+  var distClaim=pattern[3]?0:2;
+  return tfQ("Bài 14–15 · Mặt phẳng, đường thẳng",
+    'Cho mặt phẳng <span class="fx">(P): '+planeEqStr(n,d)+'</span> và đường thẳng d qua <span class="fx">A'+pt(p[0],p[1],p[2])+'</span> có vectơ chỉ phương <span class="fx">u⃗ = '+pt(u[0],u[1],u[2])+'</span>. Xét tính đúng – sai:',
+    [{text:'Điểm A thuộc mặt phẳng (P).',truth:true},
+     {text:'Vectơ <span class="fx">n⃗ = (2; 4; 4)</span> là một vectơ pháp tuyến của (P).',truth:true},
+     {text:'Đường thẳng d vuông góc với mặt phẳng (P).',truth:false},
+     {text:'Khoảng cách từ A đến (P) bằng '+distClaim+'.',truth:pattern[3]}],
+    'Thay A vào (P) được 0 nên A ∈ (P) và d(A,(P)) = 0. VTPT (1; 2; 2) nhân 2 được (2; 4; 4). u⃗·n⃗ = 0 nên d song song hoặc nằm trong (P) — thực tế d nằm trong (P) vì A ∈ (P), không vuông góc.',
+    {type:"plane",n:n});
+}
+function tfSphere(){
+  var c=[ri(-2,2),ri(-2,2),ri(-2,2)],R=pick([3,4,5]);
+  var pattern=shuffle([true,false,true,false]);
+  var rClaim=pattern[0]?R:R+1;
+  var onPoint=[c[0]+R,c[1],c[2]];
+  return tfQ("Bài 16–17 · Góc và mặt cầu",
+    'Cho mặt cầu <span class="fx">(S): '+sphereExpanded(c,R)+'</span>. Xét tính đúng – sai của các mệnh đề sau:',
+    [{text:'Mặt cầu (S) có bán kính bằng '+rClaim+'.',truth:pattern[0]},
+     {text:'Tâm của (S) là <span class="fx">I'+pt(-c[0],-c[1],-c[2])+'</span>.',truth:(c[0]===0&&c[1]===0&&c[2]===0)},
+     {text:'Điểm <span class="fx">M'+pt(onPoint[0],onPoint[1],onPoint[2])+'</span> nằm trên mặt cầu (S).',truth:true},
+     {text:'Mặt phẳng tiếp xúc với (S) khi khoảng cách từ tâm I đến mặt phẳng lớn hơn bán kính.',truth:false}],
+    'Tâm I'+pt(c[0],c[1],c[2])+', R = '+R+'. IM = '+R+' nên M nằm trên (S). Mặt phẳng tiếp xúc khi khoảng cách từ I bằng đúng R; lớn hơn R thì mặt phẳng không cắt mặt cầu.',
+    {type:"sphere",R:R});
+}
+function tfProb(){
+  var t=pick(BAYES_TPL);
+  var total=t.p*t.r1+(1-t.p)*t.r2;
+  var post=t.p*t.r1/total;
+  var pattern=shuffle([true,true,false,false]);
+  var totalClaim=pattern[1]?Math.round(total*10000)/10000:Math.round((total+0.01)*10000)/10000;
+  var postClaim=pattern[2]?Math.round(post*1000)/10:Math.round((100-post*100)*10)/10;
+  return tfQ("Bài 18–19 · Xác suất có điều kiện",
+    'Máy A sản xuất '+fmt(t.p*100)+'% sản phẩm với tỉ lệ lỗi '+fmt(t.r1*100)+'%; máy B sản xuất phần còn lại với tỉ lệ lỗi '+fmt(t.r2*100)+'%. Lấy ngẫu nhiên một sản phẩm. Xét tính đúng – sai:',
+    [{text:'Xác suất sản phẩm do máy A sản xuất và bị lỗi bằng '+fmt(Math.round(t.p*t.r1*10000)/10000)+'.',truth:true},
+     {text:'Xác suất sản phẩm bị lỗi bằng '+fmt(totalClaim)+'.',truth:pattern[1]},
+     {text:'Biết sản phẩm bị lỗi, xác suất nó do máy A sản xuất bằng '+fmt(postClaim)+'%.',truth:pattern[2]},
+     {text:'Hai biến cố “sản phẩm do máy A sản xuất” và “sản phẩm bị lỗi” là độc lập.',truth:false}],
+    'P(A∩lỗi) = '+fmt(t.p)+'×'+fmt(t.r1)+' = '+fmt(Math.round(t.p*t.r1*10000)/10000)+'; P(lỗi) = '+fmt(Math.round(total*10000)/10000)+' (toàn phần); P(A|lỗi) = '+fmt(Math.round(post*1000)/10)+'% (Bayes). Vì tỉ lệ lỗi hai máy khác nhau nên hai biến cố không độc lập.',
+    {type:"tree",p:t.p});
+}
+
+/* ---------- Hình minh họa nhỏ trong câu hỏi ---------- */
+function drawFigure(cv,fig){
+  if(!cv||!fig)return;
+  var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="rgba(10,70,140,0.35)";ctx.fillRect(0,0,W,H);
+  ctx.lineWidth=2;ctx.font="600 15px 'Be Vietnam Pro',sans-serif";
+  if(fig.type==="integral"||fig.type==="curve"||fig.type==="area"){
+    var ox=46,oy=H-36,sx=(W-90)/3.4,sy=(H-70)/4.4;
+    ctx.strokeStyle="rgba(255,255,255,.75)";ctx.beginPath();
+    ctx.moveTo(14,oy);ctx.lineTo(W-14,oy);ctx.moveTo(ox,H-12);ctx.lineTo(ox,12);ctx.stroke();
+    ctx.fillStyle="#cfe6ff";ctx.fillText("x",W-26,oy+20);ctx.fillText("y",ox-20,24);ctx.fillText("O",ox-18,oy+20);
+    var b=fig.type==="area"?Math.min(fig.a,3):Math.min(fig.b||2,3);
+    /* vùng tô */
+    ctx.beginPath();ctx.moveTo(ox,oy);
+    for(var x=0;x<=b;x+=0.05){var y=fig.type==="area"?fig.a*x:0.55*x*x+0.25;ctx.lineTo(ox+x*sx,oy-Math.min(y,4.2)*sy);}
+    if(fig.type==="area"){for(var x2=b;x2>=0;x2-=0.05){ctx.lineTo(ox+x2*sx,oy-Math.min(x2*x2*0.55,4.2)*sy);}}
+    else ctx.lineTo(ox+b*sx,oy);
+    ctx.closePath();ctx.fillStyle="rgba(255,228,92,.45)";ctx.fill();
+    ctx.strokeStyle="#57c8ff";ctx.lineWidth=3;ctx.beginPath();
+    for(var x3=0;x3<=3.1;x3+=0.05){var y3=0.55*x3*x3+0.25;var px=ox+x3*sx,py=oy-Math.min(y3,4.2)*sy;if(x3===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+    ctx.stroke();
+    if(fig.type==="area"){ctx.strokeStyle="#ffe45c";ctx.beginPath();ctx.moveTo(ox,oy);
+      ctx.lineTo(ox+b*sx,oy-Math.min(fig.a*b,4.2)*sy);ctx.stroke();}
+    ctx.strokeStyle="rgba(255,255,255,.6)";ctx.setLineDash([5,5]);ctx.beginPath();
+    ctx.moveTo(ox+b*sx,oy);ctx.lineTo(ox+b*sx,oy-Math.min(fig.type==="area"?fig.a*b:0.55*b*b+0.25,4.2)*sy);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle="#ffe45c";ctx.fillText(fmt(b),ox+b*sx-6,oy+20);
+    return;
+  }
+  if(fig.type==="tree"){
+    var p=fig.p||0.6;
+    ctx.strokeStyle="#57c8ff";ctx.lineWidth=3;
+    function node(x,y,label,col){ctx.beginPath();ctx.arc(x,y,17,0,7);ctx.fillStyle=col;ctx.fill();ctx.fillStyle="#04264f";ctx.textAlign="center";ctx.fillText(label,x,y+5);ctx.textAlign="left";}
+    function branch(x1,y1,x2,y2,label){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.fillStyle="#ffe45c";ctx.fillText(label,(x1+x2)/2-14,(y1+y2)/2-8);}
+    node(52,H/2,"•","#ffe45c");
+    branch(69,H/2,190,H*0.28,fmt(Math.round(p*100)/100));
+    branch(69,H/2,190,H*0.72,fmt(Math.round((1-p)*100)/100));
+    node(207,H*0.28,"A","#57c8ff");node(207,H*0.72,"B","#57c8ff");
+    branch(224,H*0.28,350,H*0.14,"");branch(224,H*0.28,350,H*0.42,"");
+    branch(224,H*0.72,350,H*0.58,"");branch(224,H*0.72,350,H*0.86,"");
+    node(367,H*0.14,"✓","#5df0a5");node(367,H*0.42,"✗","#ff9aa4");
+    node(367,H*0.58,"✓","#5df0a5");node(367,H*0.86,"✗","#ff9aa4");
+    return;
+  }
+  /* Hình 3D tĩnh: mặt phẳng / đường thẳng / mặt cầu / góc */
+  var yaw=-0.65,pitch=0.52,scale=52,cx=W/2,cy=H/2+8;
+  function proj(pt3){
+    var x=pt3[0],y=pt3[1],z=pt3[2];
+    var x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);
+    var z2=y1*Math.sin(pitch)+z*Math.cos(pitch);
+    return [cx+x1*scale,cy-z2*scale];
+  }
+  function seg(a,b,col,w){var p1=proj(a),p2=proj(b);ctx.strokeStyle=col;ctx.lineWidth=w||2;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();}
+  function dot(a,col,r){var p1=proj(a);ctx.beginPath();ctx.arc(p1[0],p1[1],r||5,0,7);ctx.fillStyle=col;ctx.fill();}
+  seg([-2.4,0,0],[2.4,0,0],"#ff9aa4");seg([0,-2.4,0],[0,2.4,0],"#5df0a5");seg([0,0,-2.2],[0,0,2.4],"#57c8ff");
+  ctx.fillStyle="#ff9aa4";var lx=proj([2.55,0,0]);ctx.fillText("x",lx[0],lx[1]);
+  ctx.fillStyle="#5df0a5";var ly=proj([0,2.55,0]);ctx.fillText("y",ly[0],ly[1]);
+  ctx.fillStyle="#57c8ff";var lz=proj([0,0,2.55]);ctx.fillText("z",lz[0],lz[1]);
+  if(fig.type==="plane"){
+    var n=fig.n||[1,2,2],nl=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);
+    var nn=[n[0]/nl,n[1]/nl,n[2]/nl];
+    var ref=Math.abs(nn[2])<0.9?[0,0,1]:[1,0,0];
+    var u=[nn[1]*ref[2]-nn[2]*ref[1],nn[2]*ref[0]-nn[0]*ref[2],nn[0]*ref[1]-nn[1]*ref[0]];
+    var ul=Math.sqrt(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]);u=u.map(function(v){return v/ul*1.9;});
+    var v=[nn[1]*u[2]-nn[2]*u[1],nn[2]*u[0]-nn[0]*u[2],nn[0]*u[1]-nn[1]*u[0]];
+    v=v.map(function(x){return x/1.9*1.9;});
+    var corners=[[u[0]+v[0],u[1]+v[1],u[2]+v[2]],[u[0]-v[0],u[1]-v[1],u[2]-v[2]],[-u[0]-v[0],-u[1]-v[1],-u[2]-v[2]],[-u[0]+v[0],-u[1]+v[1],-u[2]+v[2]]];
+    ctx.beginPath();corners.forEach(function(cn,i){var pp=proj(cn);if(i===0)ctx.moveTo(pp[0],pp[1]);else ctx.lineTo(pp[0],pp[1]);});
+    ctx.closePath();ctx.fillStyle="rgba(255,228,92,.32)";ctx.fill();ctx.strokeStyle="#ffe45c";ctx.lineWidth=2;ctx.stroke();
+    seg([0,0,0],[nn[0]*2,nn[1]*2,nn[2]*2],"#ffe45c",3);dot([nn[0]*2,nn[1]*2,nn[2]*2],"#ffe45c",5);
+    var np=proj([nn[0]*2.25,nn[1]*2.25,nn[2]*2.25]);ctx.fillStyle="#ffe45c";ctx.fillText("n⃗",np[0],np[1]);
+  }else if(fig.type==="line"){
+    var uu=fig.u||[1,2,-1],ul2=Math.sqrt(uu[0]*uu[0]+uu[1]*uu[1]+uu[2]*uu[2]);
+    var dir=uu.map(function(x){return x/ul2*2.2;});
+    seg([-dir[0],-dir[1],-dir[2]],dir,"#ffe45c",3.5);
+    dot([0,0,0],"#fff",6);dot([dir[0]*0.55,dir[1]*0.55,dir[2]*0.55],"#57c8ff",6);
+    var up=proj([dir[0]*1.12,dir[1]*1.12,dir[2]*1.12]);ctx.fillStyle="#ffe45c";ctx.fillText("d",up[0],up[1]);
+  }else if(fig.type==="sphere"){
+    var R=1.75;
+    for(var i=0;i<6;i++){var phi=i*Math.PI/6;ctx.beginPath();
+      for(var j=0;j<=40;j++){var th=j/40*Math.PI*2;
+        var pp=proj([R*Math.cos(phi)*Math.cos(th),R*Math.cos(phi)*Math.sin(th),R*Math.sin(phi)]);
+        if(j===0)ctx.moveTo(pp[0],pp[1]);else ctx.lineTo(pp[0],pp[1]);}
+      ctx.strokeStyle=i===0?"#ffe45c":"rgba(87,200,255,.55)";ctx.lineWidth=i===0?2.5:1.4;ctx.stroke();}
+    for(var k=0;k<6;k++){var th2=k*Math.PI/6;ctx.beginPath();
+      for(var j2=0;j2<=40;j2++){var ph=j2/40*Math.PI*2;
+        var pp2=proj([R*Math.cos(ph)*Math.cos(th2),R*Math.cos(ph)*Math.sin(th2),R*Math.sin(ph)]);
+        if(j2===0)ctx.moveTo(pp2[0],pp2[1]);else ctx.lineTo(pp2[0],pp2[1]);}
+      ctx.strokeStyle="rgba(87,200,255,.55)";ctx.lineWidth=1.4;ctx.stroke();}
+    dot([0,0,0],"#ffe45c",5);seg([0,0,0],[R*0.72,R*0.72,0],"#ffe45c",2.5);
+    var rp=proj([R*0.45,R*0.45,0.22]);ctx.fillStyle="#ffe45c";ctx.fillText("R = "+(fig.R||""),rp[0],rp[1]);
+  }else if(fig.type==="angle"){
+    var deg=fig.deg||45,rad=deg*Math.PI/180;
+    seg([0,0,0],[2.2,0,0],"#ffe45c",3.5);
+    seg([0,0,0],[2.2*Math.cos(rad),2.2*Math.sin(rad),0.55],"#57c8ff",3.5);
+    ctx.beginPath();
+    for(var s=0;s<=24;s++){var t=s/24*rad;var pp3=proj([1.15*Math.cos(t),1.15*Math.sin(t),0.55*t/rad*0.5]);
+      if(s===0)ctx.moveTo(pp3[0],pp3[1]);else ctx.lineTo(pp3[0],pp3[1]);}
+    ctx.strokeStyle="#5df0a5";ctx.lineWidth=2.5;ctx.stroke();
+    dot([0,0,0],"#fff",5);
+    ctx.fillStyle="#5df0a5";ctx.fillText(deg+"°",cx+52,cy-16);
+  }
+}
+/* ---------- Hiển thị câu hỏi ---------- */
+var LETTERS=["A","B","C","D"];
+function questionHTML(q,idx,label){
+  var h='<div class="qcard" data-qidx="'+idx+'">';
+  h+='<div class="qhead"><span class="qnum">'+label+'</span><span class="qtopic">'+esc(q.topic)+'</span></div>';
+  h+='<div class="qtext">'+q.q+'</div>';
+  if(q.fig)h+='<canvas class="qfig" width="440" height="250" data-fig="'+idx+'" aria-label="Hình minh họa"></canvas>';
+  if(q.kind==="mcq"){
+    h+='<div class="options">';
+    q.options.forEach(function(op,i){
+      h+='<button type="button" class="opt" data-opt="'+i+'"><span class="letter">'+LETTERS[i]+'.</span>'+op+'</button>';
+    });
+    h+='</div>';
+  }else if(q.kind==="tf"){
+    q.statements.forEach(function(st,i){
+      h+='<div class="tf-row"><div class="stmt"><b>'+ "abcd"[i]+')</b> '+st.text+'</div>'
+        +'<div class="tf-btns"><button type="button" class="tf-btn" data-tf="'+i+'" data-val="1">Đúng</button>'
+        +'<button type="button" class="tf-btn" data-tf="'+i+'" data-val="0">Sai</button></div></div>';
+    });
+  }else{
+    h+='<div class="sa-row"><input class="sa-input" type="text" inputmode="decimal" placeholder="'+esc(q.hint)+'" aria-label="Đáp số"></div>';
+  }
+  h+='<div class="solution"></div></div>';
+  return h;
+}
+function bindQuestionCards(container,questions,state){
+  container.querySelectorAll(".qcard").forEach(function(card){
+    var idx=+card.getAttribute("data-qidx");
+    var cv=card.querySelector("canvas.qfig");
+    if(cv)drawFigure(cv,questions[idx].fig);
+    card.querySelectorAll(".opt").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(state.locked)return;
+        state.answers[idx]=+btn.getAttribute("data-opt");
+        card.querySelectorAll(".opt").forEach(function(b){b.classList.toggle("selected",b===btn);});
+      });
+    });
+    card.querySelectorAll(".tf-btn").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(state.locked)return;
+        var i=+btn.getAttribute("data-tf");
+        if(!Array.isArray(state.answers[idx]))state.answers[idx]=[null,null,null,null];
+        state.answers[idx][i]=btn.getAttribute("data-val")==="1";
+        card.querySelectorAll('.tf-btn[data-tf="'+i+'"]').forEach(function(b){b.classList.toggle("selected",b===btn);});
+      });
+    });
+    var inp=card.querySelector(".sa-input");
+    if(inp)inp.addEventListener("input",function(){state.answers[idx]=inp.value;});
+  });
+}
+function parseNum(s){
+  if(s===null||s===undefined)return NaN;
+  return parseFloat(String(s).trim().replace(/\s/g,"").replace(",","."));
+}
+function gradeQuestion(q,ans){
+  if(q.kind==="mcq")return {score:ans===q.answer?1:0,max:1,correct:ans===q.answer};
+  if(q.kind==="sa"){
+    var v=parseNum(ans);
+    var ok=!isNaN(v)&&Math.abs(v-q.answer)<=0.011;
+    return {score:ok?1:0,max:1,correct:ok};
+  }
+  var right=0;
+  q.statements.forEach(function(st,i){if(ans&&ans[i]===st.truth)right++;});
+  var map=[0,0.1,0.25,0.5,1];
+  return {score:map[right],max:1,correct:right===4,right:right};
+}
+function revealQuestion(card,q,ans){
+  var g=gradeQuestion(q,ans);
+  if(q.kind==="mcq"){
+    card.querySelectorAll(".opt").forEach(function(btn,i){
+      btn.disabled=true;
+      if(i===q.answer)btn.classList.add("correct");
+      else if(i===ans)btn.classList.add("wrong");
+    });
+  }else if(q.kind==="tf"){
+    card.querySelectorAll(".tf-btn").forEach(function(btn){
+      btn.disabled=true;
+      var i=+btn.getAttribute("data-tf"),val=btn.getAttribute("data-val")==="1";
+      var chosen=ans&&ans[i]===val;
+      if(val===q.statements[i].truth&&chosen)btn.classList.add("correct");
+      else if(chosen&&val!==q.statements[i].truth)btn.classList.add("wrong");
+      else if(val===q.statements[i].truth)btn.style.borderColor="var(--green)";
+    });
+  }else{
+    var inp=card.querySelector(".sa-input");
+    if(inp){inp.disabled=true;inp.classList.add(g.correct?"correct":"wrong");}
+  }
+  var sol=card.querySelector(".solution");
+  var verdict=q.kind==="tf"
+    ?(g.right===4?"✓ Đúng cả 4 ý — được 1 điểm":"Đúng "+g.right+"/4 ý — được "+fmt(g.score)+" điểm")
+    :(g.correct?"✓ Chính xác!":"✗ Chưa đúng.");
+  sol.innerHTML='<div class="verdict '+(g.correct?"ok":"bad")+'">'+verdict+'</div>'
+    +'<div><b>Lời giải:</b> '+q.solution+'</div>'
+    +(q.kind==="mcq"?'<div class="final">Đáp án đúng: '+LETTERS[q.answer]+'</div>':"")
+    +(q.kind==="sa"?'<div class="final">Đáp số: '+fmt(q.answer)+'</div>':"")
+    +(q.kind==="tf"?'<div class="final">Đáp án: '+q.statements.map(function(st,i){return "abcd"[i]+") "+(st.truth?"Đúng":"Sai");}).join(" · ")+'</div>':"");
+  sol.classList.add("show");
+  return g;
+}
+
+/* ---------- Điều hướng ---------- */
+var currentLesson=null;
+function showView(id){
+  ["homeView","lessonView","examView"].forEach(function(v){
+    document.getElementById(v).classList.toggle("hidden",v!==id);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderHome(){
+  var h="";
+  CHAPTERS.forEach(function(ch){
+    h+='<h2 class="chapter-title">'+ch.name+'</h2><p class="chapter-sub">'+ch.sub+'</p><div class="lesson-grid">';
+    ch.lessons.forEach(function(id){
+      var L=LESSONS[id];
+      h+='<button type="button" class="lesson-card" data-lesson="'+id+'">'
+        +'<span class="lesson-num">Bài '+id+'</span><h3>'+L.title+'</h3><p>'+L.desc+'</p>'
+        +'<div class="go">Lý thuyết · Ví dụ · Luyện tập · Mô phỏng · Đề ôn tập →</div></button>';
+    });
+    h+='</div>';
+  });
+  document.getElementById("lessonHome").innerHTML=h;
+  document.querySelectorAll("[data-lesson]").forEach(function(btn){
+    btn.addEventListener("click",function(){openLesson(+btn.getAttribute("data-lesson"));});
+  });
+}
+function chapterOf(id){
+  for(var i=0;i<CHAPTERS.length;i++)if(CHAPTERS[i].lessons.indexOf(id)>=0)return CHAPTERS[i].name;
+  return "";
+}
+function openLesson(id){
+  currentLesson=id;
+  var L=LESSONS[id];
+  document.getElementById("lessonTitle").textContent="Bài "+id+". "+L.title;
+  document.getElementById("lessonMeta").textContent=chapterOf(id)+" — Toán 12, Kết nối tri thức với cuộc sống, Tập 2. "+L.desc;
+  document.getElementById("panel-theory").innerHTML=L.theory;
+  document.getElementById("panel-examples").innerHTML=
+    '<p style="color:var(--muted)">Đọc kĩ từng bước, đặc biệt là chỗ kiểm tra lại kết quả. Sau đó sang tab Luyện tập để tự làm với số liệu mới.</p>'
+    +L.examples.map(function(ex){
+      return '<div class="example"><h4>'+ex.title+'</h4>'+ex.body+'<div class="sol"><b>Lời giải</b>'+ex.sol+'</div></div>';
+    }).join("");
+  switchTab("theory");
+  newPractice();
+  newMini();
+  initSim(id);
+  showView("lessonView");
+  logLearningEvent("Mở bài học", "Bài "+id+". "+L.title, "", Math.round((Date.now()-sessionStartedAt)/1000), chapterOf(id));
+}
+function switchTab(name){
+  document.querySelectorAll("#lessonTabs .tab").forEach(function(t){
+    t.classList.toggle("active",t.getAttribute("data-tab")===name);
+  });
+  ["theory","examples","practice","sim","mini"].forEach(function(n){
+    document.getElementById("panel-"+n).classList.toggle("hidden",n!==name);
+  });
+  if(name==="sim")drawSim();
+}
+/* ---------- Luyện tập từng bài ---------- */
+var practiceState={answers:[],locked:false,questions:[]};
+function newPractice(){
+  var gens=shuffle(GEN[currentLesson]).slice(0,3);
+  practiceState={answers:[null,null,null],locked:false,questions:gens.map(function(g){return g();}),checked:[false,false,false],score:0,logged:false,startedAt:Date.now()};
+  var panel=document.getElementById("panel-practice");
+  panel.innerHTML='<div class="toolbar"><div><b style="font-size:18px">Luyện tập Bài '+currentLesson+'</b>'
+    +'<div style="color:var(--muted);font-size:14px">Chọn đáp án rồi bấm Kiểm tra từng câu để xem lời giải ngay.</div></div>'
+    +'<div class="spacer"></div><button type="button" class="btn" id="practiceRedo">↻ Làm lại – đổi số liệu</button></div>'
+    +practiceState.questions.map(function(q,i){
+      return questionHTML(q,i,"Câu "+(i+1))
+        .replace('<div class="solution"></div>',
+          '<div class="toolbar" style="margin:16px 0 0"><button type="button" class="btn cyan check-btn" data-check="'+i+'">Kiểm tra</button></div><div class="solution"></div>');
+    }).join("");
+  bindQuestionCards(panel,practiceState.questions,practiceState);
+  panel.querySelectorAll(".check-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var i=+btn.getAttribute("data-check");
+      var card=panel.querySelector('.qcard[data-qidx="'+i+'"]');
+      var q=practiceState.questions[i];
+      if(practiceState.answers[i]===null||practiceState.answers[i]===""||practiceState.answers[i]===undefined){
+        var sol=card.querySelector(".solution");
+        sol.innerHTML='<div class="verdict bad">Em hãy chọn hoặc nhập đáp án trước đã nhé.</div>';
+        sol.classList.add("show");return;
+      }
+      var g=revealQuestion(card,q,practiceState.answers[i]);
+      btn.disabled=true;
+      if(!practiceState.checked[i]){
+        practiceState.checked[i]=true;
+        practiceState.score+=g.score;
+      }
+      if(!practiceState.logged && practiceState.checked.every(function(v){return v;})){
+        practiceState.logged=true;
+        var practiceScore=Math.round(practiceState.score/practiceState.questions.length*100)/10;
+        logLearningEvent("Làm luyện tập", "Bài "+currentLesson+". "+LESSONS[currentLesson].title,
+          practiceScore, Math.round((Date.now()-practiceState.startedAt)/1000),
+          "Đúng "+fmt(practiceState.score)+"/"+practiceState.questions.length+" câu luyện tập");
+      }
+    });
+  });
+  document.getElementById("practiceRedo").addEventListener("click",newPractice);
+}
+/* ---------- Đề ôn tập từng bài ---------- */
+var miniState={answers:[],locked:false,questions:[]};
+function newMini(){
+  var pool=shuffle(GEN[currentLesson].concat(shuffle(GEN[currentLesson]).slice(0,2)));
+  miniState={answers:[null,null,null,null,null,null],locked:false,questions:pool.map(function(g){return g();}),startedAt:Date.now()};
+  var panel=document.getElementById("panel-mini");
+  panel.innerHTML='<div class="toolbar"><div><b style="font-size:18px">Đề ôn tập Bài '+currentLesson+' — 6 câu</b>'
+    +'<div style="color:var(--muted);font-size:14px">Làm hết rồi nộp để xem điểm và lời giải. Làm lại sẽ đổi thứ tự câu, số liệu và hình minh họa.</div></div>'
+    +'<div class="spacer"></div><button type="button" class="btn" id="miniRedo">↻ Đề mới</button></div>'
+    +'<div class="result" id="miniResult"></div>'
+    +miniState.questions.map(function(q,i){return questionHTML(q,i,"Câu "+(i+1));}).join("")
+    +'<div class="toolbar"><button type="button" class="btn primary" id="miniSubmit">Nộp bài</button>'
+    +'<button type="button" class="btn" id="miniRedo2">↻ Làm lại – đề mới</button></div>';
+  bindQuestionCards(panel,miniState.questions,miniState);
+  document.getElementById("miniRedo").addEventListener("click",newMini);
+  document.getElementById("miniRedo2").addEventListener("click",function(){newMini();window.scrollTo({top:0,behavior:"smooth"});});
+  document.getElementById("miniSubmit").addEventListener("click",function(){
+    if(miniState.locked)return;
+    miniState.locked=true;
+    var score=0;
+    miniState.questions.forEach(function(q,i){
+      var card=panel.querySelector('.qcard[data-qidx="'+i+'"]');
+      score+=revealQuestion(card,q,miniState.answers[i]).score;
+    });
+    var res=document.getElementById("miniResult");
+    res.innerHTML='<div class="score">'+fmt(score)+' / 6 câu đúng</div>'
+      +'<div>Quy đổi thang 10: <b>'+fmt(Math.round(score/6*100)/10)+' điểm</b>. '
+      +(score>=5?"Rất tốt! Em đã nắm chắc bài này.":score>=3?"Khá rồi — xem lại lời giải các câu sai rồi làm đề mới nhé.":"Hãy đọc lại lý thuyết và ví dụ, sau đó làm lại với đề mới.")
+      +'</div>';
+    res.classList.add("show");
+    res.scrollIntoView({behavior:"smooth",block:"center"});
+    logLearningEvent("Nộp đề ôn tập từng bài", "Bài "+currentLesson+". "+LESSONS[currentLesson].title,
+      Math.round(score/6*100)/10, Math.round((Date.now()-miniState.startedAt)/1000),
+      "Đúng "+fmt(score)+"/6 câu đề ôn tập bài");
+  });
+}
+/* ---------- Đề ôn luyện 22 câu ---------- */
+var examState={answers:[],locked:false,questions:[],timer:null,seconds:5400};
+function buildExamQuestions(){
+  var part1=shuffle([g11a,g12a,g12c,g13b,g14a,g14b,g15a,g15b,g16a,g17a,g18a,g19a]).map(function(g){return g();});
+  var part2=shuffle([tfCalc,tfGeom,tfSphere,tfProb]).map(function(g){return g();});
+  var part3=shuffle([g12d,g13d,g14d,g15d,g17d,g19d]).map(function(g){return g();});
+  return {part1:part1,part2:part2,part3:part3};
+}
+function newExam(){
+  var built=buildExamQuestions();
+  examState.questions=built.part1.concat(built.part2).concat(built.part3);
+  examState.answers=examState.questions.map(function(){return null;});
+  examState.locked=false;
+  examState.seconds=5400;
+  examState.startedAt=Date.now();
+  var body=document.getElementById("examBody");
+  var h='<h3 class="part-title">Phần I. Trắc nghiệm nhiều phương án lựa chọn</h3>'
+    +'<p class="part-sub">12 câu, mỗi câu chọn một phương án đúng nhất. Mỗi câu đúng được 0,25 điểm.</p>';
+  built.part1.forEach(function(q,i){h+=questionHTML(q,i,"Câu "+(i+1));});
+  h+='<h3 class="part-title">Phần II. Trắc nghiệm đúng – sai</h3>'
+    +'<p class="part-sub">4 câu, mỗi câu có 4 ý a, b, c, d. Đúng 1/2/3/4 ý được lần lượt 0,1 / 0,25 / 0,5 / 1 điểm cho câu đó.</p>';
+  built.part2.forEach(function(q,i){h+=questionHTML(q,12+i,"Câu "+(13+i));});
+  h+='<h3 class="part-title">Phần III. Trắc nghiệm trả lời ngắn</h3>'
+    +'<p class="part-sub">6 câu, nhập đáp số vào ô trống. Mỗi câu đúng được 0,5 điểm.</p>';
+  built.part3.forEach(function(q,i){h+=questionHTML(q,16+i,"Câu "+(17+i));});
+  body.innerHTML=h;
+  bindQuestionCards(body,examState.questions,examState);
+  ["examResult","examResultBottom"].forEach(function(id){
+    var el=document.getElementById(id);el.classList.remove("show");el.innerHTML="";
+  });
+  document.getElementById("examSubmitBtn").disabled=false;
+  startExamTimer();
+}
+function startExamTimer(){
+  if(examState.timer)clearInterval(examState.timer);
+  updateTimer();
+  examState.timer=setInterval(function(){
+    if(examState.locked)return;
+    examState.seconds--;
+    updateTimer();
+    if(examState.seconds<=0)submitExam(true);
+  },1000);
+}
+function updateTimer(){
+  var s=Math.max(0,examState.seconds);
+  var mm=String(Math.floor(s/60)).padStart(2,"0"),ss=String(s%60).padStart(2,"0");
+  var el=document.getElementById("examTimer");
+  el.textContent="⏱ "+mm+":"+ss;
+  el.classList.toggle("low",s<600);
+}
+function submitExam(auto){
+  if(examState.locked)return;
+  examState.locked=true;
+  if(examState.timer)clearInterval(examState.timer);
+  var body=document.getElementById("examBody");
+  var s1=0,s2=0,s3=0;
+  examState.questions.forEach(function(q,i){
+    var card=body.querySelector('.qcard[data-qidx="'+i+'"]');
+    var g=revealQuestion(card,q,examState.answers[i]);
+    if(i<12)s1+=g.score*0.25;
+    else if(i<16)s2+=g.score;
+    else s3+=g.score*0.5;
+  });
+  var total=Math.round((s1+s2+s3)*100)/100;
+  var msg=total>=8?"Xuất sắc! Em đã sẵn sàng cho kì thi tốt nghiệp."
+    :total>=6.5?"Khá tốt! Xem lại các câu sai trong lời giải rồi làm đề mới để củng cố."
+    :total>=5?"Đạt yêu cầu. Hãy ôn lại các bài còn yếu và thử lại với đề mới."
+    :"Đừng nản — đọc lời giải từng câu, quay lại lý thuyết của các bài tương ứng rồi làm lại nhé.";
+  var html='<div class="score">'+fmt(total)+' / 10 điểm</div>'
+    +'<div>'+(auto?"Đã hết 90 phút, bài được nộp tự động. ":"")
+    +'Phần I: <b>'+fmt(Math.round(s1*100)/100)+'/3</b> · Phần II: <b>'+fmt(Math.round(s2*100)/100)+'/4</b> · Phần III: <b>'+fmt(Math.round(s3*100)/100)+'/3</b></div>'
+    +'<div>'+msg+'</div>'
+    +'<div style="margin-top:10px"><button type="button" class="btn primary" onclick="redoExam()">↻ Làm lại – đề mới (đổi thứ tự, số liệu, hình vẽ)</button></div>';
+  ["examResult","examResultBottom"].forEach(function(id){
+    var el=document.getElementById(id);el.innerHTML=html;el.classList.add("show");
+  });
+  document.getElementById("examSubmitBtn").disabled=true;
+  document.getElementById("examResult").scrollIntoView({behavior:"smooth",block:"center"});
+  logLearningEvent("Nộp đề ôn luyện 22 câu", "Đề tổng hợp Toán 12 KNTT tập 2", total,
+    Math.max(0,5400-examState.seconds),
+    "Phần I "+fmt(Math.round(s1*100)/100)+"/3; Phần II "+fmt(Math.round(s2*100)/100)+"/4; Phần III "+fmt(Math.round(s3*100)/100)+"/3"+(auto?"; nộp tự động hết giờ":""));
+}
+function redoExam(){newExam();window.scrollTo({top:0,behavior:"smooth"});}
+function openExam(){newExam();showView("examView");}
+
+/* ---------- Mô phỏng Canvas 2D / 3D ---------- */
+var SIM_DEFS={
+11:{title:"Họ nguyên hàm F(x) + C trượt theo hằng số C",hint:"Kéo thanh trượt để đổi hệ số a, số mũ n và hằng số C. Đường vàng là f(x) = a·xⁿ, đường xanh là một nguyên hàm F(x) = a/(n+1)·xⁿ⁺¹ + C — đổi C chỉ làm đồ thị nguyên hàm trượt lên/xuống, hình dạng không đổi.",
+ sliders:[{key:"a",label:"Hệ số a",min:1,max:3,step:1,val:2},{key:"n",label:"Số mũ n",min:1,max:3,step:1,val:2},{key:"C",label:"Hằng số C",min:-2,max:2,step:0.5,val:0.5}]},
+12:{title:"Tổng Riemann tiến tới tích phân xác định",hint:"Hàm f(x) = x² + 1 trên [0; b]. Tăng số hình chữ nhật n để thấy tổng diện tích các hình chữ nhật (lấy điểm giữa) tiến dần tới giá trị tích phân đúng.",
+ sliders:[{key:"n",label:"Số hình chữ nhật n",min:2,max:40,step:1,val:6},{key:"b",label:"Cận trên b",min:1,max:3,step:0.5,val:2}]},
+13:{title:"Diện tích giữa parabol y = x² và đường thẳng y = a·x",hint:"Kéo a để thay đổi đường thẳng. Vùng tô vàng là miền giới hạn bởi hai đồ thị; diện tích của nó bằng a³/6.",
+ sliders:[{key:"a",label:"Hệ số a của đường thẳng",min:1,max:4,step:0.5,val:2.5}]},
+14:{title:"Mặt phẳng trong không gian và vectơ pháp tuyến",hint:"Kéo chuột (hoặc vuốt) trên hình để xoay không gian 3D. Kéo các thanh trượt để đổi vectơ pháp tuyến n⃗ = (a; b; c); mặt phẳng luôn vuông góc với mũi tên vàng n⃗.",
+ sliders:[{key:"a",label:"a (hệ số của x)",min:-2,max:2,step:1,val:1},{key:"b",label:"b (hệ số của y)",min:-2,max:2,step:1,val:1},{key:"c",label:"c (hệ số của z)",min:-2,max:2,step:1,val:1}],drag:true},
+15:{title:"Điểm chạy trên đường thẳng tham số",hint:"Kéo chuột (hoặc vuốt) để xoay không gian 3D. Kéo thanh trượt t để điểm M chạy dọc đường thẳng qua A(1; −1; 0) có vectơ chỉ phương u⃗ = (1; 2; −1).",
+ sliders:[{key:"t",label:"Tham số t",min:-1.5,max:1.5,step:0.1,val:0.5}],drag:true},
+16:{title:"Góc giữa hai vectơ trong không gian",hint:"Kéo chuột (hoặc vuốt) để xoay không gian 3D. Kéo thanh trượt để mở góc φ giữa hai vectơ; cos φ giảm dần khi góc mở rộng và bằng 0 khi hai vectơ vuông góc.",
+ sliders:[{key:"deg",label:"Góc φ (độ)",min:0,max:180,step:5,val:50}],drag:true},
+17:{title:"Mặt cầu: tâm và bán kính",hint:"Kéo chuột (hoặc vuốt) để xoay mặt cầu 3D. Kéo thanh trượt để đổi bán kính R và hoành độ tâm; đoạn vàng là một bán kính.",
+ sliders:[{key:"R",label:"Bán kính R",min:0.8,max:2.2,step:0.1,val:1.6},{key:"cx",label:"Hoành độ tâm a",min:-1,max:1,step:0.25,val:0}],drag:true},
+18:{title:"Sơ đồ hình cây hai giai đoạn",hint:"Kéo các thanh trượt để đổi P(A), P(B|A) và P(B|Ā). Độ đậm của nhánh tỉ lệ với xác suất; ô kết quả cho P(A∩B), P(B) và P(A|B).",
+ sliders:[{key:"pa",label:"P(A) (%)",min:10,max:90,step:5,val:60},{key:"pba",label:"P(B|A) (%)",min:0,max:100,step:5,val:50},{key:"pbna",label:"P(B|Ā) (%)",min:0,max:100,step:5,val:20}]},
+19:{title:"Công thức Bayes qua sơ đồ hình cây",hint:"Một máy do A sản xuất với xác suất ban đầu P(A); tỉ lệ lỗi của A và B thay đổi bằng thanh trượt. Thanh ngang ở dưới cho xác suất hậu nghiệm P(A|lỗi) — hãy thử để thấy nó khác xa P(A) ban đầu.",
+ sliders:[{key:"pa",label:"P(A) ban đầu (%)",min:10,max:90,step:5,val:60},{key:"r1",label:"Tỉ lệ lỗi của A (%)",min:1,max:20,step:1,val:2},{key:"r2",label:"Tỉ lệ lỗi của B (%)",min:1,max:20,step:1,val:5}]}
+};
+var simState={lesson:null,params:{},yaw:-0.65,pitch:0.52};
+function initSim(id){
+  var def=SIM_DEFS[id];
+  simState.lesson=id;simState.params={};simState.yaw=-0.65;simState.pitch=0.52;
+  def.sliders.forEach(function(s){simState.params[s.key]=s.val;});
+  var panel=document.getElementById("panel-sim");
+  panel.innerHTML='<h3 style="margin-top:0">Mô phỏng: '+def.title+'</h3>'
+    +'<div class="sim-wrap"><canvas id="simCanvas" class="sim-canvas'+(def.drag?" drag":"")+'" width="920" height="540" aria-label="Khung mô phỏng tương tác"></canvas>'
+    +'<div class="sim-controls">'+def.sliders.map(function(s){
+      return '<div class="sim-ctl"><label for="sim-'+s.key+'">'+s.label+'<output id="out-'+s.key+'">'+fmt(s.val)+'</output></label>'
+        +'<input type="range" id="sim-'+s.key+'" min="'+s.min+'" max="'+s.max+'" step="'+s.step+'" value="'+s.val+'"></div>';
+    }).join("")+'</div>'
+    +'<div class="sim-readout" id="simReadout"></div>'
+    +'<p class="sim-hint">'+def.hint+'</p></div>';
+  def.sliders.forEach(function(s){
+    var input=document.getElementById("sim-"+s.key);
+    input.addEventListener("input",function(){
+      simState.params[s.key]=parseFloat(input.value);
+      document.getElementById("out-"+s.key).textContent=fmt(parseFloat(input.value));
+      drawSim();
+    });
+  });
+  if(def.drag){
+    var cv=document.getElementById("simCanvas"),dragging=false,lx=0,ly=0;
+    cv.addEventListener("pointerdown",function(e){dragging=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);});
+    cv.addEventListener("pointermove",function(e){
+      if(!dragging)return;
+      simState.yaw+=(e.clientX-lx)*0.01;
+      simState.pitch+=(e.clientY-ly)*0.01;
+      simState.pitch=Math.max(-1.35,Math.min(1.35,simState.pitch));
+      lx=e.clientX;ly=e.clientY;drawSim();
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){cv.addEventListener(ev,function(){dragging=false;});});
+  }
+}
+function simCtx(){
+  var cv=document.getElementById("simCanvas");
+  if(!cv)return null;
+  var ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.font="600 19px 'Be Vietnam Pro',sans-serif";ctx.lineWidth=2;
+  return {cv:cv,ctx:ctx,W:cv.width,H:cv.height};
+}
+function axes2D(s,xmin,xmax,ymin,ymax){
+  var padL=70,padR=30,padT=34,padB=52;
+  var sx=(s.W-padL-padR)/(xmax-xmin),sy=(s.H-padT-padB)/(ymax-ymin);
+  function X(x){return padL+(x-xmin)*sx;}
+  function Y(y){return s.H-padB-(y-ymin)*sy;}
+  var ctx=s.ctx;
+  ctx.strokeStyle="rgba(255,255,255,.14)";ctx.lineWidth=1;
+  for(var gx=Math.ceil(xmin);gx<=xmax;gx++){ctx.beginPath();ctx.moveTo(X(gx),padT);ctx.lineTo(X(gx),s.H-padB);ctx.stroke();}
+  for(var gy=Math.ceil(ymin);gy<=ymax;gy++){ctx.beginPath();ctx.moveTo(padL,Y(gy));ctx.lineTo(s.W-padR,Y(gy));ctx.stroke();}
+  ctx.strokeStyle="rgba(255,255,255,.8)";ctx.lineWidth=2;
+  if(ymin<0&&ymax>0){ctx.beginPath();ctx.moveTo(padL,Y(0));ctx.lineTo(s.W-padR,Y(0));ctx.stroke();}
+  if(xmin<0&&xmax>0){ctx.beginPath();ctx.moveTo(X(0),padT);ctx.lineTo(X(0),s.H-padB);ctx.stroke();}
+  ctx.fillStyle="#cfe6ff";
+  for(var tx=Math.ceil(xmin);tx<=xmax;tx++)if(tx!==0)ctx.fillText(fmt(tx),X(tx)-6,s.H-padB+26);
+  for(var ty=Math.ceil(ymin);ty<=ymax;ty++)if(ty!==0)ctx.fillText(fmt(ty),padL-34,Y(ty)+6);
+  ctx.fillText("x",s.W-padR-4,Y(0)-10);ctx.fillText("y",X(0)+10,padT+4);
+  return {X:X,Y:Y};
+}
+function plotFn(s,ax,fn,xmin,xmax,color,width){
+  var ctx=s.ctx;ctx.strokeStyle=color;ctx.lineWidth=width||3.5;ctx.beginPath();
+  var started=false;
+  for(var i=0;i<=240;i++){
+    var x=xmin+(xmax-xmin)*i/240,y=fn(x);
+    var px=ax.X(x),py=ax.Y(y);
+    if(py<-80||py>s.H+80){started=false;continue;}
+    if(!started){ctx.moveTo(px,py);started=true;}else ctx.lineTo(px,py);
+  }
+  ctx.stroke();
+}
+function proj3(s,pt3,scale){
+  var yaw=simState.yaw,pitch=simState.pitch;
+  var x=pt3[0],y=pt3[1],z=pt3[2];
+  var x1=x*Math.cos(yaw)-y*Math.sin(yaw),y1=x*Math.sin(yaw)+y*Math.cos(yaw);
+  var z2=y1*Math.sin(pitch)+z*Math.cos(pitch);
+  return [s.W/2+x1*scale,s.H/2+16-z2*scale];
+}
+function seg3(s,a,b,color,width,scale){
+  var p1=proj3(s,a,scale),p2=proj3(s,b,scale),ctx=s.ctx;
+  ctx.strokeStyle=color;ctx.lineWidth=width||2.5;ctx.beginPath();ctx.moveTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.stroke();
+  return p2;
+}
+function dot3(s,a,color,r,scale){
+  var p=proj3(s,a,scale),ctx=s.ctx;
+  ctx.beginPath();ctx.arc(p[0],p[1],r||7,0,7);ctx.fillStyle=color;ctx.fill();
+  ctx.strokeStyle="rgba(4,38,79,.8)";ctx.lineWidth=2;ctx.stroke();return p;
+}
+function axes3D(s,scale){
+  seg3(s,[-2.6,0,0],[2.6,0,0],"#ff9aa4",2,scale);
+  seg3(s,[0,-2.6,0],[0,2.6,0],"#5df0a5",2,scale);
+  seg3(s,[0,0,-2.4],[0,0,2.6],"#57c8ff",2,scale);
+  var ctx=s.ctx;ctx.font="700 21px 'Be Vietnam Pro',sans-serif";
+  var px=proj3(s,[2.85,0,0],scale);ctx.fillStyle="#ff9aa4";ctx.fillText("x",px[0],px[1]);
+  var py=proj3(s,[0,2.85,0],scale);ctx.fillStyle="#5df0a5";ctx.fillText("y",py[0],py[1]);
+  var pz=proj3(s,[0,0,2.85],scale);ctx.fillStyle="#57c8ff";ctx.fillText("z",pz[0],pz[1]);
+  ctx.font="600 19px 'Be Vietnam Pro',sans-serif";
+}
+function treeDraw(s,pa,pba,pbna,labels){
+  var ctx=s.ctx;
+  var x0=110,x1=430,x2=760;
+  var yA=150,yB=s.H-150;
+  function node(x,y,text,col){
+    ctx.beginPath();ctx.arc(x,y,34,0,7);ctx.fillStyle=col;ctx.fill();
+    ctx.fillStyle="#04264f";ctx.font="800 20px 'Be Vietnam Pro',sans-serif";ctx.textAlign="center";
+    ctx.fillText(text,x,y+7);ctx.textAlign="left";ctx.font="600 19px 'Be Vietnam Pro',sans-serif";
+  }
+  function branch(xa,ya,xb,yb,prob,label){
+    ctx.strokeStyle="rgba(87,200,255,"+(0.25+0.75*prob)+")";
+    ctx.lineWidth=2+9*prob;ctx.beginPath();ctx.moveTo(xa,ya);ctx.lineTo(xb,yb);ctx.stroke();
+    ctx.fillStyle="#ffe45c";ctx.font="700 19px 'Be Vietnam Pro',sans-serif";
+    ctx.fillText(label,(xa+xb)/2-30,(ya+yb)/2-12);
+    ctx.font="600 19px 'Be Vietnam Pro',sans-serif";
+  }
+  branch(x0+30,s.H/2,x1-34,yA,pa,fmt(Math.round(pa*1000)/1000));
+  branch(x0+30,s.H/2,x1-34,yB,1-pa,fmt(Math.round((1-pa)*1000)/1000));
+  branch(x1+30,yA,x2-34,yA-78,pba,fmt(Math.round(pba*1000)/1000));
+  branch(x1+30,yA,x2-34,yA+78,1-pba,fmt(Math.round((1-pba)*1000)/1000));
+  branch(x1+30,yB,x2-34,yB-78,pbna,fmt(Math.round(pbna*1000)/1000));
+  branch(x1+30,yB,x2-34,yB+78,1-pbna,fmt(Math.round((1-pbna)*1000)/1000));
+  node(x0,s.H/2,"•","#ffe45c");
+  node(x1,yA,labels[0],"#57c8ff");node(x1,yB,labels[1],"#57c8ff");
+  node(x2,yA-78,labels[2],"#5df0a5");node(x2,yA+78,labels[3],"#ff9aa4");
+  node(x2,yB-78,labels[2],"#5df0a5");node(x2,yB+78,labels[3],"#ff9aa4");
+}
+function drawSim(){
+  var s=simCtx();if(!s)return;
+  var p=simState.params,ctx=s.ctx,readout=document.getElementById("simReadout");
+  var id=simState.lesson;
+  if(id===11){
+    var ax=axes2D(s,-2.2,2.2,-4.5,4.5);
+    plotFn(s,ax,function(x){return p.a*Math.pow(x,p.n);},-2.2,2.2,"#ffe45c",4);
+    plotFn(s,ax,function(x){return p.a/(p.n+1)*Math.pow(x,p.n+1)+p.C;},-2.2,2.2,"#57c8ff",4);
+    ctx.fillStyle="#ffe45c";ctx.fillText("f(x) = "+p.a+"x"+(p.n>1?"^"+p.n:""),s.W-250,54);
+    ctx.fillStyle="#57c8ff";ctx.fillText("F(x) = "+fmt(Math.round(p.a/(p.n+1)*100)/100)+"x^"+(p.n+1)+" "+sgn(p.C),s.W-250,86);
+    readout.innerHTML="∫ "+p.a+"x<sup>"+p.n+"</sup> dx = <b>"+fmt(Math.round(p.a/(p.n+1)*100)/100)+"x<sup>"+(p.n+1)+"</sup> + C</b>. Với C = "+fmt(p.C)+", đồ thị nguyên hàm (xanh) trượt dọc trục tung; mọi giá trị C đều cho một nguyên hàm vì đạo hàm của hằng số bằng 0.";
+  }else if(id===12){
+    var f=function(x){return x*x+1;};
+    var ax2=axes2D(s,-0.4,3.4,-1,10.5);
+    var n=Math.round(p.n),dx=p.b/n,sum=0;
+    for(var i=0;i<n;i++){
+      var mid=(i+0.5)*dx,h=f(mid);sum+=h*dx;
+      ctx.fillStyle="rgba(255,228,92,.40)";ctx.strokeStyle="rgba(255,228,92,.9)";ctx.lineWidth=1.5;
+      var rx=ax2.X(i*dx),rw=ax2.X((i+1)*dx)-rx;
+      ctx.fillRect(rx,ax2.Y(h),rw,ax2.Y(0)-ax2.Y(h));
+      ctx.strokeRect(rx,ax2.Y(h),rw,ax2.Y(0)-ax2.Y(h));
+    }
+    plotFn(s,ax2,f,0,3.2,"#57c8ff",4);
+    ctx.fillStyle="#57c8ff";ctx.fillText("y = x² + 1",s.W-190,60);
+    var exact=p.b*p.b*p.b/3+p.b;
+    readout.innerHTML="Tổng Riemann (điểm giữa, n = "+n+"): <b>"+fmt(Math.round(sum*10000)/10000)+"</b> &nbsp;·&nbsp; Giá trị đúng ∫<sub>0</sub><sup>"+fmt(p.b)+"</sup>(x²+1)dx = <b>"+fmt(Math.round(exact*10000)/10000)+"</b> &nbsp;·&nbsp; Sai số: "+fmt(Math.round(Math.abs(sum-exact)*10000)/10000)+". Tăng n để sai số tiến về 0.";
+  }else if(id===13){
+    var a=p.a;
+    var ax3=axes2D(s,-0.6,4.6,-1.5,13);
+    ctx.beginPath();
+    for(var i2=0;i2<=60;i2++){var x=a*i2/60;var px=ax3.X(x),py=ax3.Y(a*x);if(i2===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+    for(var j=60;j>=0;j--){var x2=a*j/60;ctx.lineTo(ax3.X(x2),ax3.Y(x2*x2));}
+    ctx.closePath();ctx.fillStyle="rgba(255,228,92,.45)";ctx.fill();
+    plotFn(s,ax3,function(x){return x*x;},0,3.5,"#57c8ff",4);
+    plotFn(s,ax3,function(x){return a*x;},0,4.4,"#ffe45c",4);
+    ctx.fillStyle="#57c8ff";ctx.fillText("y = x²",s.W-150,120);
+    ctx.fillStyle="#ffe45c";ctx.fillText("y = "+fmt(a)+"x",s.W-150,72);
+    dot3; /* no-op */
+    var ip=[ax3.X(a),ax3.Y(a*a)];
+    ctx.beginPath();ctx.arc(ip[0],ip[1],7,0,7);ctx.fillStyle="#fff";ctx.fill();
+    ctx.fillStyle="#fff";ctx.fillText("("+fmt(a)+"; "+fmt(a*a)+")",ip[0]+12,ip[1]-8);
+    readout.innerHTML="Hai đồ thị cắt nhau tại x = 0 và x = "+fmt(a)+". Diện tích S = ∫<sub>0</sub><sup>"+fmt(a)+"</sup>("+fmt(a)+"x − x²)dx = a³/6 = <b>"+fmt(Math.round(a*a*a/6*1000)/1000)+"</b> (đơn vị diện tích).";
+  }else if(id===14){
+    var scale=105;axes3D(s,scale);
+    var n=[p.a,p.b,p.c];
+    if(n[0]===0&&n[1]===0&&n[2]===0)n=[1,0,0];
+    var nl=Math.sqrt(n[0]*n[0]+n[1]*n[1]+n[2]*n[2]);
+    var nn=n.map(function(v){return v/nl;});
+    var ref=Math.abs(nn[2])<0.9?[0,0,1]:[1,0,0];
+    var u=[nn[1]*ref[2]-nn[2]*ref[1],nn[2]*ref[0]-nn[0]*ref[2],nn[0]*ref[1]-nn[1]*ref[0]];
+    var ul=Math.sqrt(u[0]*u[0]+u[1]*u[1]+u[2]*u[2]);u=u.map(function(v){return v/ul*2;});
+    var v=[nn[1]*u[2]-nn[2]*u[1],nn[2]*u[0]-nn[0]*u[2],nn[0]*u[1]-nn[1]*u[0]];
+    var corners=[[u[0]+v[0],u[1]+v[1],u[2]+v[2]],[u[0]-v[0],u[1]-v[1],u[2]-v[2]],[-u[0]-v[0],-u[1]-v[1],-u[2]-v[2]],[-u[0]+v[0],-u[1]+v[1],-u[2]+v[2]]];
+    ctx.beginPath();corners.forEach(function(cn,i3){var pp=proj3(s,cn,scale);if(i3===0)ctx.moveTo(pp[0],pp[1]);else ctx.lineTo(pp[0],pp[1]);});
+    ctx.closePath();ctx.fillStyle="rgba(255,228,92,.30)";ctx.fill();ctx.strokeStyle="#ffe45c";ctx.lineWidth=2.5;ctx.stroke();
+    seg3(s,[0,0,0],[nn[0]*2.3,nn[1]*2.3,nn[2]*2.3],"#ffe45c",4,scale);
+    dot3(s,[nn[0]*2.3,nn[1]*2.3,nn[2]*2.3],"#ffe45c",7,scale);
+    var np=proj3(s,[nn[0]*2.6,nn[1]*2.6,nn[2]*2.6],scale);
+    ctx.fillStyle="#ffe45c";ctx.font="700 23px 'Be Vietnam Pro',sans-serif";ctx.fillText("n⃗",np[0],np[1]);
+    readout.innerHTML="Mặt phẳng qua gốc tọa độ có VTPT n⃗ = ("+fmt(n[0])+"; "+fmt(n[1])+"; "+fmt(n[2])+") có phương trình <b>"+poly([[n[0],"x"],[n[1],"y"],[n[2],"z"]])+" = 0</b>. Kéo hình để xoay và kiểm chứng n⃗ luôn vuông góc với mặt phẳng.";
+  }else if(id===15){
+    var scale2=105;axes3D(s,scale2);
+    var A=[1,-1,0],u2=[1,2,-1];
+    function P(t){return [A[0]+u2[0]*t,A[1]+u2[1]*t,A[2]+u2[2]*t];}
+    seg3(s,P(-1.6),P(1.6),"#ffe45c",4,scale2);
+    dot3(s,A,"#fff",7,scale2);
+    var ap=proj3(s,A,scale2);ctx.fillStyle="#fff";ctx.fillText("A(1; −1; 0)",ap[0]+12,ap[1]-10);
+    var M=P(p.t);dot3(s,M,"#57c8ff",10,scale2);
+    var mp=proj3(s,M,scale2);ctx.fillStyle="#57c8ff";ctx.font="700 21px 'Be Vietnam Pro',sans-serif";
+    ctx.fillText("M"+pt(Math.round(M[0]*10)/10,Math.round(M[1]*10)/10,Math.round(M[2]*10)/10),mp[0]+14,mp[1]+6);
+    seg3(s,A,[A[0]+u2[0]*0.7,A[1]+u2[1]*0.7,A[2]+u2[2]*0.7],"#5df0a5",4,scale2);
+    readout.innerHTML="Phương trình tham số: <b>x = 1 + t, &nbsp; y = −1 + 2t, &nbsp; z = −t</b>. Với t = "+fmt(p.t)+", điểm M = <b>"+pt(Math.round(M[0]*10)/10,Math.round(M[1]*10)/10,Math.round(M[2]*10)/10)+"</b>. Kéo hình để xoay không gian.";
+  }else if(id===16){
+    var scale3=105;axes3D(s,scale3);
+    var rad=p.deg*Math.PI/180;
+    var v1=[2.3,0,0],v2=[2.3*Math.cos(rad),2.3*Math.sin(rad),0.7];
+    var v2l=Math.sqrt(v2[0]*v2[0]+v2[1]*v2[1]+v2[2]*v2[2]);
+    v2=v2.map(function(x){return x/v2l*2.3;});
+    seg3(s,[0,0,0],v1,"#ffe45c",4.5,scale3);dot3(s,v1,"#ffe45c",7,scale3);
+    seg3(s,[0,0,0],v2,"#57c8ff",4.5,scale3);dot3(s,v2,"#57c8ff",7,scale3);
+    ctx.beginPath();
+    for(var i4=0;i4<=36;i4++){
+      var t=i4/36;
+      var dir=[v1[0]*(1-t)+v2[0]*t,v1[1]*(1-t)+v2[1]*t,v1[2]*(1-t)+v2[2]*t];
+      var dl=Math.sqrt(dir[0]*dir[0]+dir[1]*dir[1]+dir[2]*dir[2])||1;
+      var pp2=proj3(s,dir.map(function(x){return x/dl*1.25;}),scale3);
+      if(i4===0)ctx.moveTo(pp2[0],pp2[1]);else ctx.lineTo(pp2[0],pp2[1]);
+    }
+    ctx.strokeStyle="#5df0a5";ctx.lineWidth=3;ctx.stroke();
+    var cosv=(v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2])/(2.3*2.3);
+    var ang=Math.acos(Math.max(-1,Math.min(1,cosv)))*180/Math.PI;
+    ctx.fillStyle="#5df0a5";ctx.font="800 26px 'Be Vietnam Pro',sans-serif";
+    ctx.fillText(fmt(Math.round(ang*10)/10)+"°",s.W/2+120,s.H/2-30);
+    readout.innerHTML="Góc giữa hai vectơ φ ≈ <b>"+fmt(Math.round(ang*10)/10)+"°</b>, cos φ = <b>"+fmt(Math.round(cosv*1000)/1000)+"</b>. Góc giữa hai đường thẳng lấy góc nhọn nên dùng |cos φ| = "+fmt(Math.round(Math.abs(cosv)*1000)/1000)+".";
+  }else if(id===17){
+    var scale4=105;axes3D(s,scale4);
+    var C=[p.cx,0,0],R=p.R;
+    for(var i5=0;i5<7;i5++){var phi=-Math.PI/2+i5*Math.PI/6;ctx.beginPath();
+      for(var j5=0;j5<=48;j5++){var th=j5/48*Math.PI*2;
+        var pp3=proj3(s,[C[0]+R*Math.cos(phi)*Math.cos(th),R*Math.cos(phi)*Math.sin(th),R*Math.sin(phi)],scale4);
+        if(j5===0)ctx.moveTo(pp3[0],pp3[1]);else ctx.lineTo(pp3[0],pp3[1]);}
+      ctx.strokeStyle=Math.abs(phi)<0.01?"#ffe45c":"rgba(87,200,255,.5)";
+      ctx.lineWidth=Math.abs(phi)<0.01?3:1.6;ctx.stroke();}
+    for(var k5=0;k5<6;k5++){var th2=k5*Math.PI/6;ctx.beginPath();
+      for(var j6=0;j6<=48;j6++){var ph=j6/48*Math.PI*2;
+        var pp4=proj3(s,[C[0]+R*Math.cos(ph)*Math.cos(th2),R*Math.cos(ph)*Math.sin(th2),R*Math.sin(ph)],scale4);
+        if(j6===0)ctx.moveTo(pp4[0],pp4[1]);else ctx.lineTo(pp4[0],pp4[1]);}
+      ctx.strokeStyle="rgba(87,200,255,.5)";ctx.lineWidth=1.6;ctx.stroke();}
+    dot3(s,C,"#ffe45c",7,scale4);
+    seg3(s,C,[C[0]+R*0.71,R*0.71,0],"#ffe45c",3.5,scale4);
+    var rp=proj3(s,[C[0]+R*0.4,R*0.4,0.25],scale4);
+    ctx.fillStyle="#ffe45c";ctx.font="700 22px 'Be Vietnam Pro',sans-serif";ctx.fillText("R",rp[0],rp[1]);
+    readout.innerHTML="Mặt cầu tâm I("+fmt(p.cx)+"; 0; 0), bán kính R = "+fmt(R)+": <b>(x "+(p.cx>0?"− "+fmt(p.cx):p.cx<0?"+ "+fmt(-p.cx):"")+")² + y² + z² = "+fmt(Math.round(R*R*100)/100)+"</b>. Kéo hình để xoay mặt cầu.";
+  }else if(id===18){
+    var pa=p.pa/100,pba=p.pba/100,pbna=p.pbna/100;
+    treeDraw(s,pa,pba,pbna,["A","Ā","B","B̄"]);
+    var pab=pa*pba,pb=pa*pba+(1-pa)*pbna;
+    readout.innerHTML="P(A∩B) = P(A)·P(B|A) = <b>"+fmt(Math.round(pab*10000)/10000)+"</b> &nbsp;·&nbsp; P(B) = <b>"+fmt(Math.round(pb*10000)/10000)+"</b> &nbsp;·&nbsp; P(A|B) = P(A∩B)/P(B) = <b>"+(pb>0?fmt(Math.round(pab/pb*10000)/10000):"không xác định (P(B) = 0)")+"</b>.";
+  }else if(id===19){
+    var pa2=p.pa/100,r1=p.r1/100,r2=p.r2/100;
+    treeDraw(s,pa2,r1,r2,["A","B","Lỗi","Tốt"]);
+    var total=pa2*r1+(1-pa2)*r2,post=total>0?pa2*r1/total:0;
+    var bx=110,bw=s.W-220,by=s.H-64;
+    ctx.fillStyle="rgba(255,255,255,.18)";ctx.fillRect(bx,by,bw,26);
+    ctx.fillStyle="#ffe45c";ctx.fillRect(bx,by,bw*post,26);
+    ctx.fillStyle="#fff";ctx.font="700 19px 'Be Vietnam Pro',sans-serif";
+    ctx.fillText("P(A|lỗi) = "+fmt(Math.round(post*1000)/10)+"%",bx,by-12);
+    readout.innerHTML="P(lỗi) = "+fmt(pa2)+"×"+fmt(r1)+" + "+fmt(Math.round((1-pa2)*100)/100)+"×"+fmt(r2)+" = <b>"+fmt(Math.round(total*10000)/10000)+"</b> (toàn phần). Bayes: P(A|lỗi) = "+fmt(Math.round(pa2*r1*10000)/10000)+"/"+fmt(Math.round(total*10000)/10000)+" = <b>"+fmt(Math.round(post*1000)/10)+"%</b>, trong khi xác suất ban đầu P(A) = "+fmt(p.pa)+"%.";
+  }
+}
+
+/* ---------- Nhạc nền dân ca trữ tình (ngũ cung, tự tổng hợp WebAudio) ---------- */
+var music={ctx:null,timer:null,step:0,on:false};
+var MELODY=[293.66,392,440,493.88,440,392,329.63,392,293.66,329.63,392,440,392,329.63,293.66,0,
+            329.63,392,440,587.33,493.88,440,392,440,329.63,293.66,329.63,392,329.63,0,293.66,0];
+var BASS=[146.83,146.83,196,196,220,220,146.83,146.83];
+function playNote(freq,when,dur,vol,type){
+  var ctx=music.ctx;
+  var osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type=type;osc.frequency.value=freq;
+  gain.gain.setValueAtTime(0,when);
+  gain.gain.linearRampToValueAtTime(vol,when+0.04);
+  gain.gain.exponentialRampToValueAtTime(0.0001,when+dur);
+  osc.connect(gain);gain.connect(ctx.destination);
+  osc.start(when);osc.stop(when+dur+0.05);
+}
+function musicTick(){
+  var ctx=music.ctx,now=ctx.currentTime+0.06;
+  var note=MELODY[music.step%MELODY.length];
+  if(note>0){
+    playNote(note,now,1.5,0.075,"triangle");
+    playNote(note*2,now,0.9,0.018,"sine");
+  }
+  if(music.step%4===0){
+    playNote(BASS[Math.floor(music.step/4)%BASS.length],now,2.2,0.045,"sine");
+  }
+  music.step++;
+}
+function setMusic(on){
+  var btn=document.getElementById("musicBtn"),hero=document.getElementById("heroMusicBtn");
+  if(on){
+    if(!music.ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC)return;
+      music.ctx=new AC();
+    }
+    music.ctx.resume();
+    music.step=0;musicTick();
+    music.timer=setInterval(musicTick,560);
+    music.on=true;
+  }else{
+    if(music.timer)clearInterval(music.timer);
+    music.timer=null;music.on=false;
+  }
+  btn.textContent=music.on?"♪ Tắt nhạc dân ca":"♪ Bật nhạc dân ca";
+  btn.classList.toggle("on",music.on);
+  btn.setAttribute("aria-pressed",music.on?"true":"false");
+  if(hero)hero.textContent=music.on?"♪ Tắt nhạc dân ca trữ tình":"♪ Nghe nhạc dân ca trữ tình";
+}
+/* ---------- Khởi tạo ---------- */
+document.getElementById("musicBtn").addEventListener("click",function(){setMusic(!music.on);});
+document.getElementById("heroMusicBtn").addEventListener("click",function(){setMusic(!music.on);});
+document.getElementById("startLearnBtn").addEventListener("click",function(){openLesson(11);});
+document.getElementById("startExamBtn").addEventListener("click",openExam);
+document.getElementById("bannerExamBtn").addEventListener("click",openExam);
+document.getElementById("backHomeBtn").addEventListener("click",function(){showView("homeView");});
+document.getElementById("backHomeBtn2").addEventListener("click",function(){
+  if(examState.timer)clearInterval(examState.timer);
+  showView("homeView");
+});
+document.querySelectorAll("#lessonTabs .tab").forEach(function(t){
+  t.addEventListener("click",function(){switchTab(t.getAttribute("data-tab"));});
+});
+document.getElementById("examSubmitBtn").addEventListener("click",function(){submitExam(false);});
+document.getElementById("examRedoBtn").addEventListener("click",redoExam);
+document.getElementById("examRedoTopBtn").addEventListener("click",redoExam);
+initStudentGate();
+renderHome();
+</script>
+</body>
+</html>
