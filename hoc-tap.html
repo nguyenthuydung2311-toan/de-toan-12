@@ -381,7 +381,7 @@ var CHAPTERS=[
  {name:"Chương VI · Xác suất có điều kiện",sub:"Sơ đồ hình cây, công thức xác suất toàn phần và công thức Bayes.",lessons:[18,19]}
 ];
 var LESSONS={
-11:{title:"Nguyên hàm",desc:"Định nghĩa, bảng nguyên hàm cơ bản, tính chất, đổi biến số và nguyên hàm từng phần.",
+11:{title:"Nguyên hàm",desc:"Định nghĩa, họ nguyên hàm, bảng nguyên hàm cơ bản, tính chất tuyến tính và điều kiện ban đầu.",
  theory:`<h3>1. Định nghĩa</h3>
  <p>Hàm số <span class="fx">F(x)</span> được gọi là một <b>nguyên hàm</b> của <span class="fx">f(x)</span> trên khoảng <span class="fx">K</span> nếu <span class="fx">F′(x) = f(x)</span> với mọi <span class="fx">x ∈ K</span>. Họ tất cả các nguyên hàm của <span class="fx">f</span> là:</p>
  <div class="formula">∫ f(x) dx = F(x) + C &nbsp;(C là hằng số tùy ý)</div>
@@ -392,17 +392,17 @@ var LESSONS={
  <tr><td class="fx">${fr("1","x")}</td><td class="fx">ln|x| + C</td><td class="fx">cos x</td><td class="fx">sin x + C</td></tr>
  <tr><td class="fx">e<sup>x</sup></td><td class="fx">e<sup>x</sup> + C</td><td class="fx">${fr("1","cos²x")}</td><td class="fx">tan x + C</td></tr>
  <tr><td class="fx">a<sup>x</sup> (0&lt;a≠1)</td><td class="fx">${fr("a<sup>x</sup>","ln a")} + C</td><td class="fx">${fr("1","sin²x")}</td><td class="fx">−cot x + C</td></tr></table>
- <div class="formula left">Nguyên hàm hàm hợp: &nbsp; ∫ f(ax+b) dx = ${fr("1","a")} F(ax+b) + C &nbsp;(a ≠ 0), &nbsp; trong đó F là một nguyên hàm của f.</div>
- <h3>3. Tính chất và hai phương pháp chính</h3>
+ <p>Chỉ áp dụng bảng trên cho các hàm cơ bản và tổng, hiệu, tích với hằng số của chúng; luôn kiểm tra kết quả bằng cách lấy đạo hàm ngược lại.</p>
+ <h3>3. Tính chất và tìm hằng số C</h3>
  <div class="formula">∫ [f(x) ± g(x)] dx = ∫ f(x) dx ± ∫ g(x) dx, &nbsp;&nbsp; ∫ k·f(x) dx = k ∫ f(x) dx</div>
- <ul><li><b>Đổi biến số:</b> đặt <span class="fx">t = u(x)</span> thì <span class="fx">dt = u′(x) dx</span>; dùng khi biểu thức chứa một hàm hợp cùng đạo hàm của hàm trong.</li>
- <li><b>Nguyên hàm từng phần:</b> <span class="fx">∫ u dv = uv − ∫ v du</span>; dùng cho tích của đa thức với <span class="fx">e<sup>x</sup>, sin x, cos x</span> (đặt u là đa thức) hoặc chứa <span class="fx">ln x</span> (đặt u = ln x).</li>
- <li><b>Tìm hằng số C:</b> nếu biết <span class="fx">F(x₀) = y₀</span>, thay vào <span class="fx">F(x) = … + C</span> để giải ra C.</li></ul>
+ <ul><li><b>Tách tổng, hiệu và đưa hằng số ra ngoài:</b> biến đổi biểu thức về tổng, hiệu của các hàm trong bảng cơ bản rồi lấy nguyên hàm từng hạng tử; chẳng hạn phân thức đơn giản có thể tách thành tổng trước khi áp dụng bảng.</li>
+ <li><b>Tìm hằng số C:</b> nếu biết <span class="fx">F(x₀) = y₀</span>, thay vào <span class="fx">F(x) = … + C</span> để giải ra C.</li>
+ <li><b>Ứng dụng vận tốc – quãng đường:</b> nếu <span class="fx">s(t)</span> là quãng đường và <span class="fx">v(t) = s′(t)</span> thì <span class="fx">s(t)</span> là một nguyên hàm của <span class="fx">v(t)</span>; điều kiện ban đầu như <span class="fx">s(0)</span> giúp xác định hằng số C.</li></ul>
  <div class="note">Lưu ý quan trọng: nguyên hàm của ${fr("1","x")} là ln|x| + C (có dấu giá trị tuyệt đối); kết quả nguyên hàm không xác định luôn phải có “+ C”. Khi lấy nguyên hàm của x<sup>α</sup> phải tăng số mũ lên 1 rồi chia cho số mũ mới — quên chia là lỗi hay gặp nhất.</div>`,
  examples:[
   {title:"Ví dụ 1 · Nguyên hàm đa thức và lượng giác",body:`<p>Tìm <span class="fx">∫ (3x² − 2x + 5 + 4cos x) dx</span>.</p>`,sol:`<p>Áp dụng tính chất tuyến tính và bảng nguyên hàm:</p><div class="formula">∫ (3x² − 2x + 5 + 4cos x) dx = x³ − x² + 5x + 4sin x + C</div><p>Kiểm tra lại bằng đạo hàm: <span class="fx">(x³ − x² + 5x + 4sin x)′ = 3x² − 2x + 5 + 4cos x</span> ✓</p><p class="ans">Đáp số: x³ − x² + 5x + 4sin x + C.</p>`},
-  {title:"Ví dụ 2 · Nguyên hàm từng phần và tìm C",body:`<p>a) Tính <span class="fx">∫ x·e<sup>x</sup> dx</span>. &nbsp; b) Tìm nguyên hàm F của <span class="fx">f(x) = 2x + 1</span> biết <span class="fx">F(0) = 3</span>.</p>`,sol:`<p>a) Đặt <span class="fx">u = x, dv = e<sup>x</sup>dx</span> ⇒ <span class="fx">du = dx, v = e<sup>x</sup></span>. Vậy <span class="fx">∫ x e<sup>x</sup> dx = x e<sup>x</sup> − ∫ e<sup>x</sup> dx = (x − 1)e<sup>x</sup> + C</span>.</p><p>b) <span class="fx">F(x) = x² + x + C</span>; <span class="fx">F(0) = C = 3</span>.</p><p class="ans">Đáp số: a) (x − 1)e<sup>x</sup> + C; &nbsp; b) F(x) = x² + x + 3.</p>`}]},
-12:{title:"Tích phân",desc:"Định nghĩa qua công thức Newton–Leibniz, tính chất, đổi biến và tích phân từng phần.",
+  {title:"Ví dụ 2 · Bảng cơ bản và tìm C",body:`<p>a) Tính <span class="fx">∫ (3e<sup>x</sup> + ${fr("2","x")}) dx</span> với <span class="fx">x &gt; 0</span>. &nbsp; b) Tìm nguyên hàm F của <span class="fx">f(x) = 2x + 1</span> biết <span class="fx">F(0) = 3</span>.</p>`,sol:`<p>a) Theo tính chất tuyến tính và bảng nguyên hàm cơ bản: <span class="fx">∫ (3e<sup>x</sup> + ${fr("2","x")}) dx = 3e<sup>x</sup> + 2ln x + C</span>.</p><p>b) <span class="fx">F(x) = x² + x + C</span>; <span class="fx">F(0) = C = 3</span> nên <span class="fx">F(x) = x² + x + 3</span>.</p><p class="ans">Đáp số: a) 3e<sup>x</sup> + 2ln x + C; &nbsp; b) F(x) = x² + x + 3.</p>`}]},
+12:{title:"Tích phân",desc:"Định nghĩa qua công thức Newton–Leibniz, tính chất tuyến tính và ứng dụng quãng đường.",
  theory:`<h3>1. Định nghĩa — công thức Newton–Leibniz</h3>
  <p>Nếu <span class="fx">F</span> là một nguyên hàm của <span class="fx">f</span> liên tục trên <span class="fx">[a; b]</span> thì:</p>
  <div class="formula">∫<sub>a</sub><sup>b</sup> f(x) dx = F(x) |<sub>a</sub><sup>b</sup> = F(b) − F(a)</div>
@@ -410,21 +410,24 @@ var LESSONS={
  <h3>2. Tính chất</h3>
  <div class="formula left">∫<sub>a</sub><sup>a</sup> f = 0; &nbsp; ∫<sub>a</sub><sup>b</sup> f = −∫<sub>b</sub><sup>a</sup> f; &nbsp; ∫<sub>a</sub><sup>b</sup> f + ∫<sub>b</sub><sup>c</sup> f = ∫<sub>a</sub><sup>c</sup> f; &nbsp; ∫<sub>a</sub><sup>b</sup> [f ± g] = ∫<sub>a</sub><sup>b</sup> f ± ∫<sub>a</sub><sup>b</sup> g; &nbsp; ∫<sub>a</sub><sup>b</sup> k·f = k∫<sub>a</sub><sup>b</sup> f</div>
  <h3>3. Phương pháp tính</h3>
- <ul><li><b>Đổi biến số:</b> đặt <span class="fx">t = u(x)</span> thì phải <b>đổi cả cận</b>: <span class="fx">x = a ⇒ t = u(a)</span>, <span class="fx">x = b ⇒ t = u(b)</span>.</li>
- <li><b>Tích phân từng phần:</b> <span class="fx">∫<sub>a</sub><sup>b</sup> u dv = uv |<sub>a</sub><sup>b</sup> − ∫<sub>a</sub><sup>b</sup> v du</span>.</li>
- <li>Hàm chẵn trên <span class="fx">[−a; a]</span>: <span class="fx">∫<sub>−a</sub><sup>a</sup> f = 2∫<sub>0</sub><sup>a</sup> f</span>; hàm lẻ: tích phân bằng 0.</li></ul>
- <div class="note">Lưu ý quan trọng: đổi biến mà quên đổi cận là lỗi sai kinh điển. Tích phân có thể âm (khi đồ thị nằm dưới trục Ox) — đó là “diện tích có dấu”, khác với diện tích hình học luôn dương ở Bài 13.</div>`,
+ <ul><li><b>Tìm một nguyên hàm rồi thay cận:</b> dùng bảng nguyên hàm cơ bản và tính chất tuyến tính để tìm <span class="fx">F</span>, sau đó tính <span class="fx">F(b) − F(a)</span> theo công thức Newton–Leibniz.</li>
+ <li><b>Tách tích phân của tổng, hiệu</b> và đưa hằng số ra ngoài dấu tích phân; có thể chèn cận trung gian <span class="fx">c</span>: <span class="fx">∫<sub>a</sub><sup>b</sup> f = ∫<sub>a</sub><sup>c</sup> f + ∫<sub>c</sub><sup>b</sup> f</span>.</li>
+ <li><b>Quãng đường:</b> vật chuyển động với vận tốc <span class="fx">v(t) ≥ 0</span> từ <span class="fx">t = a</span> đến <span class="fx">t = b</span> đi được quãng đường <span class="fx">s = ∫<sub>a</sub><sup>b</sup> v(t) dt</span>.</li></ul>
+ <div class="note">Lưu ý quan trọng: tích phân có thể âm (khi đồ thị nằm dưới trục Ox) — đó là “diện tích có dấu”, khác với diện tích hình học luôn dương ở Bài 13. Kết quả tích phân xác định là một số, không còn hằng số C.</div>`,
  examples:[
   {title:"Ví dụ 1 · Tính trực tiếp",body:`<p>Tính <span class="fx">I = ∫<sub>0</sub><sup>2</sup> (3x² − 2x + 1) dx</span>.</p>`,sol:`<div class="formula">I = (x³ − x² + x) |<sub>0</sub><sup>2</sup> = (8 − 4 + 2) − 0 = 6</div><p class="ans">Đáp số: I = 6.</p>`},
-  {title:"Ví dụ 2 · Tích phân từng phần",body:`<p>Tính <span class="fx">I = ∫<sub>0</sub><sup>1</sup> x·e<sup>x</sup> dx</span>.</p>`,sol:`<p>Đặt <span class="fx">u = x, dv = e<sup>x</sup>dx</span>: <span class="fx">I = x e<sup>x</sup> |<sub>0</sub><sup>1</sup> − ∫<sub>0</sub><sup>1</sup> e<sup>x</sup> dx = e − (e − 1) = 1</span>.</p><p class="ans">Đáp số: I = 1.</p>`}]},
+  {title:"Ví dụ 2 · Tính chất tuyến tính",body:`<p>Tính <span class="fx">I = ∫<sub>0</sub><sup>1</sup> (e<sup>x</sup> + 2x) dx</span>.</p>`,sol:`<p>Một nguyên hàm của <span class="fx">e<sup>x</sup> + 2x</span> là <span class="fx">F(x) = e<sup>x</sup> + x²</span>. Theo công thức Newton–Leibniz:</p><div class="formula">I = (e<sup>x</sup> + x²) |<sub>0</sub><sup>1</sup> = (e + 1) − 1 = e</div><p class="ans">Đáp số: I = e.</p>`}]},
 13:{title:"Ứng dụng hình học của tích phân",desc:"Diện tích hình phẳng, thể tích khối tròn xoay và quãng đường chuyển động.",
  theory:`<h3>1. Diện tích hình phẳng</h3>
  <div class="formula">S = ∫<sub>a</sub><sup>b</sup> |f(x) − g(x)| dx</div>
  <p>là diện tích miền giới hạn bởi hai đồ thị <span class="fx">y = f(x), y = g(x)</span> và hai đường thẳng <span class="fx">x = a, x = b</span>. Trường hợp riêng với trục Ox (<span class="fx">g(x) = 0</span>): <span class="fx">S = ∫<sub>a</sub><sup>b</sup> |f(x)| dx</span>.</p>
  <ul><li>Nếu đề không cho <span class="fx">a, b</span>: giải phương trình <span class="fx">f(x) = g(x)</span> tìm hoành độ giao điểm làm cận.</li>
  <li>Phá dấu giá trị tuyệt đối bằng cách xét dấu <span class="fx">f(x) − g(x)</span> trên từng khoảng; đồ thị nằm trên trừ đồ thị nằm dưới.</li></ul>
- <h3>2. Thể tích khối tròn xoay</h3>
- <div class="formula">Quay quanh Ox: &nbsp; V = π ∫<sub>a</sub><sup>b</sup> [f(x)]² dx &nbsp;&nbsp;|&nbsp;&nbsp; Giữa hai đồ thị: &nbsp; V = π ∫<sub>a</sub><sup>b</sup> |[f(x)]² − [g(x)]²| dx</div>
+ <h3>2. Thể tích vật thể và khối tròn xoay</h3>
+ <p>Vật thể nằm giữa hai mặt phẳng <span class="fx">x = a</span> và <span class="fx">x = b</span>, thiết diện bởi mặt phẳng vuông góc với trục Ox tại <span class="fx">x</span> có diện tích <span class="fx">S(x)</span> thì thể tích là:</p>
+ <div class="formula">V = ∫<sub>a</sub><sup>b</sup> S(x) dx</div>
+ <p>Trường hợp riêng, quay hình phẳng giới hạn bởi <span class="fx">y = f(x)</span>, trục Ox, <span class="fx">x = a, x = b</span> quanh trục Ox, thiết diện là hình tròn bán kính <span class="fx">|f(x)|</span> nên:</p>
+ <div class="formula">V = π ∫<sub>a</sub><sup>b</sup> [f(x)]² dx</div>
  <h3>3. Quãng đường</h3>
  <p>Vật chuyển động với vận tốc <span class="fx">v(t)</span> từ <span class="fx">t = a</span> đến <span class="fx">t = b</span>: quãng đường <span class="fx">s = ∫<sub>a</sub><sup>b</sup> |v(t)| dt</span>; độ dịch chuyển là <span class="fx">∫<sub>a</sub><sup>b</sup> v(t) dt</span> (không có dấu giá trị tuyệt đối).</p>
  <div class="note">Lưu ý quan trọng: diện tích và thể tích luôn không âm — thiếu dấu giá trị tuyệt đối khi đồ thị cắt trục Ox (hoặc hai đồ thị cắt nhau trong khoảng) sẽ cho kết quả sai, thậm chí âm. Thể tích phải bình phương hàm số rồi nhân π, đừng nhầm với công thức diện tích.</div>`,
@@ -458,10 +461,10 @@ var LESSONS={
  <ul><li>Qua hai điểm A, B: VTCP là <span class="fx">u⃗ = AB⃗</span>.</li>
  <li>Song song với đường thẳng đã biết: dùng chung VTCP. Vuông góc với mặt phẳng (P): VTCP là VTPT của (P).</li>
  <li>Là giao tuyến của hai mặt phẳng: <span class="fx">u⃗ = [n⃗₁, n⃗₂]</span>.</li></ul>
- <h3>3. Vị trí tương đối và khoảng cách</h3>
+ <h3>3. Vị trí tương đối và giao điểm</h3>
  <ul><li>Hai đường thẳng song song/trùng nhau khi VTCP tỉ lệ (kèm kiểm tra điểm chung); cắt nhau khi hệ phương trình tham số có nghiệm; còn lại là chéo nhau.</li>
  <li>Đường thẳng song song mặt phẳng khi <span class="fx">u⃗·n⃗ = 0</span> và điểm của đường thẳng không thuộc mặt phẳng; vuông góc mặt phẳng khi <span class="fx">u⃗</span> tỉ lệ <span class="fx">n⃗</span>.</li></ul>
- <div class="formula">d(M, d) = ${fr("|[u⃗, M₀M⃗]|","|u⃗|")} &nbsp;(M₀ là điểm thuộc d)</div>
+ <p>Tìm giao điểm của đường thẳng với mặt phẳng: thay tọa độ điểm thuộc đường thẳng theo tham số <span class="fx">t</span> vào phương trình mặt phẳng, giải tìm <span class="fx">t</span> rồi suy ra tọa độ giao điểm.</p>
  <div class="note">Lưu ý quan trọng: trong phương trình tham số, hệ số của t là tọa độ VTCP, số hạng tự do là tọa độ điểm đi qua — tráo hai vai trò này là lỗi phổ biến nhất. Phương trình chính tắc chỉ viết được khi cả ba thành phần của VTCP đều khác 0.</div>`,
  examples:[
   {title:"Ví dụ 1 · Viết phương trình tham số",body:`<p>Viết phương trình tham số của đường thẳng qua <span class="fx">A(1; 2; 3)</span> có VTCP <span class="fx">u⃗ = (2; −1; 4)</span>. Tìm điểm ứng với <span class="fx">t = 2</span>.</p>`,sol:`<div class="formula">x = 1 + 2t, &nbsp; y = 2 − t, &nbsp; z = 3 + 4t</div><p>Với <span class="fx">t = 2</span>: <span class="fx">x = 5, y = 0, z = 11</span>.</p><p class="ans">Đáp số: điểm (5; 0; 11).</p>`},
@@ -1002,14 +1005,14 @@ function g11e(){
     '∫e<sup>x</sup>dx = e<sup>x</sup> + C và ∫dx/x = ln|x| + C nên kết quả là <b>'+a+'e<sup>x</sup> + '+b+'ln|x| + C</b>.');
 }
 function g11f(){
-  var b=pick([2,3]),k=ri(2,4),a=k*b;
+  var a=ri(2,6),b=ri(2,6);
   return mcq("Bài 11 · Nguyên hàm",
-    'Họ nguyên hàm của <span class="fx">f(x) = '+a+'cos('+b+'x)</span> là:',
-    '<span class="fx">'+k+'sin('+b+'x) + C</span>',
-    ['<span class="fx">'+a+'sin('+b+'x) + C</span>',
-     '<span class="fx">−'+k+'sin('+b+'x) + C</span>',
-     '<span class="fx">'+k+'cos('+b+'x) + C</span>'],
-    '∫cos('+b+'x)dx = sin('+b+'x)/'+b+' + C nên ∫'+a+'cos('+b+'x)dx = <b>'+k+'sin('+b+'x) + C</b>.');
+    'Họ nguyên hàm của <span class="fx">f(x) = '+fr(a,"cos²x")+' + '+fr(b,"sin²x")+'</span> là:',
+    '<span class="fx">'+a+'tan x − '+b+'cot x + C</span>',
+    ['<span class="fx">'+a+'tan x + '+b+'cot x + C</span>',
+     '<span class="fx">−'+a+'tan x − '+b+'cot x + C</span>',
+     '<span class="fx">'+a+'cot x − '+b+'tan x + C</span>'],
+    'Theo bảng cơ bản ∫dx/cos²x = tan x + C và ∫dx/sin²x = −cot x + C nên kết quả là <b>'+a+'tan x − '+b+'cot x + C</b>.');
 }
 function g11g(){
   var a=ri(1,3),b=pick([-3,-2,2,3]),c=ri(-4,4);
@@ -1023,14 +1026,14 @@ function g11g(){
     'Đạo hàm F′(x) = <b>'+poly([[3*a,"x²"],[2*b,"x"],[c,""]])+'</b>; F là nguyên hàm của đúng hàm này.');
 }
 function g11h(){
-  var a=ri(2,6);
+  var a=pick([2,4,6,8]);
   return mcq("Bài 11 · Nguyên hàm",
-    'Họ nguyên hàm của <span class="fx">f(x) = '+a+'x·e<sup>x</sup></span> là:',
-    '<span class="fx">'+a+'(x − 1)e<sup>x</sup> + C</span>',
-    ['<span class="fx">'+a+'(x + 1)e<sup>x</sup> + C</span>',
-     '<span class="fx">'+a+'x·e<sup>x</sup> + C</span>',
-     '<span class="fx">(x − 1)e<sup>x</sup> + C</span>'],
-    'Nguyên hàm từng phần: ∫x·e<sup>x</sup>dx = (x − 1)e<sup>x</sup> + C, nhân với '+a+' được <b>'+a+'(x − 1)e<sup>x</sup> + C</b>. Kiểm tra bằng đạo hàm cho lại '+a+'x·e<sup>x</sup>.');
+    'Họ nguyên hàm của <span class="fx">f(x) = '+fr("x² + "+a+"x","x")+'</span> với <span class="fx">x ≠ 0</span> là:',
+    '<span class="fx">'+fr("x²","2")+' + '+a+'x + C</span>',
+    ['<span class="fx">x² + '+a+'x + C</span>',
+     '<span class="fx">'+fr("x²","2")+' + '+fr(a,"x")+' + C</span>',
+     '<span class="fx">'+fr("x³","3")+' + '+(a/2)+'x² + C</span>'],
+    'Tách phân thức: (x² + '+a+'x)/x = x + '+a+' (x ≠ 0). Theo bảng cơ bản và tính chất tuyến tính, ∫(x + '+a+')dx = <b>x²/2 + '+a+'x + C</b>. Kiểm tra bằng đạo hàm cho lại x + '+a+'.');
 }
 function g11sa(){
   var a=ri(2,7),C=ri(-3,4);
@@ -1084,11 +1087,11 @@ function tf11d(){
   var a=ri(2,6),b=pick([2,3]),p=tfPat();
   return tfQ("Bài 11 · Nguyên hàm",
     'Xét tính đúng – sai của các mệnh đề về nguyên hàm sau:',
-    [{text:'<span class="fx">∫ '+a+'x·e<sup>x</sup> dx = '+cv(a,1,p[0])+'(x − 1)e<sup>x</sup> + C</span>.',truth:p[0]},
-     {text:'<span class="fx">∫ cos('+b+'x) dx = '+fr(1,p[1]?b:b+1)+'sin('+b+'x) + C</span>.',truth:p[1]},
-     {text:'<span class="fx">∫ (x + '+a+') dx = '+fr("(x + "+a+")²",cv(2,1,p[2]))+' + C</span>.',truth:p[2]},
+    [{text:'<span class="fx">∫ '+a+'e<sup>x</sup> dx = '+cv(a,1,p[0])+'e<sup>x</sup> + C</span>.',truth:p[0]},
+     {text:'<span class="fx">∫ '+b+'cos x dx = '+(p[1]?b:b+1)+'sin x + C</span>.',truth:p[1]},
+     {text:'<span class="fx">∫ (x + '+a+') dx = '+fr("x²",cv(2,1,p[2]))+' + '+a+'x + C</span>.',truth:p[2]},
      {text:'<span class="fx">∫ '+fr(a,"x")+' dx = '+cv(a,-1,p[3])+'ln|x| + C</span>.',truth:p[3]}],
-    'Đúng phải là: '+a+'(x − 1)e<sup>x</sup> + C; sin('+b+'x)/'+b+' + C; (x + '+a+')²/2 + C; '+a+'ln|x| + C.');
+    'Đúng phải là: '+a+'e<sup>x</sup> + C; '+b+'sin x + C; x²/2 + '+a+'x + C; '+a+'ln|x| + C.');
 }
 /* Bài 12 · Tích phân (bổ sung) */
 function g12e(){
@@ -1208,12 +1211,12 @@ function g13g(){
     " m");
 }
 function g13h(){
-  var b=pick([3,6]),coef=b*b*b/3;
+  var a=pick([3,6,9]),b=pick([2,3]),val=a*b*b*b/3;
   return mcqNum("Bài 13 · Ứng dụng tích phân",
-    'Hình phẳng giới hạn bởi <span class="fx">y = x</span>, trục Ox, <span class="fx">x = 0, x = '+b+'</span> quay quanh Ox tạo khối tròn xoay có thể tích:',
-    coef,[b*b*b,2*coef,coef+3],
-    'V = π∫<sub>0</sub><sup>'+b+'</sup> x²dx = π·x³/3|<sub>0</sub><sup>'+b+'</sup> = <b>'+fmt(coef)+'π</b>.',
-    "π",{type:"integral",b:b});
+    'Một vật thể nằm giữa hai mặt phẳng <span class="fx">x = 0</span> và <span class="fx">x = '+b+'</span>. Thiết diện bởi mặt phẳng vuông góc với trục Ox tại x có diện tích <span class="fx">S(x) = '+a+'x²</span>. Thể tích của vật thể bằng:',
+    val,[a*b*b*b,a*b*b/3,val+a],
+    'V = ∫<sub>0</sub><sup>'+b+'</sup> S(x)dx = ∫<sub>0</sub><sup>'+b+'</sup> '+a+'x²dx = '+(a/3)+'x³|<sub>0</sub><sup>'+b+'</sup> = <b>'+fmt(val)+'</b> (đơn vị thể tích).',
+    "",{type:"integral",b:b});
 }
 function g13sa(){
   var a=pick([3,6,9]),T=pick([2,3]);
@@ -2592,7 +2595,7 @@ function openExam(){newExam();showView("examView");}
 var SIM_DEFS={
 11:{title:"Họ nguyên hàm F(x) + C trượt theo hằng số C",hint:"Kéo thanh trượt để đổi hệ số a, số mũ n và hằng số C. Đường vàng là f(x) = a·xⁿ, đường xanh là một nguyên hàm F(x) = a/(n+1)·xⁿ⁺¹ + C — đổi C chỉ làm đồ thị nguyên hàm trượt lên/xuống, hình dạng không đổi.",
  sliders:[{key:"a",label:"Hệ số a",min:1,max:3,step:1,val:2},{key:"n",label:"Số mũ n",min:1,max:3,step:1,val:2},{key:"C",label:"Hằng số C",min:-2,max:2,step:0.5,val:0.5}]},
-12:{title:"Tổng Riemann tiến tới tích phân xác định",hint:"Hàm f(x) = x² + 1 trên [0; b]. Tăng số hình chữ nhật n để thấy tổng diện tích các hình chữ nhật (lấy điểm giữa) tiến dần tới giá trị tích phân đúng.",
+12:{title:"Diện tích hình thang cong và tích phân xác định",hint:"Hàm f(x) = x² + 1 trên [0; b]. Tăng số hình chữ nhật n để thấy tổng diện tích các hình chữ nhật (lấy điểm giữa) tiến dần tới giá trị tích phân đúng.",
  sliders:[{key:"n",label:"Số hình chữ nhật n",min:2,max:40,step:1,val:6},{key:"b",label:"Cận trên b",min:1,max:3,step:0.5,val:2}]},
 13:{title:"Diện tích giữa parabol y = x² và đường thẳng y = a·x",hint:"Kéo a để thay đổi đường thẳng. Vùng tô vàng là miền giới hạn bởi hai đồ thị; diện tích của nó bằng a³/6.",
  sliders:[{key:"a",label:"Hệ số a của đường thẳng",min:1,max:4,step:0.5,val:2.5}]},
@@ -2760,7 +2763,7 @@ function drawSim(){
     plotFn(s,ax2,f,0,3.2,"#57c8ff",4);
     ctx.fillStyle="#57c8ff";ctx.fillText("y = x² + 1",s.W-190,60);
     var exact=p.b*p.b*p.b/3+p.b;
-    readout.innerHTML="Tổng Riemann (điểm giữa, n = "+n+"): <b>"+fmt(Math.round(sum*10000)/10000)+"</b> &nbsp;·&nbsp; Giá trị đúng ∫<sub>0</sub><sup>"+fmt(p.b)+"</sup>(x²+1)dx = <b>"+fmt(Math.round(exact*10000)/10000)+"</b> &nbsp;·&nbsp; Sai số: "+fmt(Math.round(Math.abs(sum-exact)*10000)/10000)+". Tăng n để sai số tiến về 0.";
+    readout.innerHTML="Tổng diện tích các hình chữ nhật (n = "+n+"): <b>"+fmt(Math.round(sum*10000)/10000)+"</b> &nbsp;·&nbsp; Giá trị đúng ∫<sub>0</sub><sup>"+fmt(p.b)+"</sup>(x²+1)dx = <b>"+fmt(Math.round(exact*10000)/10000)+"</b> &nbsp;·&nbsp; Sai số: "+fmt(Math.round(Math.abs(sum-exact)*10000)/10000)+". Tăng n để sai số tiến về 0.";
   }else if(id===13){
     var a=p.a;
     var ax3=axes2D(s,-0.6,4.6,-1.5,13);
