@@ -494,7 +494,7 @@ var LESSONS={
  <p>Điều kiện để phương trình trên là phương trình mặt cầu: <span class="fx">a² + b² + c² − d &gt; 0</span>. Đọc tâm: lấy <b>một nửa hệ số của x, y, z rồi đổi dấu</b>.</p>
  <h3>2. Vị trí tương đối</h3>
  <ul><li>Điểm M: <span class="fx">IM &lt; R</span> nằm trong; <span class="fx">IM = R</span> nằm trên; <span class="fx">IM &gt; R</span> nằm ngoài mặt cầu.</li>
- <li>Mặt phẳng (P) với <span class="fx">h = d(I, (P))</span>: <span class="fx">h &gt; R</span> không cắt; <span class="fx">h = R</span> tiếp xúc (mặt phẳng tiếp diện); <span class="fx">h &lt; R</span> cắt theo đường tròn bán kính <span class="fx">r = √(R² − h²)</span>.</li>
+ <li>Mặt phẳng (P) với <span class="fx">h = d(I, (P))</span>: <span class="fx">h &gt; R</span> không cắt; <span class="fx">h = R</span> tiếp xúc; <span class="fx">h &lt; R</span> cắt theo đường tròn bán kính <span class="fx">r = √(R² − h²)</span>.</li>
  <li>Mặt cầu qua điểm A với tâm I: <span class="fx">R = IA</span>. Mặt cầu đường kính AB: tâm là trung điểm AB, <span class="fx">R = AB/2</span>.</li></ul>
  <div class="note">Lưu ý quan trọng: vế phải của dạng chính tắc là R² chứ không phải R — thấy “= 16” thì bán kính là 4. Khi đọc tâm từ dạng khai triển phải đổi dấu: hệ số của x là −2a nên a bằng trừ một nửa hệ số đó.</div>`,
  examples:[
@@ -1997,16 +1997,546 @@ function tf19d(){
     {type:"tree",p:t.p[0]});
 }
 /* ---------- Dựng đề ôn luyện 22 câu riêng từng bài ---------- */
+/* ---------- Bổ sung dạng SBT + thực tế (soạn tương tự, số liệu ngẫu nhiên) ----------
+   Chỉ dùng kiến thức trong chương trình SGK Toán 12 KNTT tập 2 của từng bài:
+   bảng nguyên hàm cơ bản và tính chất tuyến tính (Bài 11), Newton-Leibniz và
+   tính chất tích phân (Bài 12), diện tích/thể tích/quãng đường (Bài 13),
+   mặt phẳng (Bài 14), đường thẳng (Bài 15), góc (Bài 16), mặt cầu (Bài 17),
+   xác suất có điều kiện (Bài 18), toàn phần và Bayes (Bài 19). */
+function fx(s){return '<span class="fx">'+s+'</span>';}
+function crossVec(u,v){return [u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];}
+function dotVec(u,v){return u[0]*v[0]+u[1]*v[1]+u[2]*v[2];}
+function normVec(u){return Math.sqrt(dotVec(u,u));}
+function deg1(x){return Math.round(x*10)/10;}
+/* Bài 11 · dạng SBT 4.6, 4.7, khai triển/chia, mũ a^x, thực tế 4.8 */
+function g11i(){
+  var a=ri(2,6),b=ri(2,5);
+  function e(s1,c){return fx(poly([[s1*a,"sin x"],[c,"√x"]])+" + C");}
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = '+a+'cos x + '+fr(b,"√x"))+' với '+fx('x &gt; 0')+' là:',
+    e(1,2*b),[e(1,b),e(-1,2*b),e(1,-2*b)],
+    'Viết '+fr(b,"√x")+' = '+b+'x<sup>−1/2</sup>. Theo bảng cơ bản ∫cos x dx = sin x + C và ∫x<sup>−1/2</sup>dx = 2√x + C nên kết quả là <b>'+poly([[a,"sin x"],[2*b,"√x"]])+' + C</b>. Đạo hàm lại cho đúng f(x).');
+}
+function g11j(){
+  var k=ri(1,3),a=3*k,b=ri(2,6);
+  function e(c,s){return fx(poly([[c,"x√x"],[s*b,"cos x"]])+" + C");}
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = '+a+'√x − '+b+'sin x')+' với '+fx('x &gt; 0')+' là:',
+    e(2*k,1),[e(3*k,1),e(2*k,-1),e(k,1)],
+    '√x = x<sup>1/2</sup> nên ∫'+a+'√x dx = '+a+'·(2/3)x<sup>3/2</sup> = '+(2*k)+'x√x; ∫(−'+b+'sin x)dx = '+b+'cos x. Kết quả là <b>'+poly([[2*k,"x√x"],[b,"cos x"]])+' + C</b>.');
+}
+function g11k(){
+  var a=pick([2,4,6]);
+  function e(c1,c2,c3){return fx(poly([[c1,"x²"],[c2,"x"],[c3,"sin x"]])+" + C");}
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = '+a+'x + sin²(x/2)')+' là:',
+    e(a/2,0.5,-0.5),[e(a/2,0.5,0.5),e(a/2,1,-1),e(a,0.5,-0.5)],
+    'Hạ bậc trước: sin²(x/2) = (1 − cos x)/2. Khi đó f(x) = '+a+'x + 1/2 − (cos x)/2, chỉ còn các hàm cơ bản. Nguyên hàm là <b>'+poly([[a/2,"x²"],[0.5,"x"],[-0.5,"sin x"]])+' + C</b>.');
+}
+function g11l(){
+  var a=pick([1,2,3]),b=pick([1,2,3]); if(b===a)b=a%3+1;
+  var c=(a-b)*(a-b);
+  function e(t,co,lin){return fx(poly([[t,"tan x"],[co,"cot x"],[lin,"x"]])+" + C");}
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = ('+a+'tan x + '+b+'cot x)²')+' là:',
+    e(a*a,-b*b,-c),[e(a*a,b*b,-c),e(a*a,-b*b,c),e(b*b,-a*a,-c)],
+    'Khai triển: f(x) = '+a*a+'tan²x + '+(2*a*b)+' + '+b*b+'cot²x. Dùng tan²x = 1/cos²x − 1 và cot²x = 1/sin²x − 1 được f(x) = '+fr(a*a,"cos²x")+' + '+fr(b*b,"sin²x")+' − '+c+'. Theo bảng cơ bản, nguyên hàm là <b>'+poly([[a*a,"tan x"],[-b*b,"cot x"],[-c,"x"]])+' + C</b>.');
+}
+function g11m(){
+  if(Math.random()<0.5){
+    var a=ri(2,5);
+    function e(c1,c2){return fx('x + '+c1+'ln|x| '+(c2<0?"− ":" + ")+fr(Math.abs(c2),"x")+' + C');}
+    return mcq("Bài 11 · Nguyên hàm",
+      'Họ nguyên hàm của '+fx('f(x) = '+fr("(x + "+a+")²","x²"))+' với '+fx('x ≠ 0')+' là:',
+      e(2*a,-a*a),[e(2*a,a*a),e(a,-a*a),e(2*a,-a)],
+      'Khai triển rồi chia từng hạng tử cho x²: f(x) = 1 + '+fr(2*a,"x")+' + '+fr(a*a,"x²")+'. Theo bảng cơ bản ∫dx/x = ln|x| + C và ∫dx/x² = −1/x + C nên kết quả là <b>x + '+(2*a)+'ln|x| − '+fr(a*a,"x")+' + C</b>.');
+  }
+  var k=ri(1,3),m=ri(1,3); if(m===k)m=m%3+1; var a2=5*k,b2=3*m;
+  function e2(c1,c2){return fx(poly([[c1,"x²√x"],[c2,"x√x"]])+" + C");}
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = √x('+a2+'x + '+b2+')')+' với '+fx('x &gt; 0')+' là:',
+    e2(2*k,2*m),[e2(2*m,2*k),e2(5*k,3*m),e2(k,m)],
+    'Nhân phân phối: f(x) = '+a2+'x<sup>3/2</sup> + '+b2+'x<sup>1/2</sup>. Áp dụng ∫x<sup>α</sup>dx = x<sup>α+1</sup>/(α+1) + C cho từng hạng tử được <b>'+poly([[2*k,"x²√x"],[2*m,"x√x"]])+' + C</b>.');
+}
+function g11n(){
+  var a=pick([2,3,5]),b=ri(2,5);
+  function e(num,den){return fx(fr(num,den)+" + C");}
+  var top=a+"<sup>x</sup> − "+fr(b,a+"<sup>x</sup>");
+  return mcq("Bài 11 · Nguyên hàm",
+    'Họ nguyên hàm của '+fx('f(x) = '+a+'<sup>x</sup> + '+fr(b,a+"<sup>x</sup>"))+' là:',
+    e(top,"ln "+a),
+    [e(a+"<sup>x</sup> + "+fr(b,a+"<sup>x</sup>"),"ln "+a),fx(top+" + C"),e(top,""+a)],
+    'Theo bảng cơ bản ∫'+a+'<sup>x</sup>dx = '+fr(a+"<sup>x</sup>","ln "+a)+' + C. Hạng tử còn lại là '+b+'·(1/'+a+')<sup>x</sup> nên nguyên hàm của nó là −'+fr(b,a+"<sup>x</sup> ln "+a)+'. Cộng lại được <b>'+fr(top,"ln "+a)+' + C</b>.');
+}
+function g11sd(){
+  var v0=pick([20,30,40,50]),h0=pick([0,5,10]);
+  if(Math.random()<0.5){
+    var hmax=h0+v0*v0/20;
+    return saQ("Bài 11 · Nguyên hàm",
+      'Một vật được ném thẳng đứng lên trên từ độ cao '+h0+' m với vận tốc ban đầu '+v0+' m/s. Vận tốc tại thời điểm t (giây) là '+fx('v(t) = '+v0+' − 10t')+' (m/s, lấy g = 10 m/s²). Tính độ cao lớn nhất vật đạt được (m). Chỉ nhập số.',
+      hmax,'Độ cao h(t) là một nguyên hàm của v(t): h(t) = '+v0+'t − 5t² + '+h0+'. Vật đạt độ cao lớn nhất khi v(t) = 0, tức t = '+fmt(v0/10)+' s. Khi đó h = <b>'+fmt(hmax)+' m</b>.',
+      "Nhập số mét");
+  }
+  var t=ri(1,3),h=h0+v0*t-5*t*t;
+  return saQ("Bài 11 · Nguyên hàm",
+    'Một viên đạn được bắn thẳng đứng lên trên từ độ cao '+h0+' m với vận tốc ban đầu '+v0+' m/s. Vận tốc tại thời điểm t (giây) là '+fx('v(t) = '+v0+' − 10t')+' (m/s, lấy g = 10 m/s²). Tính độ cao của viên đạn sau '+t+' giây (m). Chỉ nhập số.',
+    h,'Độ cao h(t) là một nguyên hàm của v(t) với h(0) = '+h0+': h(t) = '+v0+'t − 5t² + '+h0+'. Tại t = '+t+': h = '+v0*t+' − '+(5*t*t)+' '+sgn(h0)+' = <b>'+fmt(h)+' m</b>.',
+    "Nhập số mét");
+}
+function g11se(){
+  var a=pick([2,4,6]),b=ri(1,6),s0=ri(0,10),T=ri(2,4),s=a*T*T/2+b*T+s0;
+  return saQ("Bài 11 · Nguyên hàm",
+    'Một xe chuyển động thẳng với vận tốc '+fx('v(t) = '+a+'t + '+b)+' (m/s). Tại thời điểm t = 0, xe ở vị trí cách mốc '+s0+' m. Tính vị trí của xe so với mốc sau '+T+' giây (m). Chỉ nhập số.',
+    s,'Vị trí s(t) là một nguyên hàm của v(t): s(t) = '+(a/2)+'t² + '+b+'t + C; s(0) = '+s0+' nên C = '+s0+'. Tại t = '+T+': s = '+fmt(a*T*T/2)+' + '+(b*T)+' + '+s0+' = <b>'+fmt(s)+' m</b>.',
+    "Nhập số mét");
+}
+function tf11e(){
+  var a=pick([2,4,6]),C=ri(-2,3),p=tfPat();
+  return tfQ("Bài 11 · Nguyên hàm",
+    'Cho '+fx('f(x) = '+a+'x + sin²(x/2)')+' và F là một nguyên hàm của f thỏa mãn '+fx('F(0) = '+fmt(C))+'. Xét tính đúng – sai của các mệnh đề sau:',
+    [{text:'Sau khi hạ bậc, '+fx('f(x) = '+a+'x + 0,5 '+(p[0]?"−":"+")+' 0,5cos x')+'.',truth:p[0]},
+     {text:fx('F(x) = '+poly([[a/2,"x²"],[0.5,"x"],[p[1]?-0.5:0.5,"sin x"],[C,""]]))+'.',truth:p[1]},
+     {text:'Hệ số của x² trong F(x) bằng '+fmt(cv(a/2,1,p[2]))+'.',truth:p[2]},
+     {text:'Đạo hàm của '+fx('0,5x − 0,5sin x')+' bằng '+fx(p[3]?'sin²(x/2)':'cos²(x/2)')+'.',truth:p[3]}],
+    'Hạ bậc: sin²(x/2) = (1 − cos x)/2 nên f(x) = '+a+'x + 0,5 − 0,5cos x. Nguyên hàm F(x) = '+(a/2)+'x² + 0,5x − 0,5sin x + C₁ và F(0) = C₁ = '+fmt(C)+'. Kiểm tra bằng đạo hàm cho lại đúng f(x).');
+}
+/* Bài 12 · trị tuyệt đối tách cận, ý nghĩa hình học, lượng giác/mũ, thực tế */
+function g12i(){
+  var a=ri(1,3),r=ri(1,3),d=ri(1,3),b=r+d,c=a*r,val=a*r*r/2+a*d*d/2;
+  return mcqNum("Bài 12 · Tích phân",
+    'Tích phân '+fx('∫<sub>0</sub><sup>'+b+'</sup> |'+a+'x − '+c+'| dx')+' bằng:',
+    val,[Math.abs(a*b*b/2-c*b),a*r*r/2,val+a],
+    'Biểu thức trong dấu trị tuyệt đối đổi dấu tại x = '+r+'. Tách cận: ∫<sub>0</sub><sup>'+r+'</sup>('+c+' − '+a+'x)dx + ∫<sub>'+r+'</sub><sup>'+b+'</sup>('+a+'x − '+c+')dx = '+fmt(a*r*r/2)+' + '+fmt(a*d*d/2)+' = <b>'+fmt(val)+'</b>.');
+}
+function g12j(){
+  if(Math.random()<0.5){
+    var r=pick([2,3,4]),coef=r*r/4;
+    function opt(c){return fx(fmt(c)+'π');}
+    return mcq("Bài 12 · Tích phân",
+      'Tích phân '+fx('∫<sub>0</sub><sup>'+r+'</sup> √('+r*r+' − x²) dx')+' bằng:',
+      opt(coef),[opt(coef*2),opt(coef*4),opt(coef+2)],
+      'Đồ thị y = √('+r*r+' − x²) trên [0; '+r+'] là một phần tư đường tròn tâm O bán kính '+r+' nằm ở góc phần tư thứ nhất. Tích phân bằng diện tích phần tư hình tròn: (1/4)π·'+r+'² = <b>'+fmt(coef)+'π</b>.');
+  }
+  var m=pick([2,4]),c=ri(1,5),b=ri(2,4),val=m*b*b/2+c*b;
+  return mcqNum("Bài 12 · Tích phân",
+    'Tích phân '+fx('∫<sub>0</sub><sup>'+b+'</sup> ('+m+'x + '+c+') dx')+' bằng:',
+    val,[b*(c+m*b+c)/2+2,val-c*b,val+m],
+    'Về hình học đây là diện tích hình thang có hai đáy '+c+' và '+(m*b+c)+', chiều cao '+b+': S = ('+c+' + '+(m*b+c)+')·'+b+'/2 = <b>'+fmt(val)+'</b>. Tính bằng Newton–Leibniz cũng cho cùng kết quả.');
+}
+function g12k(){
+  if(Math.random()<0.5){
+    var a=pick([2,3,5]);
+    function e(num,den){return fx(fr(num,den));}
+    return mcq("Bài 12 · Tích phân",
+      'Tích phân '+fx('∫<sub>0</sub><sup>2</sup> '+a+'<sup>x</sup> dx')+' bằng:',
+      e((a*a-1),"ln "+a),[e((a*a-1),""+a),fx(fmt(a*a-1)),e(a*a,"ln "+a)],
+      'Một nguyên hàm của '+a+'<sup>x</sup> là '+fr(a+"<sup>x</sup>","ln "+a)+'. Theo Newton–Leibniz: ('+a+'² − '+a+'<sup>0</sup>)/ln '+a+' = <b>'+fr(a*a-1,"ln "+a)+'</b>.');
+  }
+  var a=ri(1,3),b=ri(1,3);
+  var val=a*(1-1/Math.sqrt(3))+b*(1-Math.sqrt(3));
+  var wrong1=a*(1-1/Math.sqrt(3))-b*(1-Math.sqrt(3));
+  var wrong2=-a*(1-1/Math.sqrt(3))+b*(1-Math.sqrt(3));
+  return mcqNum("Bài 12 · Tích phân",
+    'Tích phân '+fx('∫<sub>π/6</sub><sup>π/4</sup> ('+fr(a,"cos²x")+' − '+fr(b,"sin²x")+') dx')+' bằng (làm tròn đến 4 chữ số thập phân):',
+    r4(val),[r4(wrong1),r4(wrong2),r4(val+1)],
+    'Một nguyên hàm là '+a+'tan x + '+b+'cot x (vì ∫dx/sin²x = −cot x + C). Thay cận π/6 và π/4, dùng tan(π/4) = cot(π/4) = 1, tan(π/6) = 1/√3, cot(π/6) = √3 được <b>'+fmt(r4(val))+'</b>.');
+}
+function g12sd(){
+  if(Math.random()<0.5){
+    var a=pick([2,4,6]),b=ri(2,8),N=pick([10,20,40]),avg=a*N/2+b;
+    return saQ("Bài 12 · Tích phân",
+      'Chi phí biên của một xưởng khi sản xuất x sản phẩm là '+fx("C′(x) = "+a+"x + "+b)+' (nghìn đồng/sản phẩm). Tính chi phí trung bình cho mỗi sản phẩm trong '+N+' sản phẩm đầu tiên, biết chi phí cố định bằng 0 (nghìn đồng/sản phẩm). Chỉ nhập số.',
+      avg,'Tổng chi phí '+N+' sản phẩm đầu là ∫<sub>0</sub><sup>'+N+'</sup>(' +a+'x + '+b+')dx = '+(a/2)+'·'+N+'² + '+b+'·'+N+'. Chia cho '+N+' được chi phí trung bình <b>'+fmt(avg)+' nghìn đồng/sản phẩm</b>.',
+      "Nhập số nghìn đồng");
+  }
+  var a=pick([1,2]),b=pick([30,40,50]),x1=ri(2,5),x2=x1+ri(3,6);
+  var delta=-a*(x2*x2-x1*x1)/2+b*(x2-x1);
+  return saQ("Bài 12 · Tích phân",
+    'Lợi nhuận biên khi bán x sản phẩm là '+fx("P′(x) = −"+a+"x + "+b)+' (triệu đồng/sản phẩm). Tính mức thay đổi lợi nhuận khi số sản phẩm bán được tăng từ '+x1+' lên '+x2+' (triệu đồng). Chỉ nhập số.',
+    delta,'Mức thay đổi lợi nhuận bằng ∫<sub>'+x1+'</sub><sup>'+x2+'</sup>(−'+a+'x + '+b+')dx = [−'+fmt(a/2)+'x² + '+b+'x]<sub>'+x1+'</sub><sup>'+x2+'</sup> = <b>'+fmt(delta)+' triệu đồng</b>.',
+    "Nhập số triệu đồng");
+}
+function g12se(){
+  var T=ri(2,6),s=5*T*T;
+  return saQ("Bài 12 · Tích phân",
+    'Một vật rơi tự do từ trạng thái nghỉ, vận tốc tại thời điểm t (giây) là '+fx('v(t) = 10t')+' (m/s, lấy g = 10 m/s²). Tính quãng đường vật đã rơi sau '+T+' giây (m). Chỉ nhập số.',
+    s,'Quãng đường bằng ∫<sub>0</sub><sup>'+T+'</sup>10t dt = 5t²|<sub>0</sub><sup>'+T+'</sup> = 5·'+(T*T)+' = <b>'+s+' m</b>.',
+    "Nhập số mét");
+}
+/* Bài 13 · xét dấu, thiết diện tuyến tính, cos, thặng dư, hiệu hai hàm */
+function g13i(){
+  var k=ri(1,3),c=ri(1,5),val=4*k;
+  return mcqNum("Bài 13 · Ứng dụng tích phân",
+    'Diện tích hình phẳng giới hạn bởi '+fx('y = '+k+'x² + '+c)+', '+fx('y = '+(4*k)+'x + '+(c-3*k))+', '+fx('x = 0')+' và '+fx('x = 4')+' bằng:',
+    val,[0,8*k/3,val+2*k],
+    'Hiệu hai hàm là '+k+'x² − '+(4*k)+'x + '+(3*k)+' = '+k+'(x − 1)(x − 3), đổi dấu tại x = 1 và x = 3 nên phải xét dấu từng khoảng. Diện tích bằng ∫<sub>0</sub><sup>4</sup>|'+k+'(x − 1)(x − 3)|dx = <b>'+fmt(val)+'</b> (ba phần mỗi phần '+fmt(4*k/3)+').');
+}
+function g13j(){
+  var a=pick([2,4,6]),b=ri(1,6),L=ri(2,4),val=a*L*L/2+b*L;
+  var shape=Math.random()<0.5?"hình vuông":"hình tròn";
+  return mcqNum("Bài 13 · Ứng dụng tích phân",
+    'Một vật thể nằm giữa hai mặt phẳng '+fx('x = 0')+' và '+fx('x = '+L)+'. Thiết diện bởi mặt phẳng vuông góc với trục Ox tại x là một '+shape+' có diện tích '+fx('S(x) = '+a+'x + '+b)+'. Thể tích của vật thể bằng:',
+    val,[a*L*L+b*L,val+b,(a*L+b)*L],
+    'Thể tích theo diện tích thiết diện: V = ∫<sub>0</sub><sup>'+L+'</sup>S(x)dx = ∫<sub>0</sub><sup>'+L+'</sup>(' +a+'x + '+b+')dx = '+(a/2)+'·'+(L*L)+' + '+b+'·'+L+' = <b>'+fmt(val)+'</b>.');
+}
+function g13k(){
+  var a=ri(2,6),sym=Math.random()<0.5,val=sym?2*a:a;
+  return mcqNum("Bài 13 · Ứng dụng tích phân",
+    'Diện tích hình phẳng giới hạn bởi '+fx('y = '+a+'cos x')+', trục Ox'+(sym?', '+fx('x = −π/2')+' và '+fx('x = π/2'): ', '+fx('x = 0')+' và '+fx('x = π/2'))+' bằng:',
+    val,[sym?a:2*a,0,val+a],
+    'Trên khoảng đã cho cos x ≥ 0 nên diện tích bằng ∫'+a+'cos x dx = '+a+'sin x thay cận được <b>'+fmt(val)+'</b>.');
+}
+function g13sd(){
+  var a=ri(1,3),c=ri(1,3),q0=ri(4,8),p0=c*q0+ri(4,10);
+  var b=p0+a*q0,d=p0-c*q0,consumer=Math.random()<0.5;
+  var val=(consumer?a:c)*q0*q0/2;
+  return saQ("Bài 13 · Ứng dụng tích phân",
+    'Hàm cầu và hàm cung của một mặt hàng là '+fx('p = −'+a+'q + '+b)+' và '+fx('p = '+c+'q + '+d)+', trong đó q là lượng hàng (nghìn sản phẩm), p là giá (nghìn đồng/sản phẩm). Tính '+(consumer?'thặng dư của người tiêu dùng':'thặng dư của nhà sản xuất')+' tại điểm cân bằng thị trường (triệu đồng). Chỉ nhập số.',
+    val,'Cân bằng khi −'+a+'q + '+b+' = '+c+'q + '+d+', tức q = '+q0+', p = '+p0+'. '+(consumer
+      ?'Thặng dư tiêu dùng bằng ∫<sub>0</sub><sup>'+q0+'</sup>[(−'+a+'q + '+b+') − '+p0+']dq = <b>'+fmt(val)+' triệu đồng</b>.'
+      :'Thặng dư sản xuất bằng ∫<sub>0</sub><sup>'+q0+'</sup>['+p0+' − ('+c+'q + '+d+')]dq = <b>'+fmt(val)+' triệu đồng</b>.'),
+    "Nhập số triệu đồng");
+}
+function g13se(){
+  var a=pick([3,4,5]),c=pick([1,2]),b=ri(2,6),d=ri(1,4),T=ri(3,6);
+  var val=(a-c)*T*T/2+(b-d)*T;
+  return saQ("Bài 13 · Ứng dụng tích phân",
+    'Hai máy cùng chạy trong '+T+' giờ. Tốc độ tiêu thụ nhiên liệu của máy thứ nhất là '+fx('f(t) = '+a+'t + '+b)+' (lít/giờ) và của máy thứ hai là '+fx('g(t) = '+c+'t + '+d)+' (lít/giờ), t tính bằng giờ. Tính lượng nhiên liệu máy thứ nhất tiêu thụ nhiều hơn máy thứ hai trong '+T+' giờ đó (lít). Chỉ nhập số.',
+    val,'Chênh lệch bằng ∫<sub>0</sub><sup>'+T+'</sup>[f(t) − g(t)]dt = ∫<sub>0</sub><sup>'+T+'</sup>('+(a-c)+'t '+(b-d<0?"− "+(d-b):"+ "+(b-d))+')dt = <b>'+fmt(val)+' lít</b>.',
+    "Nhập số lít");
+}
+/* Bài 14 · qua 3 điểm, qua 2 điểm + điều kiện, thực tế khoảng cách */
+function g14i(){
+  var t=pick([[[1,2,0],[0,1,3]],[[2,0,1],[1,3,0]],[[1,-1,2],[2,1,0]],[[3,1,0],[0,2,1]]]);
+  var u=t[0],v=t[1],A=[ri(-2,2),ri(-2,2),ri(-2,2)];
+  var B=[A[0]+u[0],A[1]+u[1],A[2]+u[2]],C=[A[0]+v[0],A[1]+v[1],A[2]+v[2]];
+  var n=crossVec(u,v),d=-dotVec(n,A);
+  return mcq("Bài 14 · Mặt phẳng",
+    'Mặt phẳng qua ba điểm '+fx('A'+pt(A[0],A[1],A[2]))+', '+fx('B'+pt(B[0],B[1],B[2]))+', '+fx('C'+pt(C[0],C[1],C[2]))+' có phương trình:',
+    fx(planeEqStr(n,d)),
+    [fx(planeEqStr(n,d+3)),fx(planeEqStr([-n[0],n[1],n[2]],d)),fx(planeEqStr(n,d===0?5:-d))],
+    'AB⃗ = '+pt(u[0],u[1],u[2])+', AC⃗ = '+pt(v[0],v[1],v[2])+' nên một VTPT là tích có hướng [AB⃗, AC⃗] = '+pt(n[0],n[1],n[2])+'. Mặt phẳng qua A có phương trình <b>'+planeEqStr(n,d)+'</b>; thay tọa độ B, C đều thỏa mãn.',
+    {type:"plane",n:n});
+}
+function g14j(){
+  var A=[ri(-2,2),ri(-2,2),ri(-2,2)];
+  if(Math.random()<0.5){
+    var u=pick([[1,2,1],[2,-1,1],[1,1,-2],[3,1,2]]),m=pick([[1,0,2],[0,1,-1],[2,1,0],[1,-2,1]]);
+    var B=[A[0]+u[0],A[1]+u[1],A[2]+u[2]],n=crossVec(u,m),d=-dotVec(n,A),dq=ri(-3,3);
+    return mcq("Bài 14 · Mặt phẳng",
+      'Mặt phẳng (P) đi qua hai điểm '+fx('A'+pt(A[0],A[1],A[2]))+', '+fx('B'+pt(B[0],B[1],B[2]))+' và vuông góc với mặt phẳng '+fx('(Q): '+planeEqStr(m,dq))+' có phương trình:',
+      fx(planeEqStr(n,d)),
+      [fx(planeEqStr(n,d+3)),fx(planeEqStr(m,d)),fx(planeEqStr(n,d-3))],
+      'VTPT của (P) phải vuông góc với AB⃗ = '+pt(u[0],u[1],u[2])+' và với VTPT của (Q) là '+pt(m[0],m[1],m[2])+', nên lấy tích có hướng được '+pt(n[0],n[1],n[2])+'. Mặt phẳng qua A: <b>'+planeEqStr(n,d)+'</b>.',
+      {type:"plane",n:n});
+  }
+  var u2=pick([[1,2,1],[2,-1,3],[-1,3,2],[3,2,-1]]);
+  var B2=[A[0]+u2[0],A[1]+u2[1],A[2]+u2[2]],n2=[u2[1],-u2[0],0],d2=-dotVec(n2,A);
+  return mcq("Bài 14 · Mặt phẳng",
+    'Mặt phẳng (P) đi qua hai điểm '+fx('A'+pt(A[0],A[1],A[2]))+', '+fx('B'+pt(B2[0],B2[1],B2[2]))+' và song song với trục Oz có phương trình:',
+    fx(planeEqStr(n2,d2)),
+    [fx(planeEqStr(n2,d2+3)),fx(planeEqStr([u2[0],u2[1],0],d2)),fx(planeEqStr([-n2[0],n2[1],0],d2))],
+    'VTPT của (P) vuông góc với AB⃗ = '+pt(u2[0],u2[1],u2[2])+' và với vectơ chỉ phương của Oz là (0; 0; 1), nên lấy tích có hướng được '+pt(n2[0],n2[1],0)+'. Mặt phẳng qua A: <b>'+planeEqStr(n2,d2)+'</b> (không chứa z vì song song Oz).',
+    {type:"plane",n:n2});
+}
+function g14sd(){
+  var t=pick([[6,10,8],[5,13,12],[9,15,12],[8,17,15]]),h=t[0],R=t[1],r=t[2];
+  return saQ("Bài 14 · Mặt phẳng",
+    'Một thiết bị phát sóng đặt tại điểm M cách mặt đất (một mặt phẳng) '+h+' m. Thiết bị phủ sóng tới mọi điểm cách M không quá '+R+' m. Tính bán kính vùng phủ sóng trên mặt đất (m). Chỉ nhập số.',
+    r,'Khoảng cách từ M đến mặt đất là '+h+' m. Điểm xa nhất trên mặt đất còn nhận được sóng thỏa mãn theo định lí Pythagore: r² + '+h+'² = '+R+'² nên r = √'+(R*R-h*h)+' = <b>'+r+' m</b>.',
+    "Nhập số mét");
+}
+function g14se(){
+  var t=pick([[[1,2,2],3],[[2,3,6],7],[[0,3,4],5],[[1,2,-2],3]]),n=t[0],norm=t[1];
+  var k=ri(3,5),d1=ri(-4,4),d2=d1+k*norm;
+  return saQ("Bài 14 · Mặt phẳng",
+    'Sàn và trần của một phòng họp lần lượt nằm trên hai mặt phẳng song song '+fx('(P): '+planeEqStr(n,d1))+' và '+fx('(Q): '+planeEqStr(n,d2))+' (đơn vị mét). Tính chiều cao của phòng (m). Chỉ nhập số.',
+    k,'Chiều cao là khoảng cách giữa hai mặt phẳng song song: |'+fmt(d2)+' − ('+fmt(d1)+')| / √('+n[0]+'² + '+n[1]+'² + '+n[2]+'²) = '+(k*norm)+'/'+norm+' = <b>'+k+' m</b>.',
+    "Nhập số mét");
+}
+/* Bài 15 · giao điểm, vị trí tương đối hai đường, qua điểm vuông góc mặt phẳng */
+function g15i(){
+  var p=[ri(-2,2),ri(-2,2),ri(-2,2)],u=pick([[1,2,-1],[2,-1,3],[-1,3,2],[3,1,-2]]);
+  var n=pick([[1,1,1],[2,1,-1],[1,-2,2],[3,1,1]]),t0=pick([-2,-1,1,2]);
+  var q=[p[0]+u[0]*t0,p[1]+u[1]*t0,p[2]+u[2]*t0],d=-dotVec(n,q);
+  function opt(v){return fx(pt(v[0],v[1],v[2]));}
+  return mcq("Bài 15 · Đường thẳng",
+    'Giao điểm của đường thẳng '+fx('d: '+paramStr(p,u))+' với mặt phẳng '+fx('(P): '+planeEqStr(n,d))+' là:',
+    opt(q),[opt([q[0]+u[0],q[1]+u[1],q[2]+u[2]]),opt([q[0]-u[0],q[1]-u[1],q[2]-u[2]]),opt([q[0]+1,q[1],q[2]])],
+    'Thay tọa độ điểm thuộc d theo tham số t vào phương trình (P) được t = '+t0+'. Điểm tương ứng là <b>'+pt(q[0],q[1],q[2])+'</b>; thay vào (P) thỏa mãn và điểm này thuộc d.',
+    {type:"line",u:u});
+}
+function g15j(){
+  var a=[ri(-2,2),ri(-2,2),ri(-2,2)],u=pick([[1,2,-1],[2,-1,3],[-1,3,2]]);
+  var kind=pick(["cat","song","cheo"]),q,v,correct;
+  if(kind==="song"){q=[a[0]+1,a[1]-2,a[2]+3];v=[2*u[0],2*u[1],2*u[2]];correct="Hai đường thẳng song song với nhau";}
+  else if(kind==="cat"){q=[a[0]+u[0],a[1]+u[1],a[2]+u[2]];v=pick([[1,0,2],[0,1,-1],[2,1,0]]);correct="Hai đường thẳng cắt nhau";}
+  else{q=[a[0]+1,a[1]+1,a[2]+4];v=pick([[0,1,2],[2,0,1],[1,-1,0]]);correct="Hai đường thẳng chéo nhau";}
+  var opts=["Hai đường thẳng cắt nhau","Hai đường thẳng song song với nhau","Hai đường thẳng trùng nhau","Hai đường thẳng chéo nhau"];
+  return mcq("Bài 15 · Đường thẳng",
+    'Cho hai đường thẳng '+fx('d₁: '+paramStr(a,u))+' và '+fx('d₂: '+paramStr(q,v))+'. Khẳng định nào sau đây đúng?',
+    correct,opts.filter(function(o){return o!==correct;}),
+    'VTCP của hai đường là '+pt(u[0],u[1],u[2])+' và '+pt(v[0],v[1],v[2])+'. '+(kind==="song"
+      ?'Hai VTCP tỉ lệ với nhau nhưng điểm '+pt(q[0],q[1],q[2])+' của đường thứ hai không thuộc đường thứ nhất, nên hai đường song song.'
+      :kind==="cat"
+      ?'Hai VTCP không tỉ lệ và điểm '+pt(q[0],q[1],q[2])+' thuộc cả hai đường, nên hai đường cắt nhau tại điểm đó.'
+      :'Hai VTCP không tỉ lệ và hệ phương trình tham số của hai đường vô nghiệm (không có điểm chung), nên hai đường chéo nhau.'),
+    {type:"line",u:u});
+}
+function g15k(){
+  var A=[ri(-2,3),ri(-2,3),ri(-2,3)],n=pick([[1,2,2],[2,-1,3],[1,-2,1],[3,1,-2]]),d=ri(-4,4);
+  return mcq("Bài 15 · Đường thẳng",
+    'Đường thẳng đi qua điểm '+fx('A'+pt(A[0],A[1],A[2]))+' và vuông góc với mặt phẳng '+fx('(P): '+planeEqStr(n,d))+' có phương trình tham số là:',
+    fx(paramStr(A,n)),
+    [fx(paramStr(A,[-n[0],n[1],n[2]])),fx(paramStr([A[0]+1,A[1],A[2]],n)),fx(paramStr(A,[n[1],n[0],n[2]]))],
+    'Đường thẳng vuông góc với (P) nhận VTPT của (P) là '+pt(n[0],n[1],n[2])+' làm VTCP. Qua A nên phương trình tham số là <b>'+paramStr(A,n)+'</b>.',
+    {type:"line",u:n});
+}
+function g15sd(){
+  var t0=ri(2,5),x0=ri(0,4),ux=pick([2,3]),h0=ri(2,5),uz=pick([1,2]);
+  var X=x0+ux*t0,H=h0+uz*t0;
+  var p=[x0,0,h0],u=[ux,1,uz];
+  return saQ("Bài 15 · Đường thẳng",
+    'Một thanh dầm thẳng trong không gian có phương trình tham số '+fx(paramStr(p,u))+' (đơn vị mét; z là cao độ so với mặt đường). Tính chiều cao của dầm so với mặt đường tại vị trí có hoành độ x = '+X+' m (m). Chỉ nhập số.',
+    H,'Từ x = '+x0+' + '+ux+'t = '+X+' được t = '+t0+'. Cao độ khi đó z = '+h0+' + '+uz+'·'+t0+' = <b>'+H+' m</b>.',
+    "Nhập số mét");
+}
+function g15se(){
+  var t=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15]]),dy=t[0],dz=t[1],dist=t[2];
+  var R=dist+pick([-2,2,4]); if(R<=0)R=dist+2;
+  var X=ri(4,8),cy=ri(-2,2),cz=ri(2,5);
+  var q=[X,cy+dy,cz+dz],u=pick([[1,1,0],[2,-1,1],[1,2,-1]]),t0=ri(1,3);
+  var p=[q[0]-u[0]*t0,q[1]-u[1]*t0,q[2]-u[2]*t0];
+  return saQ("Bài 15 · Đường thẳng",
+    'Một tia sáng đi theo đường thẳng '+fx('d: '+paramStr(p,u))+' (đơn vị mét) và gặp bức tường là mặt phẳng '+fx('x = '+X)+'. Trên tường có một cửa sổ tròn tâm '+fx('C'+pt(X,cy,cz))+' bán kính '+R+' m. Tính khoảng cách từ điểm tia sáng chạm tường đến tâm cửa sổ (m). Chỉ nhập số.',
+    dist,'Giao điểm của d với mặt phẳng x = '+X+' ứng với t = '+t0+', là điểm '+pt(q[0],q[1],q[2])+'. Khoảng cách tới tâm C bằng √('+dy+'² + '+dz+'²) = <b>'+dist+' m</b>, '+(dist<=R?'nhỏ hơn hoặc bằng bán kính nên tia sáng đi qua cửa sổ.':'lớn hơn bán kính nên tia sáng chạm tường ngoài cửa sổ.'),
+    "Nhập số mét");
+}
+/* Bài 16 · tự đọc VTPT/VTCP, góc với mặt phẳng/trục, thực tế */
+function g16i(){
+  var t=pick([[[1,2,2],[0,0,1],fr(2,3)],[[2,3,6],[1,0,0],fr(2,7)],[[3,4,12],[0,1,0],fr(4,13)],[[2,6,3],[0,0,1],fr(3,7)]]);
+  var u=t[0],n=t[1],correct=t[2],p=[ri(-2,2),ri(-2,2),ri(-2,2)],d=ri(-3,3);
+  var cand=[fr(1,2),fr(2,3),fr(2,7),fr(4,13),fr(3,7),fr(1,"√2")],ds=[];
+  cand.forEach(function(c){if(c!==correct&&ds.indexOf(c)<0&&ds.length<3)ds.push(c);});
+  return mcq("Bài 16 · Góc trong không gian",
+    'Cho đường thẳng '+fx('d: '+canonStr(p,u))+' và mặt phẳng '+fx('(P): '+planeEqStr(n,d))+'. Sin của góc giữa d và (P) bằng:',
+    fx(correct),ds.map(function(c){return fx(c);}),
+    'Từ phương trình chính tắc, VTCP của d là u⃗ = '+pt(u[0],u[1],u[2])+'; từ phương trình mặt phẳng, VTPT của (P) là n⃗ = '+pt(n[0],n[1],n[2])+'. sin φ = |u⃗·n⃗|/(|u⃗||n⃗|) = <b>'+correct+'</b>.',
+    {type:"angle",deg:40});
+}
+function g16j(){
+  var u=pick([[3,4,5],[1,2,2],[2,3,6],[4,3,2],[1,1,1]]);
+  if(Math.random()<0.5){
+    var deg=deg1(Math.asin(Math.abs(u[2])/normVec(u))*180/Math.PI);
+    return mcqNum("Bài 16 · Góc trong không gian",
+      'Đường thẳng d có vectơ chỉ phương '+fx('u⃗ = '+pt(u[0],u[1],u[2]))+'. Góc giữa d và mặt phẳng (Oxy) bằng bao nhiêu độ (làm tròn đến 1 chữ số thập phân)?',
+      deg,[deg1(90-deg),deg+10,Math.max(1,deg-10)],
+      'Mặt phẳng (Oxy) có VTPT (0; 0; 1) nên sin φ = |'+u[2]+'|/|u⃗| = '+Math.abs(u[2])+'/'+fmt(Math.round(normVec(u)*100)/100)+'. Suy ra φ ≈ <b>'+fmt(deg)+'°</b>.',
+      "°",{type:"angle",deg:Math.round(deg)});
+  }
+  var deg2=deg1(Math.acos(Math.abs(u[1])/normVec(u))*180/Math.PI);
+  return mcqNum("Bài 16 · Góc trong không gian",
+    'Đường thẳng d có vectơ chỉ phương '+fx('u⃗ = '+pt(u[0],u[1],u[2]))+'. Góc giữa d và trục Oy bằng bao nhiêu độ (làm tròn đến 1 chữ số thập phân)?',
+    deg2,[deg1(90-deg2),deg2+10,Math.max(1,deg2-10)],
+    'Trục Oy có VTCP (0; 1; 0) nên cos φ = |'+u[1]+'|/|u⃗| = '+Math.abs(u[1])+'/'+fmt(Math.round(normVec(u)*100)/100)+'. Suy ra φ ≈ <b>'+fmt(deg2)+'°</b>.',
+    "°",{type:"angle",deg:Math.round(deg2)});
+}
+function g16sd(){
+  var v=pick([[30,40,20],[20,15,10],[40,30,25],[12,16,15],[24,32,20]]);
+  var deg=deg1(Math.asin(v[2]/normVec(v))*180/Math.PI);
+  return saQ("Bài 16 · Góc trong không gian",
+    'Một máy bay cất cánh với vectơ vận tốc '+fx('v⃗ = '+pt(v[0],v[1],v[2]))+' (m/s), trong đó thành phần thứ ba là tốc độ lên cao, mặt đất là mặt phẳng nằm ngang. Tính góc cất cánh của máy bay so với mặt đất (độ, làm tròn đến 1 chữ số thập phân). Chỉ nhập số.',
+    deg,'Góc φ giữa v⃗ và mặt phẳng nằm ngang thỏa mãn sin φ = '+v[2]+'/|v⃗| = '+v[2]+'/'+fmt(Math.round(normVec(v)*100)/100)+'. Suy ra φ ≈ <b>'+fmt(deg)+'°</b>.',
+    "Nhập số độ");
+}
+function g16se(){
+  var t=pick([[[1,0,0],[1,1,0]],[[3,4,0],[4,-3,0]],[[1,2,0],[2,1,0]],[[2,1,0],[1,3,0]],[[1,0,0],[2,1,0]]]);
+  var u=t[0],v=t[1],deg=deg1(Math.acos(Math.abs(dotVec(u,v))/(normVec(u)*normVec(v)))*180/Math.PI);
+  return saQ("Bài 16 · Góc trong không gian",
+    'Hai con đường thẳng trên mặt đất có vectơ chỉ phương lần lượt là '+fx('u⃗ = '+pt(u[0],u[1],u[2]))+' và '+fx('v⃗ = '+pt(v[0],v[1],v[2]))+'. Tính góc giữa hai con đường (độ, làm tròn đến 1 chữ số thập phân). Chỉ nhập số.',
+    deg,'cos φ = |u⃗·v⃗|/(|u⃗||v⃗|) = '+Math.abs(dotVec(u,v))+'/('+fmt(Math.round(normVec(u)*100)/100)+'·'+fmt(Math.round(normVec(v)*100)/100)+'). Suy ra φ ≈ <b>'+fmt(deg)+'°</b>.',
+    "Nhập số độ");
+}
+/* Bài 17 · tiếp xúc qua khoảng cách, hệ số khai triển, tâm thuộc trục, thực tế */
+function g17i(){
+  var t=pick([[[1,2,2],3],[[2,3,6],7],[[0,3,4],5],[[1,2,-2],3]]),n=t[0],norm=t[1];
+  var c=[ri(-2,2),ri(-2,2),ri(-2,2)],k=ri(2,4),sign=pick([1,-1]);
+  var d=sign*k*norm-dotVec(n,c);
+  return mcq("Bài 17 · Mặt cầu",
+    'Mặt cầu tâm '+fx('I'+pt(c[0],c[1],c[2]))+' tiếp xúc với mặt phẳng '+fx('(P): '+planeEqStr(n,d))+' có phương trình:',
+    fx(sphereCanonStr(c,k)),
+    [fx(sphereCanonStr(c,k+1)),fx(sphereCanonStr(c,k*norm)),fx(sphereCanonStr([c[0]+1,c[1],c[2]],k))],
+    'Mặt cầu tiếp xúc với (P) khi bán kính bằng khoảng cách từ tâm đến (P): R = |'+fmt(dotVec(n,c)+d)+'|/'+norm+' = '+k+'. Phương trình là <b>'+sphereCanonStr(c,k)+'</b>.',
+    {type:"sphere",R:k});
+}
+function g17j(){
+  if(Math.random()<0.5){
+    var c=[ri(-2,2),ri(-2,2),ri(-2,2)],R=ri(2,5),k=pick([2,3]);
+    var eq=poly([[k,"x²"],[k,"y²"],[k,"z²"],[-2*k*c[0],"x"],[-2*k*c[1],"y"],[-2*k*c[2],"z"],[k*(dotVec(c,c)-R*R),""]])+" = 0";
+    return mcqNum("Bài 17 · Mặt cầu",
+      'Mặt cầu '+fx('(S): '+eq)+' có bán kính bằng:',
+      R,[k*R,R*R,R+1],
+      'Chia hai vế cho '+k+' được phương trình dạng chuẩn với tâm I'+pt(c[0],c[1],c[2])+' và vế phải bằng '+R*R+'. Vậy <b>R = '+R+'</b>.',
+      "",{type:"sphere",R:R});
+  }
+  var c2=[ri(-2,2),ri(-2,2),ri(-2,2)],R2=ri(2,4);
+  var eq2="x² + my² + z²"+(c2[0]?" "+sgn(-2*c2[0])+"x":"")+(c2[1]?" "+sgn(-2*c2[1])+"y":"")+(c2[2]?" "+sgn(-2*c2[2])+"z":"")+" "+sgn(dotVec(c2,c2)-R2*R2)+" = 0";
+  return mcqNum("Bài 17 · Mặt cầu",
+    'Phương trình '+fx(eq2)+' là phương trình của một mặt cầu khi m bằng:',
+    1,[0,2,-1],
+    'Trong phương trình mặt cầu, hệ số của x², y², z² phải bằng nhau (sau khi rút gọn). Ở đây hệ số của x² và z² đều là 1 nên cần <b>m = 1</b>; khi đó tâm là I'+pt(c2[0],c2[1],c2[2])+', bán kính '+R2+'.');
+}
+function g17k(){
+  var t0=ri(-3,4),a=ri(1,3),h=ri(1,3),k=ri(0,3);
+  var A=[t0-a,h,k],B=[t0+a,k,h];
+  function opt(v){return fx('I'+pt(v,0,0));}
+  return mcq("Bài 17 · Mặt cầu",
+    'Mặt cầu có tâm thuộc trục Ox và đi qua hai điểm '+fx('A'+pt(A[0],A[1],A[2]))+', '+fx('B'+pt(B[0],B[1],B[2]))+' có tâm là:',
+    opt(t0),[opt(t0+1),opt(t0-1),opt(t0===0?2:-t0)],
+    'Gọi tâm I(t; 0; 0). Điều kiện IA = IB cho (t − '+fmt(A[0])+')² + '+(h*h+k*k)+' = (t − '+fmt(B[0])+')² + '+(k*k+h*h)+', giải được t = '+t0+'. Tâm là <b>I'+pt(t0,0,0)+'</b>.',
+    {type:"sphere",R:3});
+}
+function g17sd(){
+  if(Math.random()<0.5){
+    var R=pick([3,6]),k=4*R*R*R/3;
+    return saQ("Bài 17 · Mặt cầu",
+      'Một bồn chứa hình cầu có bán kính '+R+' m, thể tích của bồn là '+fx('V = kπ')+' (m³). Tính k. Chỉ nhập số.',
+      k,'Thể tích khối cầu V = (4/3)πR³ = (4/3)π·'+(R*R*R)+' = '+fmt(k)+'π nên <b>k = '+fmt(k)+'</b>.',
+      "Nhập k");
+  }
+  var c=[ri(-2,2),ri(-2,2),ri(-2,2)],R2=ri(2,6);
+  return saQ("Bài 17 · Mặt cầu",
+    'Một quả bóng hình cầu được mô hình bởi mặt cầu '+fx(sphereExpanded(c,R2))+' (đơn vị mét). Tính bán kính của quả bóng (m). Chỉ nhập số.',
+    R2,'Tâm là I'+pt(c[0],c[1],c[2])+' và R = √('+(c[0]*c[0])+' + '+(c[1]*c[1])+' + '+(c[2]*c[2])+' − ('+fmt(dotVec(c,c)-R2*R2)+')) = √'+(R2*R2)+' = <b>'+R2+' m</b>.',
+    "Nhập số mét");
+}
+function g17se(){
+  var t=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15]]),h=t[0],half=t[1],R=t[2];
+  return saQ("Bài 17 · Mặt cầu",
+    'Một đường hầm thẳng đi xuyên qua một khối cầu bán kính '+R+' m. Khoảng cách từ tâm khối cầu đến đường thẳng chứa đường hầm là '+h+' m. Tính độ dài đoạn đường hầm nằm trong khối cầu (m). Chỉ nhập số.',
+    2*half,'Nửa đoạn hầm trong khối cầu, khoảng cách '+h+' m và bán kính '+R+' m tạo thành tam giác vuông: nửa độ dài bằng √('+R+'² − '+h+'²) = '+half+' m. Độ dài đoạn hầm trong khối cầu là <b>'+(2*half)+' m</b>.',
+    "Nhập số mét");
+}
+/* Bài 18 · đảo chiều điều kiện, biến cố đối, thẻ nguyên tố, đếm thu hẹp */
+function g18i(){
+  var t=pick([{a:0.6,b:0.5,u:0.8},{a:0.5,b:0.4,u:0.7},{a:0.7,b:0.6,u:0.9},{a:0.4,b:0.5,u:0.7},{a:0.8,b:0.5,u:0.9}]);
+  var both=t.a+t.b-t.u,val=r4(both/t.b);
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Cho hai biến cố A, B với '+fx('P(A) = '+fmt(t.a))+', '+fx('P(B) = '+fmt(t.b))+' và '+fx('P(A ∪ B) = '+fmt(t.u))+'. Xác suất '+fx('P(A | B)')+' bằng:',
+    val,[r4(both),r4(both/t.a),t.u],
+    'Trước hết P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = '+fmt(t.a)+' + '+fmt(t.b)+' − '+fmt(t.u)+' = '+fmt(r4(both))+'. Sau đó P(A | B) = P(A ∩ B)/P(B) = '+fmt(r4(both))+'/'+fmt(t.b)+' = <b>'+fmt(val)+'</b>. Mẫu số là xác suất của biến cố điều kiện B.');
+}
+function g18j(){
+  var r=ri(3,6),b=ri(3,6),tot=r+b;
+  var val=pct1(1-b*(b-1)/(tot*(tot-1)));
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Hộp có '+r+' bi đỏ và '+b+' bi xanh. Lấy ngẫu nhiên lần lượt 2 bi không hoàn lại. Xác suất lấy được ít nhất một bi đỏ bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    val,[pct1(r*(r-1)/(tot*(tot-1))),pct1(2*r*b/(tot*(tot-1))),pct1(r/tot)],
+    'Dùng biến cố đối: xác suất cả hai bi đều xanh là ('+b+'/'+tot+')·('+(b-1)+'/'+(tot-1)+'). Vậy xác suất ít nhất một bi đỏ bằng 1 − '+fmt(r4(b*(b-1)/(tot*(tot-1))))+' ≈ <b>'+fmt(val)+'%</b>.',
+    "%");
+}
+function g18k(){
+  var t=pick([[10,4],[12,5],[15,6],[20,8]]),N=t[0],p=t[1];
+  var val=pct1(p*(p-1)/(N*(N-1)));
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Một hộp chứa các thẻ đánh số từ 1 đến '+N+'. Rút ngẫu nhiên lần lượt 2 thẻ không hoàn lại. Xác suất cả hai thẻ đều mang số nguyên tố bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    val,[pct1(p*p/(N*N)),pct1(p/N),pct1((p-1)/(N-1))],
+    'Từ 1 đến '+N+' có '+p+' số nguyên tố. Xác suất thẻ đầu nguyên tố là '+p+'/'+N+'; khi đó còn '+(p-1)+' số nguyên tố trong '+(N-1)+' thẻ nên xác suất thẻ thứ hai nguyên tố là '+(p-1)+'/'+(N-1)+'. Nhân lại được ≈ <b>'+fmt(val)+'%</b>.',
+    "%");
+}
+function g18l(){
+  if(Math.random()<0.5){
+    var s=pick([7,8,9,10]),tot=0,good=0;
+    for(var i=1;i<=6;i++)for(var j=1;j<=6;j++)if(i+j===s){tot++;if(i===6||j===6)good++;}
+    var val=pct1(good/tot);
+    return mcqNum("Bài 18 · Xác suất có điều kiện",
+      'Gieo hai con xúc xắc cân đối. Biết tổng số chấm bằng '+s+', xác suất có ít nhất một con xuất hiện mặt 6 chấm bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+      val,[pct1(11/36),pct1(1/6),pct1(good/36)],
+      'Thu hẹp không gian mẫu xuống các kết quả có tổng bằng '+s+': có '+tot+' kết quả, trong đó '+good+' kết quả có mặt 6 chấm. Xác suất cần tìm là '+good+'/'+tot+' ≈ <b>'+fmt(val)+'%</b>.',
+      "%");
+  }
+  return mcqNum("Bài 18 · Xác suất có điều kiện",
+    'Một gia đình có hai người con. Biết rằng ít nhất một người con là gái, xác suất cả hai người con đều là gái bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    pct1(1/3),[25,50,pct1(2/3)],
+    'Thu hẹp không gian mẫu: các khả năng còn lại là (gái, gái), (gái, trai), (trai, gái) — 3 khả năng đồng khả năng, trong đó 1 khả năng cả hai đều là gái. Xác suất bằng 1/3 ≈ <b>33,3%</b>.',
+    "%");
+}
+function g18sd(){
+  var t=pick([{N:200,A:80,B:90,both:36},{N:200,A:120,B:80,both:48},{N:400,A:160,B:200,both:72},{N:200,A:60,B:100,both:24}]);
+  var val=pct1(t.both/t.B);
+  return saQ("Bài 18 · Xác suất có điều kiện",
+    'Khảo sát '+t.N+' học sinh: có '+t.A+' học sinh thích môn Toán, '+t.B+' học sinh thích môn Văn và '+t.both+' học sinh thích cả hai môn. Chọn ngẫu nhiên một học sinh thích môn Văn, tính xác suất học sinh đó cũng thích môn Toán (phần trăm, làm tròn đến 1 chữ số thập phân). Chỉ nhập số phần trăm.',
+    val,'Điều kiện là thích môn Văn nên mẫu số thu hẹp còn '+t.B+' học sinh, trong đó '+t.both+' học sinh thích cả Toán. Xác suất bằng '+t.both+'/'+t.B+' ≈ <b>'+fmt(val)+'%</b>.',
+    "Nhập số phần trăm");
+}
+/* Bài 19 · hòa bằng phần bù, chuyển bi, Bayes tiên nghiệm không bằng, Bayes đối */
+function g19i(){
+  var t=pick([{p:0.4,draw1:30,win1:40,draw2:20,win2:50},{p:0.5,draw1:20,win1:50,draw2:30,win2:40},{p:0.3,draw1:40,win1:30,draw2:20,win2:60}]);
+  var draw=t.p*t.draw1+(1-t.p)*t.draw2,win=t.p*t.win1+(1-t.p)*t.win2,lose=100-draw-win;
+  return mcqNum("Bài 19 · Xác suất toàn phần",
+    'Một trận đấu diễn ra trong điều kiện trời mưa với xác suất '+fmt(t.p*100)+'%. Nếu trời mưa, xác suất hòa là '+t.draw1+'% và xác suất đội X thắng là '+t.win1+'%. Nếu trời không mưa, xác suất hòa là '+t.draw2+'% và xác suất đội X thắng là '+t.win2+'%. Xác suất đội X thua bằng (phần trăm):',
+    r4(lose),[r4(draw),r4(win),r4(100-win)],
+    'Theo công thức xác suất toàn phần: P(hòa) = '+fmt(t.p)+'·'+t.draw1+'% + '+fmt(1-t.p)+'·'+t.draw2+'% = '+fmt(r4(draw))+'%; P(X thắng) = '+fmt(t.p)+'·'+t.win1+'% + '+fmt(1-t.p)+'·'+t.win2+'% = '+fmt(r4(win))+'%. Ba kết quả thắng, hòa, thua tạo thành phân hoạch nên P(X thua) = 100% − '+fmt(r4(draw))+'% − '+fmt(r4(win))+'% = <b>'+fmt(r4(lose))+'%</b>.',
+    "%");
+}
+function g19j(){
+  var r1=ri(2,5),b1=ri(2,5),r2=ri(2,5),b2=ri(2,5),tot1=r1+b1,tot2=r2+b2+1;
+  var val=pct1((r1/tot1)*((r2+1)/tot2)+(b1/tot1)*(r2/tot2));
+  return mcqNum("Bài 19 · Xác suất toàn phần",
+    'Hộp thứ nhất có '+r1+' bi đỏ và '+b1+' bi xanh; hộp thứ hai có '+r2+' bi đỏ và '+b2+' bi xanh. Lấy ngẫu nhiên 1 bi từ hộp thứ nhất chuyển sang hộp thứ hai, rồi lấy ngẫu nhiên 1 bi từ hộp thứ hai. Xác suất bi lấy ra từ hộp thứ hai là bi đỏ bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    val,[pct1(r2/(r2+b2)),pct1(r1/tot1),pct1((r2+1)/tot2)],
+    'Xét hai trường hợp theo màu bi chuyển sang. Chuyển bi đỏ (xác suất '+r1+'/'+tot1+') thì hộp thứ hai có '+(r2+1)+' bi đỏ trong '+tot2+' bi; chuyển bi xanh (xác suất '+b1+'/'+tot1+') thì hộp thứ hai có '+r2+' bi đỏ trong '+tot2+' bi. Theo công thức xác suất toàn phần, kết quả ≈ <b>'+fmt(val)+'%</b>.',
+    "%");
+}
+function g19k(){
+  var t=pick([{ra:3,ta:4,rb:2,tb:5},{ra:4,ta:5,rb:1,tb:4},{ra:2,ta:3,rb:3,tb:6}]);
+  var pa=1/6,pb=5/6,total=pa*t.ra/t.ta+pb*t.rb/t.tb,val=pct1(pa*t.ra/t.ta/total);
+  return mcqNum("Bài 19 · Công thức Bayes",
+    'Gieo một con xúc xắc cân đối: nếu xuất hiện mặt 6 chấm thì chọn hộp A, nếu không thì chọn hộp B. Hộp A có '+t.ra+' bi đỏ trong '+t.ta+' bi; hộp B có '+t.rb+' bi đỏ trong '+t.tb+' bi. Lấy ngẫu nhiên 1 bi từ hộp đã chọn và được bi đỏ. Xác suất bi đó lấy từ hộp A bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    val,[pct1(100/6),pct1(t.ra/t.ta),pct1(total)],
+    'Xác suất ban đầu chọn hộp A là 1/6, hộp B là 5/6 (không bằng nhau). Theo công thức Bayes: P(A | đỏ) = [(1/6)·('+t.ra+'/'+t.ta+')] / [(1/6)·('+t.ra+'/'+t.ta+') + (5/6)·('+t.rb+'/'+t.tb+')] ≈ <b>'+fmt(val)+'%</b>.',
+    "%");
+}
+function g19l(){
+  var t=pick([{p:0.6,r1:0.02,r2:0.05},{p:0.7,r1:0.03,r2:0.06},{p:0.5,r1:0.04,r2:0.01},{p:0.8,r1:0.01,r2:0.04}]);
+  var ok=t.p*(1-t.r1)+(1-t.p)*(1-t.r2),val=pct1(t.p*(1-t.r1)/ok);
+  return mcqNum("Bài 19 · Công thức Bayes",
+    'Máy A sản xuất '+fmt(t.p*100)+'% sản phẩm với tỉ lệ lỗi '+fmt(t.r1*100)+'%; máy B sản xuất phần còn lại với tỉ lệ lỗi '+fmt(t.r2*100)+'%. Lấy ngẫu nhiên một sản phẩm và thấy nó không bị lỗi. Xác suất sản phẩm đó do máy A sản xuất bằng (phần trăm, làm tròn đến 1 chữ số thập phân):',
+    val,[t.p*100,pct1(t.p*t.r1/(t.p*t.r1+(1-t.p)*t.r2)),pct1(ok)],
+    'Dùng biến cố đối: P(không lỗi | A) = '+fmt(1-t.r1)+', P(không lỗi | B) = '+fmt(1-t.r2)+'. Theo công thức Bayes: P(A | không lỗi) = ['+fmt(t.p)+'·'+fmt(1-t.r1)+'] / ['+fmt(t.p)+'·'+fmt(1-t.r1)+' + '+fmt(1-t.p)+'·'+fmt(1-t.r2)+'] ≈ <b>'+fmt(val)+'%</b>.',
+    "%");
+}
+function g19sd(){
+  var t=pick([{p:0.02,sens:0.95,fp:0.04},{p:0.01,sens:0.99,fp:0.05},{p:0.03,sens:0.9,fp:0.05}]);
+  var total=t.p*t.sens+(1-t.p)*t.fp,val=pct1(t.p*t.sens/total);
+  return saQ("Bài 19 · Công thức Bayes",
+    'Tỉ lệ người mắc một bệnh trong cộng đồng là '+fmt(t.p*100)+'%. Một xét nghiệm cho kết quả dương tính ở '+fmt(t.sens*100)+'% người mắc bệnh và ở '+fmt(t.fp*100)+'% người không mắc bệnh. Một người có kết quả xét nghiệm dương tính; tính xác suất người đó thực sự mắc bệnh (phần trăm, làm tròn đến 1 chữ số thập phân). Chỉ nhập số phần trăm.',
+    val,'Theo công thức xác suất toàn phần, P(dương tính) = '+fmt(t.p)+'·'+fmt(t.sens)+' + '+fmt(1-t.p)+'·'+fmt(t.fp)+' = '+fmt(r4(total))+'. Theo công thức Bayes, P(mắc bệnh | dương tính) = '+fmt(r4(t.p*t.sens))+'/'+fmt(r4(total))+' ≈ <b>'+fmt(val)+'%</b>.',
+    "Nhập số phần trăm");
+}
 var EXAM_GEN={
-11:{mcq:[g11a,g11b,g11c,g11e,g11f,g11g,g11h],tf:[tf11a,tf11b,tf11c,tf11d],sa:[g11d,g11sa,g11sb,g11sc]},
-12:{mcq:[g12a,g12b,g12c,g12e,g12f,g12g,g12h],tf:[tf12a,tf12b,tf12c,tf12d],sa:[g12d,g12sa,g12sb,g12sc]},
-13:{mcq:[g13a,g13b,g13c,g13e,g13f,g13g,g13h],tf:[tf13a,tf13b,tf13c,tf13d],sa:[g13d,g13sa,g13sb,g13sc]},
-14:{mcq:[g14a,g14b,g14c,g14e,g14f,g14g,g14h],tf:[tf14a,tf14b,tf14c,tf14d],sa:[g14d,g14sa,g14sb,g14sc]},
-15:{mcq:[g15a,g15b,g15c,g15e,g15f,g15g,g15h],tf:[tf15a,tf15b,tf15c,tf15d],sa:[g15d,g15sa,g15sb,g15sc]},
-16:{mcq:[g16a,g16b,g16c,g16e,g16f,g16g,g16h],tf:[tf16a,tf16b,tf16c,tf16d],sa:[g16d,g16sa,g16sb,g16sc]},
-17:{mcq:[g17a,g17b,g17c,g17e,g17f,g17g,g17h],tf:[tf17a,tf17b,tf17c,tf17d],sa:[g17d,g17sa,g17sb,g17sc]},
-18:{mcq:[g18a,g18b,g18c,g18e,g18f,g18g,g18h],tf:[tf18a,tf18b,tf18c,tf18d],sa:[g18d,g18sa,g18sb,g18sc]},
-19:{mcq:[g19a,g19b,g19c,g19e,g19f,g19g,g19h],tf:[tf19a,tf19b,tf19c,tf19d],sa:[g19d,g19sa,g19sb,g19sc]}
+11:{mcq:[g11a,g11b,g11c,g11e,g11f,g11g,g11h,g11i,g11j,g11k,g11l,g11m,g11n],tf:[tf11a,tf11b,tf11c,tf11d,tf11e],sa:[g11d,g11sa,g11sb,g11sc,g11sd,g11se]},
+12:{mcq:[g12a,g12b,g12c,g12e,g12f,g12g,g12h,g12i,g12j,g12k],tf:[tf12a,tf12b,tf12c,tf12d],sa:[g12d,g12sa,g12sb,g12sc,g12sd,g12se]},
+13:{mcq:[g13a,g13b,g13c,g13e,g13f,g13g,g13h,g13i,g13j,g13k],tf:[tf13a,tf13b,tf13c,tf13d],sa:[g13d,g13sa,g13sb,g13sc,g13sd,g13se]},
+14:{mcq:[g14a,g14b,g14c,g14e,g14f,g14g,g14h,g14i,g14j],tf:[tf14a,tf14b,tf14c,tf14d],sa:[g14d,g14sa,g14sb,g14sc,g14sd,g14se]},
+15:{mcq:[g15a,g15b,g15c,g15e,g15f,g15g,g15h,g15i,g15j,g15k],tf:[tf15a,tf15b,tf15c,tf15d],sa:[g15d,g15sa,g15sb,g15sc,g15sd,g15se]},
+16:{mcq:[g16a,g16b,g16c,g16e,g16f,g16g,g16h,g16i,g16j],tf:[tf16a,tf16b,tf16c,tf16d],sa:[g16d,g16sa,g16sb,g16sc,g16sd,g16se]},
+17:{mcq:[g17a,g17b,g17c,g17e,g17f,g17g,g17h,g17i,g17j,g17k],tf:[tf17a,tf17b,tf17c,tf17d],sa:[g17d,g17sa,g17sb,g17sc,g17sd,g17se]},
+18:{mcq:[g18a,g18b,g18c,g18e,g18f,g18g,g18h,g18i,g18j,g18k,g18l],tf:[tf18a,tf18b,tf18c,tf18d],sa:[g18d,g18sa,g18sb,g18sc,g18sd]},
+19:{mcq:[g19a,g19b,g19c,g19e,g19f,g19g,g19h,g19i,g19j,g19k,g19l],tf:[tf19a,tf19b,tf19c,tf19d],sa:[g19d,g19sa,g19sb,g19sc,g19sd]}
+};
+/* Generator mới bổ sung dạng SBT + thực tế, dùng để ưu tiên trong luyện tập
+   và đề tổng hợp. */
+var NEW_GEN={
+11:[g11i,g11j,g11k,g11l,g11m,g11n,g11sd,g11se,tf11e],
+12:[g12i,g12j,g12k,g12sd,g12se],
+13:[g13i,g13j,g13k,g13sd,g13se],
+14:[g14i,g14j,g14sd,g14se],
+15:[g15i,g15j,g15k,g15sd,g15se],
+16:[g16i,g16j,g16sd,g16se],
+17:[g17i,g17j,g17k,g17sd,g17se],
+18:[g18i,g18j,g18k,g18l,g18sd],
+19:[g19i,g19j,g19k,g19l,g19sd]
 };
 function questionKey(q){
   return q.kind+"|"+String(q.q).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
@@ -2038,6 +2568,7 @@ function pickUniqueQuestions(gens,count,seen){
       var key=questionKey(q);
       if(seen[key]||!validExamQuestion(q))continue;
       seen[key]=true;
+      q.gen=order[i].name;
       out.push(q);
     }
   }
@@ -2052,9 +2583,30 @@ function buildLessonExamQuestions(lessonId){
     part3:shuffle(pickUniqueQuestions(g.sa,6,seen))
   };
 }
-var GEN={11:[g11a,g11b,g11c,g11d],12:[g12a,g12b,g12c,g12d],13:[g13a,g13b,g13c,g13d],
-14:[g14a,g14b,g14c,g14d],15:[g15a,g15b,g15c,g15d],16:[g16a,g16b,g16c,g16d],
-17:[g17a,g17b,g17c,g17d],18:[g18a,g18b,g18c,g18d],19:[g19a,g19b,g19c,g19d]};
+/* Luyện tập: pool gồm toàn bộ câu nhiều phương án + trả lời ngắn của bài
+   (kể cả dạng bổ sung e-h, sa-sc và dạng SBT/thực tế mới), lấy 3 câu và
+   luôn có ít nhất 1 câu thuộc dạng mới. */
+var GEN={};
+[11,12,13,14,15,16,17,18,19].forEach(function(id){
+  GEN[id]=EXAM_GEN[id].mcq.concat(EXAM_GEN[id].sa);
+});
+function buildPracticeQuestions(lessonId){
+  var seen={},out=[];
+  var first=pick(NEW_GEN[lessonId].filter(function(g){return GEN[lessonId].indexOf(g)>=0;}));
+  var rest=shuffle(GEN[lessonId].filter(function(g){return g!==first;}));
+  var gens=[first].concat(rest.slice(0,2));
+  gens.forEach(function(g){
+    var q=null;
+    for(var attempt=0;attempt<60;attempt++){
+      q=g();q.gen=g.name;
+      var key=questionKey(q);
+      if(!seen[key]&&validExamQuestion(q)){seen[key]=true;break;}
+      q=null;
+    }
+    if(q)out.push(q);
+  });
+  return shuffle(out);
+}
 /* Câu đúng – sai */
 function tfCalc(){
   var a=pick([2,4,6]),b=ri(1,4),c=pick([1,2]);
@@ -2383,8 +2935,8 @@ function switchTab(name){
 /* ---------- Luyện tập từng bài ---------- */
 var practiceState={answers:[],locked:false,questions:[]};
 function newPractice(){
-  var gens=shuffle(GEN[currentLesson]).slice(0,3);
-  practiceState={answers:[null,null,null],locked:false,questions:gens.map(function(g){return g();}),checked:[false,false,false],score:0,logged:false,startedAt:Date.now()};
+  var questions=buildPracticeQuestions(currentLesson);
+  practiceState={answers:[null,null,null],locked:false,questions:questions,checked:[false,false,false],score:0,logged:false,startedAt:Date.now()};
   var panel=document.getElementById("panel-practice");
   panel.innerHTML='<div class="toolbar"><div><b style="font-size:18px">Luyện tập Bài '+currentLesson+'</b>'
     +'<div style="color:var(--muted);font-size:14px">Chọn đáp án rồi bấm Kiểm tra từng câu để xem lời giải ngay.</div></div>'
@@ -2534,10 +3086,46 @@ function submitMini(auto){
 }
 /* ---------- Đề ôn luyện tổng hợp 22 câu toàn tập 2 ---------- */
 var examState={answers:[],locked:false,questions:[],timer:null,seconds:5400};
+function buildFromGenList(gens,seen){
+  var out=[];
+  gens.forEach(function(g){
+    var q=null;
+    for(var attempt=0;attempt<80;attempt++){
+      q=g();q.gen=g.name;
+      var key=questionKey(q);
+      if(!seen[key]&&validExamQuestion(q)){seen[key]=true;break;}
+      q=null;
+    }
+    if(q)out.push(q);
+  });
+  return out;
+}
 function buildExamQuestions(){
-  var part1=shuffle([g11a,g12a,g12c,g13b,g14a,g14b,g15a,g15b,g16a,g17a,g18a,g19a]).map(function(g){return g();});
-  var part2=shuffle([tfCalc,tfGeom,tfSphere,tfProb]).map(function(g){return g();});
-  var part3=shuffle([g12d,g13d,g14d,g15d,g17d,g19d]).map(function(g){return g();});
+  var seen={};
+  /* Phần I: mỗi bài 11-19 có một vị trí lấy ngẫu nhiên từ dạng SBT/thực tế
+     mới của bài đó, cộng 3 vị trí dạng nền; không trùng generator. */
+  var part1=shuffle(buildFromGenList([
+    pick([g11i,g11j,g11k,g11l,g11m,g11n]),
+    pick([g12i,g12j,g12k]),
+    pick([g13i,g13j,g13k]),
+    pick([g14i,g14j]),
+    pick([g15i,g15j,g15k]),
+    pick([g16i,g16j]),
+    pick([g17i,g17j,g17k]),
+    pick([g18i,g18j,g18k,g18l]),
+    pick([g19i,g19j,g19k,g19l]),
+    g12a,g14a,g15a
+  ],seen));
+  var part2=shuffle(buildFromGenList([pick([tfCalc,tf11e]),tfGeom,tfSphere,tfProb],seen));
+  /* Phần III: toàn bộ 6 vị trí lấy từ dạng thực tế mới của các bài. */
+  var part3=shuffle(buildFromGenList([
+    pick([g11sd,g11se]),
+    pick([g12sd,g12se]),
+    pick([g13sd,g13se]),
+    pick([g14sd,g14se,g15sd,g15se]),
+    pick([g16sd,g16se,g17sd,g17se]),
+    pick([g18sd,g19sd])
+  ],seen));
   return {part1:part1,part2:part2,part3:part3};
 }
 function newExam(){
