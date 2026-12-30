@@ -146,7 +146,8 @@ footer{color:#9fc4e8;text-align:center;padding:30px 18px 10px;line-height:1.7;fo
 .gate-card h2{margin:0 0 8px;font-size:26px;line-height:1.3}
 .gate-card p{color:var(--muted);line-height:1.65;margin:0 0 18px}
 .gate-card label{display:block;font-weight:800;margin:14px 0 7px}
-.gate-card input{width:100%;background:rgba(255,255,255,.13);border:1.5px solid var(--line);color:#fff;border-radius:13px;padding:13px 15px;font-size:16.5px;font-weight:600}
+.gate-card input,.gate-card select{width:100%;background:rgba(255,255,255,.13);border:1.5px solid var(--line);color:#fff;border-radius:13px;padding:13px 15px;font-size:16.5px;font-weight:600}
+.gate-card select option{color:#04264f}
 .gate-card input::placeholder{color:#9fc4e8;font-weight:500}
 .gate-card input:focus{outline:2px solid var(--yellow);outline-offset:1px}
 .gate-error{display:none;color:#ffb3ba;font-weight:700;margin-top:12px;line-height:1.5}
@@ -178,7 +179,14 @@ footer{color:#9fc4e8;text-align:center;padding:30px 18px 10px;line-height:1.7;fo
     <label for="studentName">Họ và tên học sinh</label>
     <input id="studentName" name="studentName" type="text" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn An">
     <label for="studentClass">Lớp</label>
-    <input id="studentClass" name="studentClass" type="text" autocomplete="off" placeholder="Ví dụ: 10A1">
+    <select id="studentClass" name="studentClass">
+      <option value="">— Em chọn lớp —</option>
+      <option value="10D3">10D3</option>
+      <option value="10D4">10D4</option>
+      <option value="10D5">10D5</option>
+      <option value="__other__">Lớp khác…</option>
+    </select>
+    <input id="studentClassOther" name="studentClassOther" type="text" autocomplete="off" placeholder="Nhập tên lớp của em" style="display:none;margin-top:10px">
     <div class="gate-error" id="gateError">Em nhập đầy đủ họ tên và lớp nhé.</div>
     <button class="btn primary" type="submit">Vào học</button>
     <div class="gate-note">Thông tin chỉ dùng để cô theo dõi việc học của lớp.</div>
@@ -257,13 +265,15 @@ footer{color:#9fc4e8;text-align:center;padding:30px 18px 10px;line-height:1.7;fo
 <footer>Ứng dụng học tập Toán 10 — Kết nối tri thức với cuộc sống · Bài 10, 11 Tập 1 và Bài 15–27 Tập 2<br>Nhạc nền là giai điệu ngũ cung trữ tình do ứng dụng tự tổng hợp, không dùng bản ghi có bản quyền.</footer>
 <script>
 "use strict";
-var GAS_URL="";
+var GAS_URL="https://script.google.com/macros/s/AKfycbxWpie-9hl16kLP3Ae9H6mvxNGMDlduq_SpYRHjkeNUgN_2JEQ__1yA7EjYnahYWyF47A/exec";
 var studentInfo={name:"",className:""},sessionStartedAt=Date.now();
 function $(id){return document.getElementById(id);}
 function loadStudent(){try{var r=localStorage.getItem("toan10-kntt-hoc-sinh");if(r){var s=JSON.parse(r);if(s&&s.name&&s.className)studentInfo=s;}}catch(e){}}
 function saveStudent(){try{localStorage.setItem("toan10-kntt-hoc-sinh",JSON.stringify(studentInfo));}catch(e){}}
 function updateChip(){var c=$("studentChip");if(studentInfo.name){$("studentChipText").textContent=studentInfo.name+" · "+studentInfo.className;c.classList.add("show");}else c.classList.remove("show");}
-function showGate(){$("studentName").value=studentInfo.name||"";$("studentClass").value=studentInfo.className||"";$("gateError").classList.remove("show");$("studentGate").classList.remove("hidden");}
+var CLASS_LIST=["10D3","10D4","10D5"];
+function syncClassOther(){$("studentClassOther").style.display=$("studentClass").value==="__other__"?"block":"none";}
+function showGate(){$("studentName").value=studentInfo.name||"";var c=studentInfo.className||"";if(CLASS_LIST.indexOf(c)>=0){$("studentClass").value=c;$("studentClassOther").value="";}else if(c){$("studentClass").value="__other__";$("studentClassOther").value=c;}else{$("studentClass").value="";$("studentClassOther").value="";}syncClassOther();$("gateError").classList.remove("show");$("studentGate").classList.remove("hidden");}
 function logEvent(activity,lesson,score,dur,detail){if(!GAS_URL||!studentInfo.name)return;try{fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({hoTen:studentInfo.name,lop:studentInfo.className,hoatDong:activity,bai:lesson||"",diem:(score===null||score===undefined)?"":score,thoiGianHocGiay:dur?Math.round(dur):"",chiTiet:detail||"",thoiDiem:new Date().toISOString()}),keepalive:true}).catch(function(){});}catch(e){}}
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1));}
 function pick(a){return a[Math.floor(Math.random()*a.length)];}
@@ -1968,8 +1978,8 @@ var audioCtx=null,musicOn=false,musicTimer=null,noteIdx=0;
 function playNote(){if(!musicOn)return;var scale=[261.63,293.66,329.63,392,440,523.25,587.33,659.25];var seq=[0,2,4,5,4,2,1,2,0,1,2,4,2,1,0,-1];var n=seq[noteIdx++%seq.length];if(n>=0){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.value=scale[n];g.gain.setValueAtTime(0.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.08,audioCtx.currentTime+0.08);g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+1.1);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+1.15);}musicTimer=setTimeout(playNote,620);}
 function toggleMusic(){musicOn=!musicOn;if(musicOn){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();audioCtx.resume();playNote();}else clearTimeout(musicTimer);[$("musicBtn"),$("heroMusicBtn")].forEach(function(b){if(b){b.textContent=musicOn?"♪ Tắt nhạc dân ca":"♪ Bật nhạc dân ca";b.classList.toggle("on",musicOn);b.setAttribute("aria-pressed",musicOn);}});}
 document.addEventListener("DOMContentLoaded",function(){loadStudent();updateChip();renderHome();
-$("studentForm").addEventListener("submit",function(ev){ev.preventDefault();var name=$("studentName").value.trim().replace(/\s+/g," "),cls=$("studentClass").value.trim().replace(/\s+/g," ");if(!name||!cls){$("gateError").classList.add("show");return;}studentInfo={name:name,className:cls};saveStudent();updateChip();$("studentGate").classList.add("hidden");sessionStartedAt=Date.now();logEvent("Vào ứng dụng học tập","Trang chủ Toán 10","",0,"Bắt đầu phiên học");});
-$("changeStudentBtn").onclick=showGate;if(studentInfo.name)$("studentGate").classList.add("hidden");else showGate();
+$("studentForm").addEventListener("submit",function(ev){ev.preventDefault();var name=$("studentName").value.trim().replace(/\s+/g," "),cls=$("studentClass").value==="__other__"?$("studentClassOther").value.trim().replace(/\s+/g," "):$("studentClass").value;if(!name||!cls){$("gateError").classList.add("show");return;}studentInfo={name:name,className:cls};saveStudent();updateChip();$("studentGate").classList.add("hidden");sessionStartedAt=Date.now();logEvent("Vào ứng dụng học tập","Trang chủ Toán 10","",0,"Bắt đầu phiên học");});
+$("studentClass").addEventListener("change",syncClassOther);$("changeStudentBtn").onclick=showGate;if(studentInfo.name)$("studentGate").classList.add("hidden");else showGate();
 $("musicBtn").onclick=toggleMusic;$("heroMusicBtn").onclick=toggleMusic;
 $("startLearnBtn").onclick=function(){openLesson(10);};$("startExamBtn").onclick=openExam;$("bannerExamBtn").onclick=openExam;
 $("backHomeBtn").onclick=function(){clearInterval(timerInt);showView("homeView");};$("backHomeBtn2").onclick=function(){clearInterval(timerInt);showView("homeView");};
