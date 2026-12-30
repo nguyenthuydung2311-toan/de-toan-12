@@ -70,6 +70,7 @@ button{min-height:40px;cursor:pointer}
 .panel li{margin-bottom:7px}
 .formula{font-family:"STIX Two Math","Times New Roman",serif;font-size:1.14em;background:rgba(3,30,64,.55);border:1px solid rgba(87,200,255,.5);border-radius:14px;padding:14px 18px;margin:12px 0;text-align:center;line-height:1.9;overflow-wrap:break-word}
 .formula.left{text-align:left;white-space:normal}
+.vec{position:relative;display:inline-block;padding-top:.16em;line-height:1.15}.vec::before{content:"";position:absolute;top:.03em;left:0;right:.2em;border-top:.085em solid currentColor}.vec::after{content:"";position:absolute;top:-.045em;right:0;border-left:.24em solid currentColor;border-top:.085em solid transparent;border-bottom:.085em solid transparent}
 .fx{font-family:"STIX Two Math","Times New Roman",serif;font-size:1.08em}
 .frac{display:inline-block;vertical-align:middle;text-align:center;margin:0 .14em}
 .frac>span{display:block;padding:0 .32em;line-height:1.25}
@@ -339,23 +340,23 @@ var PART1 = (function () {
     desc: 'Tọa độ của vectơ và của điểm, các phép toán vectơ theo tọa độ, độ dài vectơ, tọa độ trung điểm và trọng tâm.',
     theory: `
       <h3>1. Hệ trục tọa độ và tọa độ của vectơ</h3>
-      <p>Hệ trục tọa độ <span class="fx">Oxy</span> gồm hai trục <span class="fx">Ox</span>, <span class="fx">Oy</span> vuông góc với nhau tại gốc <span class="fx">O</span>. Vectơ đơn vị trên trục <span class="fx">Ox</span> là <span class="fx">i⃗</span>, trên trục <span class="fx">Oy</span> là <span class="fx">j⃗</span>; ta có <span class="fx">|i⃗| = |j⃗| = 1</span> và <span class="fx">i⃗ ⊥ j⃗</span>.</p>
-      <p><b>Định nghĩa.</b> Trong mặt phẳng tọa độ <span class="fx">Oxy</span>, mỗi vectơ <span class="fx">a⃗</span> đều viết được một cách duy nhất dưới dạng <span class="fx">a⃗ = x·i⃗ + y·j⃗</span>. Cặp số <span class="fx">(x; y)</span> được gọi là <b>tọa độ của vectơ</b> <span class="fx">a⃗</span>, kí hiệu <span class="fx">a⃗ = (x; y)</span>; <span class="fx">x</span> là hoành độ, <span class="fx">y</span> là tung độ của <span class="fx">a⃗</span>.</p>
-      <div class="formula">a⃗ = (x; y) ⇔ a⃗ = x·i⃗ + y·j⃗</div>
-      <p>Hai vectơ bằng nhau khi và chỉ khi các tọa độ tương ứng bằng nhau: với <span class="fx">a⃗ = (x<sub>1</sub>; y<sub>1</sub>)</span>, <span class="fx">b⃗ = (x<sub>2</sub>; y<sub>2</sub>)</span> thì</p>
-      <div class="formula">a⃗ = b⃗ ⇔ x<sub>1</sub> = x<sub>2</sub> và y<sub>1</sub> = y<sub>2</sub></div>
-      <h3>2. Tọa độ của điểm và của vectơ AB⃗</h3>
-      <p><b>Định nghĩa.</b> Tọa độ của điểm <span class="fx">M</span> là tọa độ của vectơ <span class="fx">OM⃗</span>: <span class="fx">M(x; y) ⇔ OM⃗ = (x; y)</span>.</p>
+      <p>Hệ trục tọa độ <span class="fx">Oxy</span> gồm hai trục <span class="fx">Ox</span>, <span class="fx">Oy</span> vuông góc với nhau tại gốc <span class="fx">O</span>. Vectơ đơn vị trên trục <span class="fx">Ox</span> là <span class="fx"><span class=vec>i</span></span>, trên trục <span class="fx">Oy</span> là <span class="fx"><span class=vec>j</span></span>; ta có <span class="fx">|<span class=vec>i</span>| = |<span class=vec>j</span>| = 1</span> và <span class="fx"><span class=vec>i</span> ⊥ <span class=vec>j</span></span>.</p>
+      <p><b>Định nghĩa.</b> Trong mặt phẳng tọa độ <span class="fx">Oxy</span>, mỗi vectơ <span class="fx"><span class=vec>a</span></span> đều viết được một cách duy nhất dưới dạng <span class="fx"><span class=vec>a</span> = x·<span class=vec>i</span> + y·<span class=vec>j</span></span>. Cặp số <span class="fx">(x; y)</span> được gọi là <b>tọa độ của vectơ</b> <span class="fx"><span class=vec>a</span></span>, kí hiệu <span class="fx"><span class=vec>a</span> = (x; y)</span>; <span class="fx">x</span> là hoành độ, <span class="fx">y</span> là tung độ của <span class="fx"><span class=vec>a</span></span>.</p>
+      <div class="formula"><span class=vec>a</span> = (x; y) ⇔ <span class=vec>a</span> = x·<span class=vec>i</span> + y·<span class=vec>j</span></div>
+      <p>Hai vectơ bằng nhau khi và chỉ khi các tọa độ tương ứng bằng nhau: với <span class="fx"><span class=vec>a</span> = (x<sub>1</sub>; y<sub>1</sub>)</span>, <span class="fx"><span class=vec>b</span> = (x<sub>2</sub>; y<sub>2</sub>)</span> thì</p>
+      <div class="formula"><span class=vec>a</span> = <span class=vec>b</span> ⇔ x<sub>1</sub> = x<sub>2</sub> và y<sub>1</sub> = y<sub>2</sub></div>
+      <h3>2. Tọa độ của điểm và của vectơ <span class=vec>AB</span></h3>
+      <p><b>Định nghĩa.</b> Tọa độ của điểm <span class="fx">M</span> là tọa độ của vectơ <span class="fx"><span class=vec>OM</span></span>: <span class="fx">M(x; y) ⇔ <span class=vec>OM</span> = (x; y)</span>.</p>
       <p>Nếu <span class="fx">A(x<sub>A</sub>; y<sub>A</sub>)</span> và <span class="fx">B(x<sub>B</sub>; y<sub>B</sub>)</span> thì</p>
-      <div class="formula">AB⃗ = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>)</div>
+      <div class="formula"><span class=vec>AB</span> = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>)</div>
       <h3>3. Các phép toán vectơ theo tọa độ</h3>
-      <p>Cho <span class="fx">a⃗ = (x<sub>1</sub>; y<sub>1</sub>)</span>, <span class="fx">b⃗ = (x<sub>2</sub>; y<sub>2</sub>)</span> và số thực <span class="fx">k</span>. Khi đó:</p>
-      <div class="formula">a⃗ + b⃗ = (x<sub>1</sub> + x<sub>2</sub>; y<sub>1</sub> + y<sub>2</sub>);&nbsp; a⃗ − b⃗ = (x<sub>1</sub> − x<sub>2</sub>; y<sub>1</sub> − y<sub>2</sub>);&nbsp; k·a⃗ = (k·x<sub>1</sub>; k·y<sub>1</sub>)</div>
-      <p><b>Điều kiện cùng phương.</b> Vectơ <span class="fx">b⃗ ≠ 0⃗</span> cùng phương với vectơ <span class="fx">a⃗</span> khi và chỉ khi tồn tại số thực <span class="fx">k</span> sao cho <span class="fx">a⃗ = k·b⃗</span>, tức là <span class="fx">x<sub>1</sub> = k·x<sub>2</sub></span> và <span class="fx">y<sub>1</sub> = k·y<sub>2</sub></span>. Hệ quả thường dùng: hai vectơ <span class="fx">a⃗ = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx">b⃗ = (x<sub>2</sub>; y<sub>2</sub>)</span> cùng phương khi và chỉ khi <span class="fx">x<sub>1</sub>y<sub>2</sub> − x<sub>2</sub>y<sub>1</sub> = 0</span>.</p>
-      <div class="note">Ba điểm A, B, C thẳng hàng khi và chỉ khi hai vectơ AB⃗ và AC⃗ cùng phương.</div>
+      <p>Cho <span class="fx"><span class=vec>a</span> = (x<sub>1</sub>; y<sub>1</sub>)</span>, <span class="fx"><span class=vec>b</span> = (x<sub>2</sub>; y<sub>2</sub>)</span> và số thực <span class="fx">k</span>. Khi đó:</p>
+      <div class="formula"><span class=vec>a</span> + <span class=vec>b</span> = (x<sub>1</sub> + x<sub>2</sub>; y<sub>1</sub> + y<sub>2</sub>);&nbsp; <span class=vec>a</span> − <span class=vec>b</span> = (x<sub>1</sub> − x<sub>2</sub>; y<sub>1</sub> − y<sub>2</sub>);&nbsp; k·<span class=vec>a</span> = (k·x<sub>1</sub>; k·y<sub>1</sub>)</div>
+      <p><b>Điều kiện cùng phương.</b> Vectơ <span class="fx"><span class=vec>b</span> ≠ <span class=vec>0</span></span> cùng phương với vectơ <span class="fx"><span class=vec>a</span></span> khi và chỉ khi tồn tại số thực <span class="fx">k</span> sao cho <span class="fx"><span class=vec>a</span> = k·<span class=vec>b</span></span>, tức là <span class="fx">x<sub>1</sub> = k·x<sub>2</sub></span> và <span class="fx">y<sub>1</sub> = k·y<sub>2</sub></span>. Hệ quả thường dùng: hai vectơ <span class="fx"><span class=vec>a</span> = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx"><span class=vec>b</span> = (x<sub>2</sub>; y<sub>2</sub>)</span> cùng phương khi và chỉ khi <span class="fx">x<sub>1</sub>y<sub>2</sub> − x<sub>2</sub>y<sub>1</sub> = 0</span>.</p>
+      <div class="note">Ba điểm A, B, C thẳng hàng khi và chỉ khi hai vectơ <span class=vec>AB</span> và <span class=vec>AC</span> cùng phương.</div>
       <h3>4. Độ dài vectơ, trung điểm, trọng tâm</h3>
-      <p>Độ dài của vectơ <span class="fx">a⃗ = (x; y)</span> là</p>
-      <div class="formula">|a⃗| = √(x² + y²)</div>
+      <p>Độ dài của vectơ <span class="fx"><span class=vec>a</span> = (x; y)</span> là</p>
+      <div class="formula">|<span class=vec>a</span>| = √(x² + y²)</div>
       <p>Do đó khoảng cách giữa hai điểm <span class="fx">A(x<sub>A</sub>; y<sub>A</sub>)</span> và <span class="fx">B(x<sub>B</sub>; y<sub>B</sub>)</span> là <span class="fx">AB = √((x<sub>B</sub> − x<sub>A</sub>)² + (y<sub>B</sub> − y<sub>A</sub>)²)</span>.</p>
       <p>Nếu <span class="fx">M</span> là trung điểm của đoạn thẳng <span class="fx">AB</span> thì</p>
       <div class="formula">x<sub>M</sub> = ${fr('x<sub>A</sub> + x<sub>B</sub>', 2)},&nbsp; y<sub>M</sub> = ${fr('y<sub>A</sub> + y<sub>B</sub>', 2)}</div>
@@ -365,42 +366,42 @@ var PART1 = (function () {
     examples: [
       {
         title: 'Ví dụ 1. Tọa độ vectơ, trung điểm và độ dài',
-        body: 'Trong mặt phẳng tọa độ Oxy, cho A(1; −2), B(4; 2), C(−1; 3). Tìm tọa độ của vectơ AB⃗, tọa độ trung điểm M của đoạn AB, tọa độ trọng tâm G của tam giác ABC và độ dài AB.',
-        sol: 'AB⃗ = (4 − 1; 2 − (−2)) = (3; 4). Trung điểm M có tọa độ ((1 + 4)/2; (−2 + 2)/2) = (2,5; 0). Trọng tâm G có tọa độ ((1 + 4 + (−1))/3; (−2 + 2 + 3)/3) = (4/3; 1). Độ dài AB = √(3² + 4²) = √25 = 5.'
+        body: 'Trong mặt phẳng tọa độ Oxy, cho A(1; −2), B(4; 2), C(−1; 3). Tìm tọa độ của vectơ <span class=vec>AB</span>, tọa độ trung điểm M của đoạn AB, tọa độ trọng tâm G của tam giác ABC và độ dài AB.',
+        sol: '<span class=vec>AB</span> = (4 − 1; 2 − (−2)) = (3; 4). Trung điểm M có tọa độ ((1 + 4)/2; (−2 + 2)/2) = (2,5; 0). Trọng tâm G có tọa độ ((1 + 4 + (−1))/3; (−2 + 2 + 3)/3) = (4/3; 1). Độ dài AB = √(3² + 4²) = √25 = 5.'
       },
       {
         title: 'Ví dụ 2. Tìm điểm để tứ giác là hình bình hành',
         body: 'Cho A(2; 1), B(5; 3), C(4; 6). Tìm tọa độ điểm D sao cho tứ giác ABCD là hình bình hành (các đỉnh theo thứ tự A, B, C, D).',
-        sol: 'ABCD là hình bình hành khi và chỉ khi AB⃗ = DC⃗. Ta có AB⃗ = (3; 2). Đặt D(x; y) thì DC⃗ = (4 − x; 6 − y). Từ 4 − x = 3 và 6 − y = 2 suy ra x = 1, y = 4. Vậy D(1; 4). Cách khác: trung điểm của hai đường chéo AC và BD trùng nhau.'
+        sol: 'ABCD là hình bình hành khi và chỉ khi <span class=vec>AB</span> = <span class=vec>DC</span>. Ta có <span class=vec>AB</span> = (3; 2). Đặt D(x; y) thì <span class=vec>DC</span> = (4 − x; 6 − y). Từ 4 − x = 3 và 6 − y = 2 suy ra x = 1, y = 4. Vậy D(1; 4). Cách khác: trung điểm của hai đường chéo AC và BD trùng nhau.'
       }
     ],
-    sim: { type: 'vector', title: 'Mô phỏng vectơ trong hệ trục tọa độ', desc: 'Kéo hai thanh trượt để thay đổi hoành độ và tung độ của vectơ a⃗; quan sát vị trí của vectơ, phân tích a⃗ = x·i⃗ + y·j⃗ và độ dài |a⃗| = √(x² + y²).', labels: ['Hoành độ x của a⃗', 'Tung độ y của a⃗'] },
+    sim: { type: 'vector', title: 'Mô phỏng vectơ trong hệ trục tọa độ', desc: 'Kéo hai thanh trượt để thay đổi hoành độ và tung độ của vectơ <span class=vec>a</span>; quan sát vị trí của vectơ, phân tích <span class=vec>a</span> = x·<span class=vec>i</span> + y·<span class=vec>j</span> và độ dài |<span class=vec>a</span>| = √(x² + y²).', labels: ['Hoành độ x của <span class=vec>a</span>', 'Tung độ y của <span class=vec>a</span>'] },
     mcq: [
       function () {
         var ax = ri(-6, 6), ay = ri(-6, 6), dx = nz(-8, 8), dy = nz(-8, 8);
         var bx = ax + dx, by = ay + dy;
-        return mcq('Tọa độ vectơ AB⃗',
-          'Trong mặt phẳng tọa độ Oxy, cho A' + pt(ax, ay) + ' và B' + pt(bx, by) + '. Tọa độ của vectơ AB⃗ là',
+        return mcq('Tọa độ vectơ <span class=vec>AB</span>',
+          'Trong mặt phẳng tọa độ Oxy, cho A' + pt(ax, ay) + ' và B' + pt(bx, by) + '. Tọa độ của vectơ <span class=vec>AB</span> là',
           pt(dx, dy),
           d3s(pt(dx, dy), [pt(-dx, -dy), pt(bx + ax, by + ay), pt(dy, dx)], [pt(dx + 1, dy), pt(dx, dy - 1), pt(dx - 2, dy + 2)]),
-          'AB⃗ = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>) = (' + bx + ' − (' + ax + '); ' + by + ' − (' + ay + ')) = ' + pt(dx, dy) + '.');
+          '<span class=vec>AB</span> = (x<sub>B</sub> − x<sub>A</sub>; y<sub>B</sub> − y<sub>A</sub>) = (' + bx + ' − (' + ax + '); ' + by + ' − (' + ay + ')) = ' + pt(dx, dy) + '.');
       },
       function () {
         var x1 = ri(-5, 5), y1 = ri(-5, 5), x2 = ri(-5, 5), y2 = ri(-5, 5), k = pick([-3, -2, 2, 3]);
         var cx = k * x1 - x2, cy = k * y1 - y2;
         return mcq('Phép toán vectơ theo tọa độ',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = ' + pt(x2, y2) + '. Vectơ ' + k + 'a⃗ − b⃗ có tọa độ là',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = ' + pt(x2, y2) + '. Vectơ ' + k + '<span class=vec>a</span> − <span class=vec>b</span> có tọa độ là',
           pt(cx, cy),
           d3s(pt(cx, cy), [pt(k * x1 + x2, k * y1 + y2), pt(x1 - k * x2, y1 - k * y2), pt(cx + 1, cy - 1)], [pt(cx - 1, cy + 1), pt(cx + 2, cy + 2)]),
-          k + 'a⃗ = ' + pt(k * x1, k * y1) + ' nên ' + k + 'a⃗ − b⃗ = (' + (k * x1) + ' − (' + x2 + '); ' + (k * y1) + ' − (' + y2 + ')) = ' + pt(cx, cy) + '.');
+          k + '<span class=vec>a</span> = ' + pt(k * x1, k * y1) + ' nên ' + k + '<span class=vec>a</span> − <span class=vec>b</span> = (' + (k * x1) + ' − (' + x2 + '); ' + (k * y1) + ' − (' + y2 + ')) = ' + pt(cx, cy) + '.');
       },
       function () {
         var t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17]]);
         var sx = pick([1, -1]), sy = pick([1, -1]);
         return mcqNum('Độ dài vectơ',
-          'Độ dài của vectơ a⃗ = ' + pt(sx * t[0], sy * t[1]) + ' bằng',
+          'Độ dài của vectơ <span class=vec>a</span> = ' + pt(sx * t[0], sy * t[1]) + ' bằng',
           t[2], d3(t[2], [t[0] + t[1], Math.abs(t[1] - t[0]), t[2] + 2]),
-          '|a⃗| = √(' + (sx * t[0]) + '² + ' + (sy * t[1]) + '²) = √(' + (t[0] * t[0]) + ' + ' + (t[1] * t[1]) + ') = ' + t[2] + '.');
+          '|<span class=vec>a</span>| = √(' + (sx * t[0]) + '² + ' + (sy * t[1]) + '²) = √(' + (t[0] * t[0]) + ' + ' + (t[1] * t[1]) + ') = ' + t[2] + '.');
       },
       function () {
         var gx = ri(-4, 4), gy = ri(-4, 4);
@@ -424,9 +425,9 @@ var PART1 = (function () {
         var k = pick([-3, -2, -1, 2, 3]), x2 = nz(-4, 4), y2 = nz(-4, 4);
         var m = k * x2, y1 = k * y2;
         return mcqNum('Điều kiện hai vectơ cùng phương',
-          'Cho a⃗ = (m; ' + y1 + ') và b⃗ = ' + pt(x2, y2) + '. Giá trị của m để hai vectơ a⃗ và b⃗ cùng phương là',
+          'Cho <span class=vec>a</span> = (m; ' + y1 + ') và <span class=vec>b</span> = ' + pt(x2, y2) + '. Giá trị của m để hai vectơ <span class=vec>a</span> và <span class=vec>b</span> cùng phương là',
           m, d3(m, [-m, m + x2, m - y2]),
-          'a⃗ cùng phương với b⃗ ⇔ m·' + y2 + ' − ' + x2 + '·' + y1 + ' = 0 ⇔ m = ' + m + '.');
+          '<span class=vec>a</span> cùng phương với <span class=vec>b</span> ⇔ m·' + y2 + ' − ' + x2 + '·' + y1 + ' = 0 ⇔ m = ' + m + '.');
       },
       function () {
         var t = pick([[30, 40, 50], [60, 80, 100], [50, 120, 130], [90, 120, 150]]);
@@ -445,29 +446,29 @@ var PART1 = (function () {
         var p = tfPattern();
         var len2 = 4 * (dx * dx + dy * dy);
         var stmts = [
-          ['Vectơ AB⃗ có tọa độ ' + pt(p[0] ? 2 * dx : -2 * dx, 2 * dy) + '.', p[0]],
+          ['Vectơ <span class=vec>AB</span> có tọa độ ' + pt(p[0] ? 2 * dx : -2 * dx, 2 * dy) + '.', p[0]],
           ['Trung điểm của đoạn AB là điểm M' + pt(mx, p[1] ? my : my + 2) + '.', p[1]],
           ['Độ dài AB bằng ' + (p[2] ? '√' + len2 : '√' + (len2 + 4)) + '.', p[2]],
-          ['Vectơ BA⃗ có tọa độ ' + pt(p[3] ? -2 * dx : 2 * dx, -2 * dy) + '.', p[3]]
+          ['Vectơ <span class=vec>BA</span> có tọa độ ' + pt(p[3] ? -2 * dx : 2 * dx, -2 * dy) + '.', p[3]]
         ];
         return tfQ('Tọa độ vectơ và trung điểm',
           'Trong mặt phẳng tọa độ Oxy, cho A' + pt(ax, ay) + ' và B' + pt(bx, by) + '. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'AB⃗ = ' + pt(2 * dx, 2 * dy) + ', BA⃗ = ' + pt(-2 * dx, -2 * dy) + ', trung điểm M' + pt(mx, my) + ', AB = √((' + (2 * dx) + ')² + (' + (2 * dy) + ')²) = √' + len2 + '.');
+          '<span class=vec>AB</span> = ' + pt(2 * dx, 2 * dy) + ', <span class=vec>BA</span> = ' + pt(-2 * dx, -2 * dy) + ', trung điểm M' + pt(mx, my) + ', AB = √((' + (2 * dx) + ')² + (' + (2 * dy) + ')²) = √' + len2 + '.');
       },
       function () {
         var x1 = nz(-5, 5), y1 = nz(-5, 5), x2 = nz(-5, 5), y2 = nz(-5, 5);
         var p = tfPattern();
         var stmts = [
-          ['a⃗ + b⃗ = ' + pt(p[0] ? x1 + x2 : x1 - x2, y1 + y2) + '.', p[0]],
-          ['a⃗ − b⃗ = ' + pt(x1 - x2, p[1] ? y1 - y2 : y1 + y2) + '.', p[1]],
-          ['2a⃗ = ' + pt(p[2] ? 2 * x1 : 2 * x1 + 2, 2 * y1) + '.', p[2]],
-          ['−b⃗ = ' + pt(-x2, p[3] ? -y2 : y2) + '.', p[3]]
+          ['<span class=vec>a</span> + <span class=vec>b</span> = ' + pt(p[0] ? x1 + x2 : x1 - x2, y1 + y2) + '.', p[0]],
+          ['<span class=vec>a</span> − <span class=vec>b</span> = ' + pt(x1 - x2, p[1] ? y1 - y2 : y1 + y2) + '.', p[1]],
+          ['2<span class=vec>a</span> = ' + pt(p[2] ? 2 * x1 : 2 * x1 + 2, 2 * y1) + '.', p[2]],
+          ['−<span class=vec>b</span> = ' + pt(-x2, p[3] ? -y2 : y2) + '.', p[3]]
         ];
         return tfQ('Phép toán vectơ theo tọa độ',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = ' + pt(x2, y2) + '. Xét tính đúng sai của các mệnh đề sau:',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = ' + pt(x2, y2) + '. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'a⃗ + b⃗ = ' + pt(x1 + x2, y1 + y2) + '; a⃗ − b⃗ = ' + pt(x1 - x2, y1 - y2) + '; 2a⃗ = ' + pt(2 * x1, 2 * y1) + '; −b⃗ = ' + pt(-x2, -y2) + '.');
+          '<span class=vec>a</span> + <span class=vec>b</span> = ' + pt(x1 + x2, y1 + y2) + '; <span class=vec>a</span> − <span class=vec>b</span> = ' + pt(x1 - x2, y1 - y2) + '; 2<span class=vec>a</span> = ' + pt(2 * x1, 2 * y1) + '; −<span class=vec>b</span> = ' + pt(-x2, -y2) + '.');
       },
       function () {
         var k = pick([2, 3, -2]), x = nz(-4, 4), y = nz(-4, 4);
@@ -476,14 +477,14 @@ var PART1 = (function () {
         var p = tfPattern();
         var stmts = [
           ['Ba điểm A, B, C ' + (p[0] ? 'thẳng hàng' : 'không thẳng hàng') + '.', p[0]],
-          ['Vectơ AC⃗ = ' + pt(p[1] ? k * x : k * x + 1, k * y) + '.', p[1]],
-          ['Vectơ AB⃗ cùng phương với vectơ u⃗ = ' + pt(p[2] ? 2 * x : 2 * x + 1, 2 * y) + '.', p[2]],
+          ['Vectơ <span class=vec>AC</span> = ' + pt(p[1] ? k * x : k * x + 1, k * y) + '.', p[1]],
+          ['Vectơ <span class=vec>AB</span> cùng phương với vectơ <span class=vec>u</span> = ' + pt(p[2] ? 2 * x : 2 * x + 1, 2 * y) + '.', p[2]],
           ['Điểm C có tọa độ ' + pt(cx, p[3] ? cy : cy + 3) + '.', p[3]]
         ];
         return tfQ('Ba điểm thẳng hàng',
           'Cho A' + pt(ax, ay) + ', B' + pt(bx, by) + ', C' + pt(cx, cy) + '. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'AB⃗ = ' + pt(x, y) + ', AC⃗ = ' + pt(k * x, k * y) + ' = ' + k + '·AB⃗ nên A, B, C thẳng hàng và AB⃗ cùng phương với ' + pt(2 * x, 2 * y) + '.');
+          '<span class=vec>AB</span> = ' + pt(x, y) + ', <span class=vec>AC</span> = ' + pt(k * x, k * y) + ' = ' + k + '·<span class=vec>AB</span> nên A, B, C thẳng hàng và <span class=vec>AB</span> cùng phương với ' + pt(2 * x, 2 * y) + '.');
       }
     ],
     sa: [
@@ -503,15 +504,15 @@ var PART1 = (function () {
         return saQ('Hình bình hành',
           'Cho A' + pt(ax, ay) + ', B' + pt(bx, by) + ', C' + pt(cx, cy) + '. Biết ABCD là hình bình hành (các đỉnh theo thứ tự). Tính ' + (askX ? 'hoành độ' : 'tung độ') + ' của điểm D.',
           askX ? dx : dy,
-          'ABCD là hình bình hành nên AB⃗ = DC⃗, suy ra D = (' + ax + ' + ' + cx + ' − ' + bx + '; ' + ay + ' + ' + cy + ' − ' + by + ') = ' + pt(dx, dy) + '. Vậy ' + (askX ? 'hoành độ' : 'tung độ') + ' của D bằng ' + (askX ? dx : dy) + '.');
+          'ABCD là hình bình hành nên <span class=vec>AB</span> = <span class=vec>DC</span>, suy ra D = (' + ax + ' + ' + cx + ' − ' + bx + '; ' + ay + ' + ' + cy + ' − ' + by + ') = ' + pt(dx, dy) + '. Vậy ' + (askX ? 'hoành độ' : 'tung độ') + ' của D bằng ' + (askX ? dx : dy) + '.');
       },
       function () {
         var k = pick([-3, -2, 2, 3]), x = nz(-4, 4), y = nz(-4, 4);
         var m = k * y;
         return saQ('Điều kiện cùng phương',
-          'Cho a⃗ = (' + (k * x) + '; m) và b⃗ = ' + pt(x, y) + '. Tìm m để hai vectơ a⃗ và b⃗ cùng phương.',
+          'Cho <span class=vec>a</span> = (' + (k * x) + '; m) và <span class=vec>b</span> = ' + pt(x, y) + '. Tìm m để hai vectơ <span class=vec>a</span> và <span class=vec>b</span> cùng phương.',
           m,
-          'a⃗ cùng phương với b⃗ ⇔ ' + (k * x) + '·' + y + ' − ' + x + '·m = 0 ⇔ m = ' + m + '.');
+          '<span class=vec>a</span> cùng phương với <span class=vec>b</span> ⇔ ' + (k * x) + '·' + y + ' − ' + x + '·m = 0 ⇔ m = ' + m + '.');
       },
       function () {
         var t = pick([[30, 40, 50], [60, 80, 100], [50, 120, 130], [90, 120, 150], [80, 150, 170]]);
@@ -529,47 +530,47 @@ var PART1 = (function () {
     desc: 'Định nghĩa tích vô hướng, biểu thức tọa độ, điều kiện vuông góc, góc giữa hai vectơ và ứng dụng tính công của lực.',
     theory: `
       <h3>1. Góc giữa hai vectơ</h3>
-      <p>Cho hai vectơ <span class="fx">a⃗</span> và <span class="fx">b⃗</span> đều khác vectơ <span class="fx">0⃗</span>. Từ một điểm <span class="fx">O</span> bất kì, vẽ các vectơ <span class="fx">OA⃗ = a⃗</span> và <span class="fx">OB⃗ = b⃗</span>. Khi đó góc <span class="fx">AOB</span> với số đo từ <span class="fx">0°</span> đến <span class="fx">180°</span> được gọi là <b>góc giữa hai vectơ</b> <span class="fx">a⃗</span> và <span class="fx">b⃗</span>, kí hiệu <span class="fx">(a⃗, b⃗)</span>.</p>
+      <p>Cho hai vectơ <span class="fx"><span class=vec>a</span></span> và <span class="fx"><span class=vec>b</span></span> đều khác vectơ <span class="fx"><span class=vec>0</span></span>. Từ một điểm <span class="fx">O</span> bất kì, vẽ các vectơ <span class="fx"><span class=vec>OA</span> = <span class=vec>a</span></span> và <span class="fx"><span class=vec>OB</span> = <span class=vec>b</span></span>. Khi đó góc <span class="fx">AOB</span> với số đo từ <span class="fx">0°</span> đến <span class="fx">180°</span> được gọi là <b>góc giữa hai vectơ</b> <span class="fx"><span class=vec>a</span></span> và <span class="fx"><span class=vec>b</span></span>, kí hiệu <span class="fx">(<span class=vec>a</span>, <span class=vec>b</span>)</span>.</p>
       <h3>2. Định nghĩa tích vô hướng</h3>
-      <p><b>Định nghĩa.</b> Tích vô hướng của hai vectơ <span class="fx">a⃗</span> và <span class="fx">b⃗</span> là một số, kí hiệu <span class="fx">a⃗·b⃗</span>, được xác định bởi công thức</p>
-      <div class="formula">a⃗·b⃗ = |a⃗|·|b⃗|·cos(a⃗, b⃗)</div>
-      <p>Trường hợp ít nhất một trong hai vectơ <span class="fx">a⃗</span>, <span class="fx">b⃗</span> bằng vectơ <span class="fx">0⃗</span>, ta quy ước <span class="fx">a⃗·b⃗ = 0</span>.</p>
-      <p><b>Nhận xét.</b> Với <span class="fx">a⃗ ≠ 0⃗</span> và <span class="fx">b⃗ ≠ 0⃗</span>: <span class="fx">a⃗·b⃗ &gt; 0</span> khi góc giữa hai vectơ là góc nhọn; <span class="fx">a⃗·b⃗ = 0</span> khi hai vectơ vuông góc; <span class="fx">a⃗·b⃗ &lt; 0</span> khi góc giữa hai vectơ là góc tù. Đặc biệt</p>
-      <div class="formula">a⃗·a⃗ = |a⃗|²,&nbsp; tức là |a⃗| = √(a⃗·a⃗)</div>
+      <p><b>Định nghĩa.</b> Tích vô hướng của hai vectơ <span class="fx"><span class=vec>a</span></span> và <span class="fx"><span class=vec>b</span></span> là một số, kí hiệu <span class="fx"><span class=vec>a</span>·<span class=vec>b</span></span>, được xác định bởi công thức</p>
+      <div class="formula"><span class=vec>a</span>·<span class=vec>b</span> = |<span class=vec>a</span>|·|<span class=vec>b</span>|·cos(<span class=vec>a</span>, <span class=vec>b</span>)</div>
+      <p>Trường hợp ít nhất một trong hai vectơ <span class="fx"><span class=vec>a</span></span>, <span class="fx"><span class=vec>b</span></span> bằng vectơ <span class="fx"><span class=vec>0</span></span>, ta quy ước <span class="fx"><span class=vec>a</span>·<span class=vec>b</span> = 0</span>.</p>
+      <p><b>Nhận xét.</b> Với <span class="fx"><span class=vec>a</span> ≠ <span class=vec>0</span></span> và <span class="fx"><span class=vec>b</span> ≠ <span class=vec>0</span></span>: <span class="fx"><span class=vec>a</span>·<span class=vec>b</span> &gt; 0</span> khi góc giữa hai vectơ là góc nhọn; <span class="fx"><span class=vec>a</span>·<span class=vec>b</span> = 0</span> khi hai vectơ vuông góc; <span class="fx"><span class=vec>a</span>·<span class=vec>b</span> &lt; 0</span> khi góc giữa hai vectơ là góc tù. Đặc biệt</p>
+      <div class="formula"><span class=vec>a</span>·<span class=vec>a</span> = |<span class=vec>a</span>|²,&nbsp; tức là |<span class=vec>a</span>| = √(<span class=vec>a</span>·<span class=vec>a</span>)</div>
       <h3>3. Tính chất của tích vô hướng</h3>
-      <p>Với ba vectơ <span class="fx">a⃗</span>, <span class="fx">b⃗</span>, <span class="fx">c⃗</span> bất kì và mọi số thực <span class="fx">k</span>, ta có:</p>
-      <div class="formula">a⃗·b⃗ = b⃗·a⃗;&nbsp; (k·a⃗)·b⃗ = k·(a⃗·b⃗) = a⃗·(k·b⃗);&nbsp; a⃗·(b⃗ + c⃗) = a⃗·b⃗ + a⃗·c⃗</div>
-      <p>Từ đó suy ra các hằng đẳng thức vectơ: <span class="fx">(a⃗ + b⃗)² = |a⃗|² + 2a⃗·b⃗ + |b⃗|²</span>; <span class="fx">(a⃗ − b⃗)² = |a⃗|² − 2a⃗·b⃗ + |b⃗|²</span>; <span class="fx">(a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|²</span>, trong đó <span class="fx">u⃗²</span> hiểu là <span class="fx">u⃗·u⃗</span>.</p>
+      <p>Với ba vectơ <span class="fx"><span class=vec>a</span></span>, <span class="fx"><span class=vec>b</span></span>, <span class="fx"><span class=vec>c</span></span> bất kì và mọi số thực <span class="fx">k</span>, ta có:</p>
+      <div class="formula"><span class=vec>a</span>·<span class=vec>b</span> = <span class=vec>b</span>·<span class=vec>a</span>;&nbsp; (k·<span class=vec>a</span>)·<span class=vec>b</span> = k·(<span class=vec>a</span>·<span class=vec>b</span>) = <span class=vec>a</span>·(k·<span class=vec>b</span>);&nbsp; <span class=vec>a</span>·(<span class=vec>b</span> + <span class=vec>c</span>) = <span class=vec>a</span>·<span class=vec>b</span> + <span class=vec>a</span>·<span class=vec>c</span></div>
+      <p>Từ đó suy ra các hằng đẳng thức vectơ: <span class="fx">(<span class=vec>a</span> + <span class=vec>b</span>)² = |<span class=vec>a</span>|² + 2<span class=vec>a</span>·<span class=vec>b</span> + |<span class=vec>b</span>|²</span>; <span class="fx">(<span class=vec>a</span> − <span class=vec>b</span>)² = |<span class=vec>a</span>|² − 2<span class=vec>a</span>·<span class=vec>b</span> + |<span class=vec>b</span>|²</span>; <span class="fx">(<span class=vec>a</span> + <span class=vec>b</span>)·(<span class=vec>a</span> − <span class=vec>b</span>) = |<span class=vec>a</span>|² − |<span class=vec>b</span>|²</span>, trong đó <span class="fx"><span class=vec>u</span>²</span> hiểu là <span class="fx"><span class=vec>u</span>·<span class=vec>u</span></span>.</p>
       <h3>4. Biểu thức tọa độ của tích vô hướng</h3>
-      <p>Trong mặt phẳng tọa độ <span class="fx">Oxy</span>, cho <span class="fx">a⃗ = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx">b⃗ = (x<sub>2</sub>; y<sub>2</sub>)</span>. Khi đó</p>
-      <div class="formula">a⃗·b⃗ = x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub></div>
-      <p><b>Hệ quả 1 (điều kiện vuông góc).</b> Hai vectơ khác <span class="fx">0⃗</span> là <span class="fx">a⃗ = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx">b⃗ = (x<sub>2</sub>; y<sub>2</sub>)</span> vuông góc với nhau khi và chỉ khi</p>
+      <p>Trong mặt phẳng tọa độ <span class="fx">Oxy</span>, cho <span class="fx"><span class=vec>a</span> = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx"><span class=vec>b</span> = (x<sub>2</sub>; y<sub>2</sub>)</span>. Khi đó</p>
+      <div class="formula"><span class=vec>a</span>·<span class=vec>b</span> = x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub></div>
+      <p><b>Hệ quả 1 (điều kiện vuông góc).</b> Hai vectơ khác <span class="fx"><span class=vec>0</span></span> là <span class="fx"><span class=vec>a</span> = (x<sub>1</sub>; y<sub>1</sub>)</span> và <span class="fx"><span class=vec>b</span> = (x<sub>2</sub>; y<sub>2</sub>)</span> vuông góc với nhau khi và chỉ khi</p>
       <div class="formula">x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub> = 0</div>
-      <p><b>Hệ quả 2 (độ dài vectơ).</b> <span class="fx">|a⃗| = √(x<sub>1</sub>² + y<sub>1</sub>²)</span>.</p>
-      <p><b>Hệ quả 3 (góc giữa hai vectơ).</b> Với <span class="fx">a⃗ ≠ 0⃗</span>, <span class="fx">b⃗ ≠ 0⃗</span>:</p>
-      <div class="formula">cos(a⃗, b⃗) = ${fr('x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub>', '√(x<sub>1</sub>² + y<sub>1</sub>²) · √(x<sub>2</sub>² + y<sub>2</sub>²)')}</div>
-      <div class="note">Ứng dụng vật lí: công A của lực F⃗ không đổi làm vật dịch chuyển theo vectơ s⃗ là A = F⃗·s⃗ = |F⃗|·|s⃗|·cos(F⃗, s⃗). Nếu lực vuông góc với hướng dịch chuyển thì công bằng 0.</div>`,
+      <p><b>Hệ quả 2 (độ dài vectơ).</b> <span class="fx">|<span class=vec>a</span>| = √(x<sub>1</sub>² + y<sub>1</sub>²)</span>.</p>
+      <p><b>Hệ quả 3 (góc giữa hai vectơ).</b> Với <span class="fx"><span class=vec>a</span> ≠ <span class=vec>0</span></span>, <span class="fx"><span class=vec>b</span> ≠ <span class=vec>0</span></span>:</p>
+      <div class="formula">cos(<span class=vec>a</span>, <span class=vec>b</span>) = ${fr('x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub>', '√(x<sub>1</sub>² + y<sub>1</sub>²) · √(x<sub>2</sub>² + y<sub>2</sub>²)')}</div>
+      <div class="note">Ứng dụng vật lí: công A của lực <span class=vec>F</span> không đổi làm vật dịch chuyển theo vectơ <span class=vec>s</span> là A = <span class=vec>F</span>·<span class=vec>s</span> = |<span class=vec>F</span>|·|<span class=vec>s</span>|·cos(<span class=vec>F</span>, <span class=vec>s</span>). Nếu lực vuông góc với hướng dịch chuyển thì công bằng 0.</div>`,
     examples: [
       {
         title: 'Ví dụ 1. Tích vô hướng, góc và điều kiện vuông góc theo tọa độ',
-        body: 'Cho a⃗ = (2; −1) và b⃗ = (1; 3). Tính a⃗·b⃗, cos(a⃗, b⃗). Tìm m để vectơ c⃗ = (m; 2) vuông góc với a⃗.',
-        sol: 'a⃗·b⃗ = 2·1 + (−1)·3 = −1. |a⃗| = √(4 + 1) = √5, |b⃗| = √(1 + 9) = √10 nên cos(a⃗, b⃗) = −1/(√5·√10) = −1/(5√2) = −√2/10; góc giữa hai vectơ là góc tù. c⃗ ⊥ a⃗ ⇔ 2m + 2·(−1) = 0 ⇔ m = 1.'
+        body: 'Cho <span class=vec>a</span> = (2; −1) và <span class=vec>b</span> = (1; 3). Tính <span class=vec>a</span>·<span class=vec>b</span>, cos(<span class=vec>a</span>, <span class=vec>b</span>). Tìm m để vectơ <span class=vec>c</span> = (m; 2) vuông góc với <span class=vec>a</span>.',
+        sol: '<span class=vec>a</span>·<span class=vec>b</span> = 2·1 + (−1)·3 = −1. |<span class=vec>a</span>| = √(4 + 1) = √5, |<span class=vec>b</span>| = √(1 + 9) = √10 nên cos(<span class=vec>a</span>, <span class=vec>b</span>) = −1/(√5·√10) = −1/(5√2) = −√2/10; góc giữa hai vectơ là góc tù. <span class=vec>c</span> ⊥ <span class=vec>a</span> ⇔ 2m + 2·(−1) = 0 ⇔ m = 1.'
       },
       {
         title: 'Ví dụ 2. Công của lực',
-        body: 'Một lực F⃗ có độ lớn 50 N kéo một vật dịch chuyển 4 m, hướng của lực tạo với hướng dịch chuyển một góc 60°. Tính công của lực.',
-        sol: 'Công của lực là A = F⃗·s⃗ = |F⃗|·|s⃗|·cos 60° = 50·4·(1/2) = 100 J.'
+        body: 'Một lực <span class=vec>F</span> có độ lớn 50 N kéo một vật dịch chuyển 4 m, hướng của lực tạo với hướng dịch chuyển một góc 60°. Tính công của lực.',
+        sol: 'Công của lực là A = <span class=vec>F</span>·<span class=vec>s</span> = |<span class=vec>F</span>|·|<span class=vec>s</span>|·cos 60° = 50·4·(1/2) = 100 J.'
       }
     ],
-    sim: { type: 'dot', title: 'Mô phỏng tích vô hướng', desc: 'Kéo hai thanh trượt để thay đổi độ dài của vectơ b⃗ và góc giữa hai vectơ; quan sát dấu của tích vô hướng: dương khi góc nhọn, bằng 0 khi góc vuông, âm khi góc tù.', labels: ['Độ dài |b⃗|', 'Góc giữa hai vectơ (°)'] },
+    sim: { type: 'dot', title: 'Mô phỏng tích vô hướng', desc: 'Kéo hai thanh trượt để thay đổi độ dài của vectơ <span class=vec>b</span> và góc giữa hai vectơ; quan sát dấu của tích vô hướng: dương khi góc nhọn, bằng 0 khi góc vuông, âm khi góc tù.', labels: ['Độ dài |<span class=vec>b</span>|', 'Góc giữa hai vectơ (°)'] },
     mcq: [
       function () {
         var x1 = nz(-6, 6), y1 = nz(-6, 6), x2 = nz(-6, 6), y2 = nz(-6, 6);
         var d = x1 * x2 + y1 * y2;
         return mcqNum('Tích vô hướng theo tọa độ',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = ' + pt(x2, y2) + '. Tích vô hướng a⃗·b⃗ bằng',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = ' + pt(x2, y2) + '. Tích vô hướng <span class=vec>a</span>·<span class=vec>b</span> bằng',
           d, d3(d, [x1 * x2 - y1 * y2, x1 * y2 + y1 * x2, -d]),
-          'a⃗·b⃗ = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + '.');
       },
       function () {
         var x1 = nz(-5, 5), y1 = nz(-5, 5), y2 = pick([-2, -1, 1, 2, 4]);
@@ -577,9 +578,9 @@ var PART1 = (function () {
         if (!Number.isInteger(m)) { x1 = pick([-2, -1, 1, 2]); m = -(y1 * y2) / x1; }
         if (!Number.isInteger(m)) { y1 = 2; y2 = 2; x1 = 2; m = -2; }
         return mcqNum('Điều kiện vuông góc',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = (m; ' + y2 + '). Giá trị của m để a⃗ ⊥ b⃗ là',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = (m; ' + y2 + '). Giá trị của m để <span class=vec>a</span> ⊥ <span class=vec>b</span> là',
           m, d3(m, [-m, m + 2, m - 2]),
-          'a⃗ ⊥ b⃗ ⇔ a⃗·b⃗ = 0 ⇔ ' + x1 + 'm + ' + y1 + '·(' + y2 + ') = 0 ⇔ m = ' + m + '.');
+          '<span class=vec>a</span> ⊥ <span class=vec>b</span> ⇔ <span class=vec>a</span>·<span class=vec>b</span> = 0 ⇔ ' + x1 + 'm + ' + y1 + '·(' + y2 + ') = 0 ⇔ m = ' + m + '.');
       },
       function () {
         var t = pick([
@@ -592,9 +593,9 @@ var PART1 = (function () {
         ]);
         var opts = ['1/2', '√2/2', '0', '−1/2', '−√2/2', '√3/2'].filter(function (v) { return v !== t.cos; });
         return mcq('Góc giữa hai vectơ',
-          'Cho a⃗ = ' + pt(t.a[0], t.a[1]) + ' và b⃗ = ' + pt(t.b[0], t.b[1]) + '. Giá trị của cos(a⃗, b⃗) bằng',
+          'Cho <span class=vec>a</span> = ' + pt(t.a[0], t.a[1]) + ' và <span class=vec>b</span> = ' + pt(t.b[0], t.b[1]) + '. Giá trị của cos(<span class=vec>a</span>, <span class=vec>b</span>) bằng',
           t.cos, shuffle(opts).slice(0, 3),
-          'Áp dụng cos(a⃗, b⃗) = (a⃗·b⃗)/(|a⃗|·|b⃗|) ta được cos(a⃗, b⃗) = ' + t.cos + ', tức góc giữa hai vectơ bằng ' + t.ang + '.');
+          'Áp dụng cos(<span class=vec>a</span>, <span class=vec>b</span>) = (<span class=vec>a</span>·<span class=vec>b</span>)/(|<span class=vec>a</span>|·|<span class=vec>b</span>|) ta được cos(<span class=vec>a</span>, <span class=vec>b</span>) = ' + t.cos + ', tức góc giữa hai vectơ bằng ' + t.ang + '.');
       },
       function () {
         var la = pick([3, 4, 5, 6]), lb = pick([3, 4, 5, 6]);
@@ -602,26 +603,26 @@ var PART1 = (function () {
         var plus = pick([0, 1]) === 0;
         var val2 = la * la + lb * lb + (plus ? 2 : -2) * la * lb * cs.c;
         return mcqNum('Độ dài vectơ tổng, hiệu',
-          'Cho hai vectơ a⃗, b⃗ có |a⃗| = ' + la + ', |b⃗| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Giá trị của |a⃗ ' + (plus ? '+' : '−') + ' b⃗|² bằng',
+          'Cho hai vectơ <span class=vec>a</span>, <span class=vec>b</span> có |<span class=vec>a</span>| = ' + la + ', |<span class=vec>b</span>| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Giá trị của |<span class=vec>a</span> ' + (plus ? '+' : '−') + ' <span class=vec>b</span>|² bằng',
           val2, d3(val2, [la * la + lb * lb, val2 + 2 * la * lb * Math.abs(cs.c) + 4, (la + lb) * (la + lb)]),
-          'a⃗·b⃗ = ' + la + '·' + lb + '·cos ' + cs.ang + '° = ' + la + '·' + lb + '·(' + cs.s + ') = ' + fmt(la * lb * cs.c) + '. Do đó |a⃗ ' + (plus ? '+' : '−') + ' b⃗|² = |a⃗|² ' + (plus ? '+' : '−') + ' 2a⃗·b⃗ + |b⃗|² = ' + val2 + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + la + '·' + lb + '·cos ' + cs.ang + '° = ' + la + '·' + lb + '·(' + cs.s + ') = ' + fmt(la * lb * cs.c) + '. Do đó |<span class=vec>a</span> ' + (plus ? '+' : '−') + ' <span class=vec>b</span>|² = |<span class=vec>a</span>|² ' + (plus ? '+' : '−') + ' 2<span class=vec>a</span>·<span class=vec>b</span> + |<span class=vec>b</span>|² = ' + val2 + '.');
       },
       function () {
         var F = pick([20, 40, 50, 60, 80, 100]), s = pick([2, 3, 4, 5, 6, 10]);
         var cs = pick([{ ang: 0, c: 1, s: '1' }, { ang: 60, c: 0.5, s: '1/2' }, { ang: 90, c: 0, s: '0' }, { ang: 120, c: -0.5, s: '−1/2' }]);
         var A = F * s * cs.c;
         return mcqNum('Ứng dụng thực tế: công của lực',
-          'Một lực F⃗ có độ lớn ' + F + ' N kéo một vật dịch chuyển ' + s + ' m, hướng của lực tạo với hướng dịch chuyển một góc ' + cs.ang + '°. Công của lực bằng bao nhiêu jun?',
+          'Một lực <span class=vec>F</span> có độ lớn ' + F + ' N kéo một vật dịch chuyển ' + s + ' m, hướng của lực tạo với hướng dịch chuyển một góc ' + cs.ang + '°. Công của lực bằng bao nhiêu jun?',
           A, d3(A, [F * s, -A, F + s]),
-          'A = |F⃗|·|s⃗|·cos ' + cs.ang + '° = ' + F + '·' + s + '·(' + cs.s + ') = ' + fmt(A) + ' J.', 'J');
+          'A = |<span class=vec>F</span>|·|<span class=vec>s</span>|·cos ' + cs.ang + '° = ' + F + '·' + s + '·(' + cs.s + ') = ' + fmt(A) + ' J.', 'J');
       },
       function () {
         var la = pick([2, 3, 4, 5]), lb = pick([2, 3, 4, 5, 6]);
         var val = la * la - lb * lb;
         return mcqNum('Hằng đẳng thức tích vô hướng',
-          'Cho hai vectơ a⃗, b⃗ có |a⃗| = ' + la + ' và |b⃗| = ' + lb + '. Giá trị của (a⃗ + b⃗)·(a⃗ − b⃗) bằng',
+          'Cho hai vectơ <span class=vec>a</span>, <span class=vec>b</span> có |<span class=vec>a</span>| = ' + la + ' và |<span class=vec>b</span>| = ' + lb + '. Giá trị của (<span class=vec>a</span> + <span class=vec>b</span>)·(<span class=vec>a</span> − <span class=vec>b</span>) bằng',
           val, d3(val, [la * la + lb * lb, -val, (la - lb) * (la - lb)]),
-          '(a⃗ + b⃗)·(a⃗ − b⃗) = |a⃗|² − |b⃗|² = ' + (la * la) + ' − ' + (lb * lb) + ' = ' + val + '.');
+          '(<span class=vec>a</span> + <span class=vec>b</span>)·(<span class=vec>a</span> − <span class=vec>b</span>) = |<span class=vec>a</span>|² − |<span class=vec>b</span>|² = ' + (la * la) + ' − ' + (lb * lb) + ' = ' + val + '.');
       }
     ],
     tf: [
@@ -630,15 +631,15 @@ var PART1 = (function () {
         var d = x1 * x2 + y1 * y2;
         var p = tfPattern();
         var stmts = [
-          ['a⃗·b⃗ = ' + (p[0] ? d : d + 2) + '.', p[0]],
-          ['b⃗·a⃗ = ' + (p[1] ? d : -d - 1) + '.', p[1]],
-          ['|a⃗|² = ' + (p[2] ? x1 * x1 + y1 * y1 : x1 * x1 + y1 * y1 + 3) + '.', p[2]],
-          ['(2a⃗)·b⃗ = ' + (p[3] ? 2 * d : 2 * d + 4) + '.', p[3]]
+          ['<span class=vec>a</span>·<span class=vec>b</span> = ' + (p[0] ? d : d + 2) + '.', p[0]],
+          ['<span class=vec>b</span>·<span class=vec>a</span> = ' + (p[1] ? d : -d - 1) + '.', p[1]],
+          ['|<span class=vec>a</span>|² = ' + (p[2] ? x1 * x1 + y1 * y1 : x1 * x1 + y1 * y1 + 3) + '.', p[2]],
+          ['(2<span class=vec>a</span>)·<span class=vec>b</span> = ' + (p[3] ? 2 * d : 2 * d + 4) + '.', p[3]]
         ];
         return tfQ('Tích vô hướng theo tọa độ',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = ' + pt(x2, y2) + '. Xét tính đúng sai của các mệnh đề sau:',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = ' + pt(x2, y2) + '. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'a⃗·b⃗ = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + ' = b⃗·a⃗; |a⃗|² = ' + (x1 * x1 + y1 * y1) + '; (2a⃗)·b⃗ = 2(a⃗·b⃗) = ' + (2 * d) + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + ' = <span class=vec>b</span>·<span class=vec>a</span>; |<span class=vec>a</span>|² = ' + (x1 * x1 + y1 * y1) + '; (2<span class=vec>a</span>)·<span class=vec>b</span> = 2(<span class=vec>a</span>·<span class=vec>b</span>) = ' + (2 * d) + '.');
       },
       function () {
         var la = pick([3, 4, 5, 6]), lb = pick([2, 4, 5, 8]);
@@ -646,35 +647,35 @@ var PART1 = (function () {
         var d = la * lb * cs.c;
         var p = tfPattern();
         var stmts = [
-          ['a⃗·b⃗ = ' + fmt(p[0] ? d : d + la) + '.', p[0]],
-          ['Góc giữa hai vectơ a⃗ và b⃗ là góc ' + (p[1] ? (cs.ang < 90 ? 'nhọn' : cs.ang > 90 ? 'tù' : 'vuông') : (cs.ang < 90 ? 'tù' : 'nhọn')) + '.', p[1]],
-          ['|a⃗ + b⃗|² = ' + fmt(p[2] ? la * la + lb * lb + 2 * d : la * la + lb * lb - 2 * d + 2) + '.', p[2]],
-          ['a⃗·a⃗ = ' + (p[3] ? la * la : la) + '.', p[3]]
+          ['<span class=vec>a</span>·<span class=vec>b</span> = ' + fmt(p[0] ? d : d + la) + '.', p[0]],
+          ['Góc giữa hai vectơ <span class=vec>a</span> và <span class=vec>b</span> là góc ' + (p[1] ? (cs.ang < 90 ? 'nhọn' : cs.ang > 90 ? 'tù' : 'vuông') : (cs.ang < 90 ? 'tù' : 'nhọn')) + '.', p[1]],
+          ['|<span class=vec>a</span> + <span class=vec>b</span>|² = ' + fmt(p[2] ? la * la + lb * lb + 2 * d : la * la + lb * lb - 2 * d + 2) + '.', p[2]],
+          ['<span class=vec>a</span>·<span class=vec>a</span> = ' + (p[3] ? la * la : la) + '.', p[3]]
         ];
         return tfQ('Định nghĩa và tính chất tích vô hướng',
-          'Cho hai vectơ a⃗, b⃗ khác 0⃗ có |a⃗| = ' + la + ', |b⃗| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Xét tính đúng sai của các mệnh đề sau:',
+          'Cho hai vectơ <span class=vec>a</span>, <span class=vec>b</span> khác <span class=vec>0</span> có |<span class=vec>a</span>| = ' + la + ', |<span class=vec>b</span>| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'a⃗·b⃗ = ' + la + '·' + lb + '·cos ' + cs.ang + '° = ' + fmt(d) + '; |a⃗ + b⃗|² = |a⃗|² + 2a⃗·b⃗ + |b⃗|² = ' + fmt(la * la + lb * lb + 2 * d) + '; a⃗·a⃗ = |a⃗|² = ' + (la * la) + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + la + '·' + lb + '·cos ' + cs.ang + '° = ' + fmt(d) + '; |<span class=vec>a</span> + <span class=vec>b</span>|² = |<span class=vec>a</span>|² + 2<span class=vec>a</span>·<span class=vec>b</span> + |<span class=vec>b</span>|² = ' + fmt(la * la + lb * lb + 2 * d) + '; <span class=vec>a</span>·<span class=vec>a</span> = |<span class=vec>a</span>|² = ' + (la * la) + '.');
       },
       function () {
         var x = nz(-4, 4), y = nz(-4, 4);
         var p = tfPattern();
         var stmts = [
-          ['a⃗ ⊥ b⃗.', p[0] ? true : false],
-          ['a⃗·b⃗ = ' + (p[1] ? 0 : 2) + '.', p[1]],
-          ['Vectơ c⃗ = ' + pt(p[2] ? 2 * x : 2 * x + 1, 2 * y) + ' cùng phương với a⃗.', p[2]],
-          ['|b⃗| = ' + (p[3] ? '√' + (y * y + x * x) : '√' + (y * y + x * x + 5)) + '.', p[3]]
+          ['<span class=vec>a</span> ⊥ <span class=vec>b</span>.', p[0] ? true : false],
+          ['<span class=vec>a</span>·<span class=vec>b</span> = ' + (p[1] ? 0 : 2) + '.', p[1]],
+          ['Vectơ <span class=vec>c</span> = ' + pt(p[2] ? 2 * x : 2 * x + 1, 2 * y) + ' cùng phương với <span class=vec>a</span>.', p[2]],
+          ['|<span class=vec>b</span>| = ' + (p[3] ? '√' + (y * y + x * x) : '√' + (y * y + x * x + 5)) + '.', p[3]]
         ];
-        // a⃗=(x;y), b⃗=(−y;x) luôn vuông góc: mệnh đề a là Đúng cố định,
-        // nên hiển thị theo p[0]: nếu p[0] sai thì đổi b⃗ thành vectơ không vuông góc.
+        // <span class=vec>a</span>=(x;y), <span class=vec>b</span>=(−y;x) luôn vuông góc: mệnh đề a là Đúng cố định,
+        // nên hiển thị theo p[0]: nếu p[0] sai thì đổi <span class=vec>b</span> thành vectơ không vuông góc.
         var bx = p[0] ? -y : -y + 1, by = x;
         var dot = x * bx + y * by;
-        stmts[1] = ['a⃗·b⃗ = ' + (p[1] ? dot : dot + 3) + '.', p[1]];
-        stmts[3] = ['|b⃗| = ' + (p[3] ? '√' + (bx * bx + by * by) : '√' + (bx * bx + by * by + 5)) + '.', p[3]];
+        stmts[1] = ['<span class=vec>a</span>·<span class=vec>b</span> = ' + (p[1] ? dot : dot + 3) + '.', p[1]];
+        stmts[3] = ['|<span class=vec>b</span>| = ' + (p[3] ? '√' + (bx * bx + by * by) : '√' + (bx * bx + by * by + 5)) + '.', p[3]];
         return tfQ('Điều kiện vuông góc',
-          'Cho a⃗ = ' + pt(x, y) + ' và b⃗ = ' + pt(bx, by) + '. Xét tính đúng sai của các mệnh đề sau:',
+          'Cho <span class=vec>a</span> = ' + pt(x, y) + ' và <span class=vec>b</span> = ' + pt(bx, by) + '. Xét tính đúng sai của các mệnh đề sau:',
           stmts,
-          'a⃗·b⃗ = ' + x + '·(' + bx + ') + ' + y + '·(' + by + ') = ' + dot + (dot === 0 ? ' nên a⃗ ⊥ b⃗' : ' ≠ 0 nên a⃗ không vuông góc với b⃗') + '; |b⃗| = √(' + (bx * bx + by * by) + '); vectơ cùng phương với a⃗ có dạng k·a⃗, chẳng hạn ' + pt(2 * x, 2 * y) + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + x + '·(' + bx + ') + ' + y + '·(' + by + ') = ' + dot + (dot === 0 ? ' nên <span class=vec>a</span> ⊥ <span class=vec>b</span>' : ' ≠ 0 nên <span class=vec>a</span> không vuông góc với <span class=vec>b</span>') + '; |<span class=vec>b</span>| = √(' + (bx * bx + by * by) + '); vectơ cùng phương với <span class=vec>a</span> có dạng k·<span class=vec>a</span>, chẳng hạn ' + pt(2 * x, 2 * y) + '.');
       }
     ],
     sa: [
@@ -682,18 +683,18 @@ var PART1 = (function () {
         var x1 = nz(-7, 7), y1 = nz(-7, 7), x2 = nz(-7, 7), y2 = nz(-7, 7);
         var d = x1 * x2 + y1 * y2;
         return saQ('Tích vô hướng theo tọa độ',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = ' + pt(x2, y2) + '. Tính a⃗·b⃗.',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = ' + pt(x2, y2) + '. Tính <span class=vec>a</span>·<span class=vec>b</span>.',
           d,
-          'a⃗·b⃗ = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + x1 + '·(' + x2 + ') + ' + y1 + '·(' + y2 + ') = ' + d + '.');
       },
       function () {
         var x1 = pick([-4, -2, -1, 1, 2, 4]), y1 = nz(-6, 6), y2 = pick([-2, -1, 1, 2]);
         var m = -(y1 * y2) / x1;
         if (!Number.isInteger(m)) { y1 = 2; y2 = 2; x1 = 2; m = -2; }
         return saQ('Điều kiện vuông góc',
-          'Cho a⃗ = ' + pt(x1, y1) + ' và b⃗ = (m; ' + y2 + '). Tìm m để a⃗ ⊥ b⃗.',
+          'Cho <span class=vec>a</span> = ' + pt(x1, y1) + ' và <span class=vec>b</span> = (m; ' + y2 + '). Tìm m để <span class=vec>a</span> ⊥ <span class=vec>b</span>.',
           m,
-          'a⃗ ⊥ b⃗ ⇔ ' + x1 + 'm + ' + y1 + '·(' + y2 + ') = 0 ⇔ m = ' + m + '.');
+          '<span class=vec>a</span> ⊥ <span class=vec>b</span> ⇔ ' + x1 + 'm + ' + y1 + '·(' + y2 + ') = 0 ⇔ m = ' + m + '.');
       },
       function () {
         var la = pick([3, 4, 5, 6, 8]), lb = pick([3, 4, 5, 6, 8]);
@@ -701,18 +702,18 @@ var PART1 = (function () {
         var plus = pick([0, 1]) === 0;
         var val2 = la * la + lb * lb + (plus ? 2 : -2) * la * lb * cs.c;
         return saQ('Độ dài vectơ tổng, hiệu',
-          'Cho hai vectơ a⃗, b⃗ có |a⃗| = ' + la + ', |b⃗| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Tính |a⃗ ' + (plus ? '+' : '−') + ' b⃗|².',
+          'Cho hai vectơ <span class=vec>a</span>, <span class=vec>b</span> có |<span class=vec>a</span>| = ' + la + ', |<span class=vec>b</span>| = ' + lb + ' và góc giữa chúng bằng ' + cs.ang + '°. Tính |<span class=vec>a</span> ' + (plus ? '+' : '−') + ' <span class=vec>b</span>|².',
           val2,
-          'a⃗·b⃗ = ' + la + '·' + lb + '·(' + cs.s + ') = ' + fmt(la * lb * cs.c) + ' nên |a⃗ ' + (plus ? '+' : '−') + ' b⃗|² = ' + (la * la) + ' ' + (plus ? '+' : '−') + ' 2·(' + fmt(la * lb * cs.c) + ') + ' + (lb * lb) + ' = ' + fmt(val2) + '.');
+          '<span class=vec>a</span>·<span class=vec>b</span> = ' + la + '·' + lb + '·(' + cs.s + ') = ' + fmt(la * lb * cs.c) + ' nên |<span class=vec>a</span> ' + (plus ? '+' : '−') + ' <span class=vec>b</span>|² = ' + (la * la) + ' ' + (plus ? '+' : '−') + ' 2·(' + fmt(la * lb * cs.c) + ') + ' + (lb * lb) + ' = ' + fmt(val2) + '.');
       },
       function () {
         var F = pick([30, 40, 50, 60, 80, 120]), s = pick([3, 4, 5, 6, 8, 10]);
         var cs = pick([{ ang: 0, c: 1, s: '1' }, { ang: 60, c: 0.5, s: '1/2' }, { ang: 90, c: 0, s: '0' }, { ang: 180, c: -1, s: '−1' }]);
         var A = F * s * cs.c;
         return saQ('Ứng dụng thực tế: công của lực',
-          'Một lực F⃗ có độ lớn ' + F + ' N làm vật dịch chuyển ' + s + ' m, góc giữa hướng của lực và hướng dịch chuyển bằng ' + cs.ang + '°. Tính công của lực (theo jun).',
+          'Một lực <span class=vec>F</span> có độ lớn ' + F + ' N làm vật dịch chuyển ' + s + ' m, góc giữa hướng của lực và hướng dịch chuyển bằng ' + cs.ang + '°. Tính công của lực (theo jun).',
           A,
-          'A = |F⃗|·|s⃗|·cos ' + cs.ang + '° = ' + F + '·' + s + '·(' + cs.s + ') = ' + fmt(A) + ' J.');
+          'A = |<span class=vec>F</span>|·|<span class=vec>s</span>|·cos ' + cs.ang + '° = ' + F + '·' + s + '·(' + cs.s + ') = ' + fmt(A) + ' J.');
       }
     ]
   },
@@ -1375,26 +1376,26 @@ function(){var w=ri(5,15),a=ri(1,5),S=(w+a)*(w+a);
 title:"Bài 19 · Phương trình đường thẳng",
 desc:"Vectơ chỉ phương, vectơ pháp tuyến, phương trình tham số và phương trình tổng quát của đường thẳng trong mặt phẳng tọa độ.",
 theory:`<h3>1. Vectơ chỉ phương và phương trình tham số</h3>
-<p>Vectơ <span class="fx">u⃗ ≠ 0⃗</span> được gọi là <b>vectơ chỉ phương</b> của đường thẳng Δ nếu giá của <span class="fx">u⃗</span> song song hoặc trùng với Δ. Mọi vectơ khác 0 cùng phương với <span class="fx">u⃗</span> cũng là vectơ chỉ phương của Δ.</p>
-<p>Đường thẳng Δ đi qua điểm <span class="fx">M₀(x₀; y₀)</span> và có vectơ chỉ phương <span class="fx">u⃗ = (a; b)</span> (với <span class="fx">a² + b² ≠ 0</span>) có <b>phương trình tham số</b>:</p>
+<p>Vectơ <span class="fx"><span class=vec>u</span> ≠ <span class=vec>0</span></span> được gọi là <b>vectơ chỉ phương</b> của đường thẳng Δ nếu giá của <span class="fx"><span class=vec>u</span></span> song song hoặc trùng với Δ. Mọi vectơ khác <span class=vec>0</span> cùng phương với <span class="fx"><span class=vec>u</span></span> cũng là vectơ chỉ phương của Δ.</p>
+<p>Đường thẳng Δ đi qua điểm <span class="fx">M₀(x₀; y₀)</span> và có vectơ chỉ phương <span class="fx"><span class=vec>u</span> = (a; b)</span> (với <span class="fx">a² + b² ≠ 0</span>) có <b>phương trình tham số</b>:</p>
 <div class="formula">x = x₀ + at, &nbsp; y = y₀ + bt &nbsp; (t ∈ ℝ)</div>
 <p>Mỗi giá trị của tham số <span class="fx">t</span> cho một điểm thuộc Δ và ngược lại.</p>
 <h3>2. Vectơ pháp tuyến và phương trình tổng quát</h3>
-<p>Vectơ <span class="fx">n⃗ ≠ 0⃗</span> được gọi là <b>vectơ pháp tuyến</b> của Δ nếu giá của <span class="fx">n⃗</span> vuông góc với Δ. Nếu <span class="fx">u⃗ = (a; b)</span> là vectơ chỉ phương thì <span class="fx">n⃗ = (−b; a)</span> (hoặc <span class="fx">(b; −a)</span>) là vectơ pháp tuyến, và ngược lại.</p>
-<p>Đường thẳng Δ đi qua <span class="fx">M₀(x₀; y₀)</span> và có vectơ pháp tuyến <span class="fx">n⃗ = (a; b)</span> có phương trình <span class="fx">a(x − x₀) + b(y − y₀) = 0</span>, tức <b>phương trình tổng quát</b>:</p>
+<p>Vectơ <span class="fx"><span class=vec>n</span> ≠ <span class=vec>0</span></span> được gọi là <b>vectơ pháp tuyến</b> của Δ nếu giá của <span class="fx"><span class=vec>n</span></span> vuông góc với Δ. Nếu <span class="fx"><span class=vec>u</span> = (a; b)</span> là vectơ chỉ phương thì <span class="fx"><span class=vec>n</span> = (−b; a)</span> (hoặc <span class="fx">(b; −a)</span>) là vectơ pháp tuyến, và ngược lại.</p>
+<p>Đường thẳng Δ đi qua <span class="fx">M₀(x₀; y₀)</span> và có vectơ pháp tuyến <span class="fx"><span class=vec>n</span> = (a; b)</span> có phương trình <span class="fx">a(x − x₀) + b(y − y₀) = 0</span>, tức <b>phương trình tổng quát</b>:</p>
 <div class="formula">ax + by + c = 0 &nbsp; (a² + b² ≠ 0), &nbsp; trong đó c = −ax₀ − by₀</div>
-<p>Ngược lại, mọi phương trình dạng <span class="fx">ax + by + c = 0</span> với <span class="fx">a² + b² ≠ 0</span> đều là phương trình của một đường thẳng có vectơ pháp tuyến <span class="fx">n⃗ = (a; b)</span> và vectơ chỉ phương <span class="fx">u⃗ = (−b; a)</span>. Điểm <span class="fx">M(x₁; y₁)</span> thuộc Δ khi và chỉ khi <span class="fx">ax₁ + by₁ + c = 0</span>.</p>
+<p>Ngược lại, mọi phương trình dạng <span class="fx">ax + by + c = 0</span> với <span class="fx">a² + b² ≠ 0</span> đều là phương trình của một đường thẳng có vectơ pháp tuyến <span class="fx"><span class=vec>n</span> = (a; b)</span> và vectơ chỉ phương <span class="fx"><span class=vec>u</span> = (−b; a)</span>. Điểm <span class="fx">M(x₁; y₁)</span> thuộc Δ khi và chỉ khi <span class="fx">ax₁ + by₁ + c = 0</span>.</p>
 <h3>3. Hệ số góc và các trường hợp đặc biệt</h3>
-<p>Nếu <span class="fx">b ≠ 0</span>, phương trình tổng quát đưa được về <span class="fx">y = kx + m</span> với <b>hệ số góc</b> <span class="fx">k = ${fr("−a","b")}</span>. Đường thẳng qua hai điểm <span class="fx">A, B</span> nhận vectơ <span class="fx">AB⃗</span> làm vectơ chỉ phương. Đường thẳng song song hoặc trùng với trục <span class="fx">Ox</span> có phương trình <span class="fx">y = m</span>; song song hoặc trùng với trục <span class="fx">Oy</span> có phương trình <span class="fx">x = m</span>. Hai đường thẳng vuông góc khi hai vectơ pháp tuyến (hoặc hai vectơ chỉ phương) của chúng vuông góc, tức tích vô hướng bằng 0.</p>
+<p>Nếu <span class="fx">b ≠ 0</span>, phương trình tổng quát đưa được về <span class="fx">y = kx + m</span> với <b>hệ số góc</b> <span class="fx">k = ${fr("−a","b")}</span>. Đường thẳng qua hai điểm <span class="fx">A, B</span> nhận vectơ <span class="fx"><span class=vec>AB</span></span> làm vectơ chỉ phương. Đường thẳng song song hoặc trùng với trục <span class="fx">Ox</span> có phương trình <span class="fx">y = m</span>; song song hoặc trùng với trục <span class="fx">Oy</span> có phương trình <span class="fx">x = m</span>. Hai đường thẳng vuông góc khi hai vectơ pháp tuyến (hoặc hai vectơ chỉ phương) của chúng vuông góc, tức tích vô hướng bằng 0.</p>
 <div class="note">Muốn lập phương trình đường thẳng cần biết một điểm thuộc đường thẳng và một vectơ chỉ phương (để viết phương trình tham số) hoặc một vectơ pháp tuyến (để viết phương trình tổng quát).</div>`,
 examples:[
 {title:"Ví dụ 1 · Lập phương trình tham số và tổng quát",
-body:`<p>Cho đường thẳng Δ đi qua A(1; −2) và có vectơ chỉ phương u⃗ = (3; 4). Viết phương trình tham số và phương trình tổng quát của Δ.</p>`,
-sol:`<p>Phương trình tham số: x = 1 + 3t, y = −2 + 4t (t ∈ ℝ).</p><p>Vectơ pháp tuyến n⃗ = (−4; 3) nên phương trình tổng quát là −4(x − 1) + 3(y + 2) = 0, tức −4x + 3y + 10 = 0.</p><p class="ans">Δ: {x = 1 + 3t; y = −2 + 4t} và −4x + 3y + 10 = 0.</p>`},
+body:`<p>Cho đường thẳng Δ đi qua A(1; −2) và có vectơ chỉ phương <span class=vec>u</span> = (3; 4). Viết phương trình tham số và phương trình tổng quát của Δ.</p>`,
+sol:`<p>Phương trình tham số: x = 1 + 3t, y = −2 + 4t (t ∈ ℝ).</p><p>Vectơ pháp tuyến <span class=vec>n</span> = (−4; 3) nên phương trình tổng quát là −4(x − 1) + 3(y + 2) = 0, tức −4x + 3y + 10 = 0.</p><p class="ans">Δ: {x = 1 + 3t; y = −2 + 4t} và −4x + 3y + 10 = 0.</p>`},
 {title:"Ví dụ 2 · Đường thẳng qua hai điểm, ứng dụng thực tế",
 body:`<p>Trên bản đồ tọa độ (đơn vị km), một con đường thẳng đi qua hai điểm A(0; 2) và B(4; 5). Viết phương trình tổng quát của đường thẳng chứa con đường và cho biết điểm C(8; 8) có nằm trên con đường đó không.</p>`,
-sol:`<p>Vectơ chỉ phương AB⃗ = (4; 3), vectơ pháp tuyến n⃗ = (−3; 4). Phương trình: −3(x − 0) + 4(y − 2) = 0, tức −3x + 4y − 8 = 0.</p><p>Thay C(8; 8): −24 + 32 − 8 = 0 nên C thuộc đường thẳng.</p><p class="ans">−3x + 4y − 8 = 0; điểm C nằm trên con đường.</p>`}],
-sim:{type:"line",title:"Mô phỏng: đường thẳng qua điểm cố định với vectơ chỉ phương thay đổi",desc:"Kéo hai thanh trượt để thay đổi hai thành phần của vectơ chỉ phương u⃗ = (a; b); quan sát hướng của đường thẳng và phương trình tham số tương ứng.",labels:["Thành phần a của u⃗","Thành phần b của u⃗"]},
+sol:`<p>Vectơ chỉ phương <span class=vec>AB</span> = (4; 3), vectơ pháp tuyến <span class=vec>n</span> = (−3; 4). Phương trình: −3(x − 0) + 4(y − 2) = 0, tức −3x + 4y − 8 = 0.</p><p>Thay C(8; 8): −24 + 32 − 8 = 0 nên C thuộc đường thẳng.</p><p class="ans">−3x + 4y − 8 = 0; điểm C nằm trên con đường.</p>`}],
+sim:{type:"line",title:"Mô phỏng: đường thẳng qua điểm cố định với vectơ chỉ phương thay đổi",desc:"Kéo hai thanh trượt để thay đổi hai thành phần của vectơ chỉ phương <span class=vec>u</span> = (a; b); quan sát hướng của đường thẳng và phương trình tham số tương ứng.",labels:["Thành phần a của <span class=vec>u</span>","Thành phần b của <span class=vec>u</span>"]},
 mcq:[
 function(){var a=pick([-4,-3,-2,2,3,4]),b=pick([-5,-2,1,3,5]),x0=ri(-3,3),y0=ri(-3,3);
  if(Math.abs(a)===Math.abs(b))b=b+1;
@@ -1403,12 +1404,12 @@ function(){var pr=pick([[2,3],[3,-1],[-4,2],[5,2],[-3,4],[2,-5]]),a=pr[0],b=pr[1
  return mcq("Phương trình tổng quát","Đường thẳng "+p2eq(a,b,c)+" có một vectơ pháp tuyến là:",p2pt(a,b),[p2pt(-b,a),p2pt(b,a),p2pt(a,-b)],"Phương trình ax + by + c = 0 có vectơ pháp tuyến (a; b) = "+p2pt(a,b)+".");},
 function(){var pr=pick([[2,3],[3,-1],[-2,4],[3,2],[-3,4],[2,-4]]),a=pr[0],b=pr[1],x0=ri(1,4),y0=ri(1,4),c=-a*x0-b*y0;
  if(c===0){x0=x0+1;c=-a*x0-b*y0;}
- return mcq("Lập phương trình đường thẳng","Phương trình tổng quát của đường thẳng đi qua điểm "+p2pt(x0,y0)+" và có vectơ pháp tuyến n⃗ = "+p2pt(a,b)+" là:",p2eq(a,b,c),[p2eq(a,b,c+4),p2eq(a,b,c-4),p2eq(b,a,c)],"Phương trình có dạng "+fmt(a)+"(x − "+fmt(x0)+") "+p2s(b)+"(y − "+fmt(y0)+") = 0, khai triển được "+p2eq(a,b,c)+".");},
+ return mcq("Lập phương trình đường thẳng","Phương trình tổng quát của đường thẳng đi qua điểm "+p2pt(x0,y0)+" và có vectơ pháp tuyến <span class=vec>n</span> = "+p2pt(a,b)+" là:",p2eq(a,b,c),[p2eq(a,b,c+4),p2eq(a,b,c-4),p2eq(b,a,c)],"Phương trình có dạng "+fmt(a)+"(x − "+fmt(x0)+") "+p2s(b)+"(y − "+fmt(y0)+") = 0, khai triển được "+p2eq(a,b,c)+".");},
 function(){var b=pick([1,2,-1,-2]),k=pick([-3,-2,2,3,4]),a=-k*b,c=ri(-5,5);
  return mcqNum("Hệ số góc","Hệ số góc của đường thẳng "+p2eq(a,b,c)+" bằng:",k,[-k,a/b,k+2],"Hệ số góc k = −a/b = "+fmt(k)+".");},
 function(){var x0=ri(-3,2),y0=ri(-3,2),dx=pick([-4,-3,2,4,5]),dy=pick([-3,-1,2,3]);
  if(Math.abs(dx)===Math.abs(dy))dy=dy+1;
- return mcq("Đường thẳng qua hai điểm","Đường thẳng đi qua hai điểm A"+p2pt(x0,y0)+" và B"+p2pt(x0+dx,y0+dy)+" có một vectơ chỉ phương là:",p2pt(dx,dy),[p2pt(-dy,dx),p2pt(dy,dx),p2pt(dx,-dy)],"Vectơ AB⃗ = "+p2pt(dx,dy)+" là một vectơ chỉ phương của đường thẳng AB.");},
+ return mcq("Đường thẳng qua hai điểm","Đường thẳng đi qua hai điểm A"+p2pt(x0,y0)+" và B"+p2pt(x0+dx,y0+dy)+" có một vectơ chỉ phương là:",p2pt(dx,dy),[p2pt(-dy,dx),p2pt(dy,dx),p2pt(dx,-dy)],"Vectơ <span class=vec>AB</span> = "+p2pt(dx,dy)+" là một vectơ chỉ phương của đường thẳng AB.");},
 function(){var x0=ri(-2,3),y0=ri(-2,3),vx=pick([2,3,4]),vy=pick([-2,1,3]),t=ri(2,5);
  return mcqNum("Ứng dụng thực tế","Một thiết bị bay không người lái chuyển động thẳng đều trên mặt phẳng tọa độ (đơn vị km): lúc t = 0 nó ở vị trí "+p2pt(x0,y0)+", sau mỗi giờ hoành độ tăng "+fmt(vx)+" km và tung độ thay đổi "+fmt(vy)+" km. Hoành độ của thiết bị sau "+fmt(t)+" giờ là:",x0+vx*t,[x0+vy*t,x0+vx*(t+1),vx*t],"Phương trình tham số của quỹ đạo: x = "+fmt(x0)+" + "+fmt(vx)+"t, y = "+fmt(y0)+" "+p2s(vy)+"t. Với t = "+fmt(t)+", hoành độ bằng "+fmt(x0+vx*t)+" km."," km");}
 ],
@@ -1416,14 +1417,14 @@ tf:[
 function(){var x0=ri(-3,3),y0=ri(-3,3),a=pick([2,3,4]),b=pick([-3,-1,2]);
  return tfQ("Phương trình tham số","Cho đường thẳng Δ có phương trình tham số x = "+fmt(x0)+" + "+fmt(a)+"t, y = "+fmt(y0)+" "+p2s(b)+"t (t ∈ ℝ). Xét tính đúng sai của các mệnh đề sau:",
  [["Δ đi qua điểm "+p2pt(x0,y0),true],
-  ["Δ có vectơ chỉ phương u⃗ = "+p2pt(a,b),true],
-  ["Δ có vectơ pháp tuyến n⃗ = "+p2pt(a,b),false],
+  ["Δ có vectơ chỉ phương <span class=vec>u</span> = "+p2pt(a,b),true],
+  ["Δ có vectơ pháp tuyến <span class=vec>n</span> = "+p2pt(a,b),false],
   ["Điểm "+p2pt(x0+a,y0-b)+" thuộc Δ",false]],
  "Khi t = 0 được điểm "+p2pt(x0,y0)+"; khi t = 1 được điểm "+p2pt(x0+a,y0+b)+". Vectơ pháp tuyến là "+p2pt(-b,a)+", không phải "+p2pt(a,b)+".");},
 function(){var a=pick([2,3]),b=pick([1,4]),x0=ri(1,3),y0=ri(1,3),c=-a*x0-b*y0;
  return tfQ("Phương trình tổng quát","Cho đường thẳng Δ: "+p2eq(a,b,c)+". Xét tính đúng sai của các mệnh đề sau:",
- [["Δ có vectơ pháp tuyến n⃗ = "+p2pt(a,b),true],
-  ["Δ có vectơ chỉ phương u⃗ = "+p2pt(-b,a),true],
+ [["Δ có vectơ pháp tuyến <span class=vec>n</span> = "+p2pt(a,b),true],
+  ["Δ có vectơ chỉ phương <span class=vec>u</span> = "+p2pt(-b,a),true],
   ["Điểm "+p2pt(x0,y0+1)+" thuộc Δ",false],
   ["Hệ số góc của Δ bằng "+fracStr(a,b),false]],
  "Hệ số góc k = −a/b = "+fracStr(-a,b)+". Thay điểm "+p2pt(x0,y0+1)+" vào phương trình được vế trái bằng "+fmt(b)+" ≠ 0 nên điểm không thuộc Δ.");},
@@ -1437,7 +1438,7 @@ function(){var x0=ri(0,3),y0=ri(0,3),vx=pick([3,4]),vy=pick([1,2]),t=ri(2,4);
 ],
 sa:[
 function(){var a=pick([-3,-2,2,3,4]),b=pick([-4,-1,2,3]),x0=ri(-3,4),y0=ri(-3,4),c=-a*x0-b*y0;
- return saQ("Lập phương trình đường thẳng","Đường thẳng đi qua điểm "+p2pt(x0,y0)+" và có vectơ pháp tuyến n⃗ = "+p2pt(a,b)+" có phương trình "+poly([[a,"x"],[b,"y"]])+" + c = 0. Giá trị của c là:",c,"c = −ax₀ − by₀ = −("+fmt(a)+")·("+fmt(x0)+") − ("+fmt(b)+")·("+fmt(y0)+") = "+fmt(c)+".");},
+ return saQ("Lập phương trình đường thẳng","Đường thẳng đi qua điểm "+p2pt(x0,y0)+" và có vectơ pháp tuyến <span class=vec>n</span> = "+p2pt(a,b)+" có phương trình "+poly([[a,"x"],[b,"y"]])+" + c = 0. Giá trị của c là:",c,"c = −ax₀ − by₀ = −("+fmt(a)+")·("+fmt(x0)+") − ("+fmt(b)+")·("+fmt(y0)+") = "+fmt(c)+".");},
 function(){var b=pick([1,2,-2]),k=pick([-4,-3,2,3,5]),a=-k*b,c=ri(-6,6);
  return saQ("Hệ số góc","Hệ số góc của đường thẳng "+p2eq(a,b,c)+" bằng:",k,"k = −a/b = "+fmt(k)+".");},
 function(){var a=pick([2,3,-2]),b=pick([1,2,-1]),m=ri(-4,6),y0=ri(-3,4),c=-a*m-b*y0;
@@ -1456,9 +1457,9 @@ theory:`<h3>1. Vị trí tương đối của hai đường thẳng</h3>
 <li>Nếu hệ có vô số nghiệm thì Δ₁ và Δ₂ <b>trùng nhau</b>.</li></ul>
 <p>Khi các hệ số ở mẫu đều khác 0, có thể xét tỉ lệ: <span class="fx">${fr("a₁","a₂")} ≠ ${fr("b₁","b₂")}</span> thì hai đường thẳng cắt nhau; <span class="fx">${fr("a₁","a₂")} = ${fr("b₁","b₂")} ≠ ${fr("c₁","c₂")}</span> thì song song; <span class="fx">${fr("a₁","a₂")} = ${fr("b₁","b₂")} = ${fr("c₁","c₂")}</span> thì trùng nhau. Nếu có hệ số bằng 0, hãy xét trực tiếp hệ phương trình hoặc tính cùng phương của hai vectơ pháp tuyến.</p>
 <h3>2. Góc giữa hai đường thẳng</h3>
-<p>Góc giữa hai đường thẳng là góc nhọn hoặc góc vuông tạo bởi chúng, kí hiệu <span class="fx">(Δ₁, Δ₂)</span>, lấy giá trị từ <span class="fx">0°</span> đến <span class="fx">90°</span>. Nếu <span class="fx">n₁⃗ = (a₁; b₁), n₂⃗ = (a₂; b₂)</span> là hai vectơ pháp tuyến thì:</p>
+<p>Góc giữa hai đường thẳng là góc nhọn hoặc góc vuông tạo bởi chúng, kí hiệu <span class="fx">(Δ₁, Δ₂)</span>, lấy giá trị từ <span class="fx">0°</span> đến <span class="fx">90°</span>. Nếu <span class="fx"><span class=vec>n<sub>1</sub></span> = (a₁; b₁), <span class=vec>n<sub>2</sub></span> = (a₂; b₂)</span> là hai vectơ pháp tuyến thì:</p>
 <div class="formula">cos(Δ₁, Δ₂) = ${fr("|a₁a₂ + b₁b₂|","√(a₁² + b₁²) · √(a₂² + b₂²)")}</div>
-<p>Đặc biệt, <span class="fx">Δ₁ ⊥ Δ₂ ⇔ a₁a₂ + b₁b₂ = 0</span>; <span class="fx">Δ₁</span> song song hoặc trùng <span class="fx">Δ₂</span> khi <span class="fx">n₁⃗, n₂⃗</span> cùng phương, và khi đó góc giữa chúng bằng <span class="fx">0°</span>.</p>
+<p>Đặc biệt, <span class="fx">Δ₁ ⊥ Δ₂ ⇔ a₁a₂ + b₁b₂ = 0</span>; <span class="fx">Δ₁</span> song song hoặc trùng <span class="fx">Δ₂</span> khi <span class="fx"><span class=vec>n<sub>1</sub></span>, <span class=vec>n<sub>2</sub></span></span> cùng phương, và khi đó góc giữa chúng bằng <span class="fx">0°</span>.</p>
 <h3>3. Khoảng cách từ một điểm đến một đường thẳng</h3>
 <p>Khoảng cách từ điểm <span class="fx">M₀(x₀; y₀)</span> đến đường thẳng <span class="fx">Δ: ax + by + c = 0</span> là độ dài đoạn vuông góc kẻ từ <span class="fx">M₀</span> tới Δ, kí hiệu <span class="fx">d(M₀, Δ)</span>:</p>
 <div class="formula">d(M₀, Δ) = ${fr("|ax₀ + by₀ + c|","√(a² + b²)")}</div>
@@ -1532,7 +1533,7 @@ theory:`<h3>1. Phương trình đường tròn</h3>
 <h3>3. Vị trí của điểm và đường thẳng đối với đường tròn</h3>
 <p>Với đường tròn tâm <span class="fx">I</span>, bán kính <span class="fx">R</span>: điểm <span class="fx">M</span> nằm trong, nằm trên, nằm ngoài đường tròn lần lượt khi <span class="fx">IM &lt; R, IM = R, IM &gt; R</span>. Đường thẳng Δ cắt đường tròn tại hai điểm, tiếp xúc với đường tròn, không có điểm chung với đường tròn lần lượt khi <span class="fx">d(I, Δ) &lt; R, d(I, Δ) = R, d(I, Δ) &gt; R</span>.</p>
 <h3>4. Tiếp tuyến của đường tròn</h3>
-<p>Tiếp tuyến của đường tròn tại điểm <span class="fx">M₀(x₀; y₀)</span> thuộc đường tròn là đường thẳng đi qua <span class="fx">M₀</span> và vuông góc với bán kính <span class="fx">IM₀</span>, nên nhận vectơ <span class="fx">IM₀⃗</span> làm vectơ pháp tuyến. Nếu đường tròn có phương trình <span class="fx">(x − a)² + (y − b)² = R²</span> thì tiếp tuyến tại <span class="fx">M₀</span> có phương trình <span class="fx">(x₀ − a)(x − x₀) + (y₀ − b)(y − y₀) = 0</span>.</p>
+<p>Tiếp tuyến của đường tròn tại điểm <span class="fx">M₀(x₀; y₀)</span> thuộc đường tròn là đường thẳng đi qua <span class="fx">M₀</span> và vuông góc với bán kính <span class="fx">IM₀</span>, nên nhận vectơ <span class="fx"><span class=vec>IM<sub>0</sub></span></span> làm vectơ pháp tuyến. Nếu đường tròn có phương trình <span class="fx">(x − a)² + (y − b)² = R²</span> thì tiếp tuyến tại <span class="fx">M₀</span> có phương trình <span class="fx">(x₀ − a)(x − x₀) + (y₀ − b)(y − y₀) = 0</span>.</p>
 <div class="note">Muốn viết phương trình đường tròn cần xác định tâm và bán kính; muốn kiểm tra một phương trình có phải phương trình đường tròn hay không, hãy đưa về dạng x² + y² − 2ax − 2by + c = 0 rồi xét dấu của a² + b² − c.</div>`,
 examples:[
 {title:"Ví dụ 1 · Tâm và bán kính từ phương trình dạng tổng quát",
@@ -1540,7 +1541,7 @@ body:`<p>Tìm tâm và bán kính của đường tròn có phương trình x² 
 sol:`<p>Viết lại: (x − 2)² + (y + 3)² = 4 + 9 + 3 = 16.</p><p class="ans">Tâm I(2; −3), bán kính R = 4.</p>`},
 {title:"Ví dụ 2 · Tiếp tuyến và ứng dụng thực tế",
 body:`<p>Một trạm phát sóng đặt tại I(1; 2) trên bản đồ tọa độ (đơn vị km), vùng phủ sóng là hình tròn bán kính 5 km. Viết phương trình đường tròn biên của vùng phủ sóng. Điểm M(4; 6) có nằm trên biên không? Viết phương trình tiếp tuyến của đường tròn tại M.</p>`,
-sol:`<p>Phương trình đường tròn: (x − 1)² + (y − 2)² = 25. Ta có IM = √(3² + 4²) = 5 nên M nằm trên biên.</p><p>Tiếp tuyến tại M nhận IM⃗ = (3; 4) làm vectơ pháp tuyến: 3(x − 4) + 4(y − 6) = 0, tức 3x + 4y − 36 = 0.</p><p class="ans">(x − 1)² + (y − 2)² = 25; M thuộc đường tròn; tiếp tuyến 3x + 4y − 36 = 0.</p>`}],
+sol:`<p>Phương trình đường tròn: (x − 1)² + (y − 2)² = 25. Ta có IM = √(3² + 4²) = 5 nên M nằm trên biên.</p><p>Tiếp tuyến tại M nhận <span class=vec>IM</span> = (3; 4) làm vectơ pháp tuyến: 3(x − 4) + 4(y − 6) = 0, tức 3x + 4y − 36 = 0.</p><p class="ans">(x − 1)² + (y − 2)² = 25; M thuộc đường tròn; tiếp tuyến 3x + 4y − 36 = 0.</p>`}],
 sim:{type:"circle",title:"Mô phỏng: đường tròn tâm I với bán kính thay đổi",desc:"Kéo hai thanh trượt để thay đổi hoành độ của tâm và bán kính; quan sát phương trình đường tròn tương ứng.",labels:["Hoành độ a của tâm I","Bán kính R"]},
 mcq:[
 function(){var pr=pick([[2,3],[-3,1],[4,-2],[-2,-5],[5,2],[1,-4]]),a=pr[0],b=pr[1],R=ri(2,8);
@@ -1556,7 +1557,7 @@ function(){var a=ri(1,3),b=ri(1,3),c=a*a+b*b-ri(1,5),cBad=a*a+b*b+ri(1,5);
   "Chỉ một phương trình có dạng x² + y² − 2ax − 2by + c = 0 với a² + b² − c &gt; 0. Phương trình còn lại cùng dạng đó có a² + b² − c &lt; 0; hai phương trình kia không đúng dạng (hệ số của x², y² khác nhau hoặc có số hạng xy).");},
 function(){var a=ri(-2,3),b=ri(-2,3),dx=pick([3,4,-3]),dy=dx===3||dx===-3?4:3;if(pick([0,1]))dy=-dy;
  var mx=a+dx,my=b+dy,c=-dx*mx-dy*my;
- return mcq("Tiếp tuyến của đường tròn","Tiếp tuyến của đường tròn "+p2sq("x",a)+" + "+p2sq("y",b)+" = 25 tại điểm M"+p2pt(mx,my)+" có phương trình là:",p2eq(dx,dy,c),[p2eq(dx,dy,-c),p2eq(-dy,dx,c),p2eq(dx,dy,c+2*dx)],"Tiếp tuyến qua M"+p2pt(mx,my)+" và nhận IM⃗ = "+p2pt(dx,dy)+" làm vectơ pháp tuyến: "+fmt(dx)+"(x "+p2s(-mx)+") "+p2s(dy)+"(y "+p2s(-my)+") = 0, tức "+p2eq(dx,dy,c)+".");},
+ return mcq("Tiếp tuyến của đường tròn","Tiếp tuyến của đường tròn "+p2sq("x",a)+" + "+p2sq("y",b)+" = 25 tại điểm M"+p2pt(mx,my)+" có phương trình là:",p2eq(dx,dy,c),[p2eq(dx,dy,-c),p2eq(-dy,dx,c),p2eq(dx,dy,c+2*dx)],"Tiếp tuyến qua M"+p2pt(mx,my)+" và nhận <span class=vec>IM</span> = "+p2pt(dx,dy)+" làm vectơ pháp tuyến: "+fmt(dx)+"(x "+p2s(-mx)+") "+p2s(dy)+"(y "+p2s(-my)+") = 0, tức "+p2eq(dx,dy,c)+".");},
 function(){var a=ri(-2,3),b=ri(-2,3),R=pick([5,6,10]),k=pick([0,1,2]),d=R===5?pick([3,5,7]):(R===6?pick([4,6,8]):pick([6,10,13]));
  var pos=d<R?"Nằm trong đường tròn":(d===R?"Nằm trên đường tròn":"Nằm ngoài đường tròn");
  var others=["Nằm trong đường tròn","Nằm trên đường tròn","Nằm ngoài đường tròn"].filter(function(s){return s!==pos;});
@@ -1958,12 +1959,12 @@ var ctx=cv.getContext("2d"),W=cv.width,H=cv.height,ox=W/2,oy=H/2,sc=42;ctx.clear
 for(var gx=-10;gx<=10;gx++){ctx.beginPath();ctx.moveTo(ox+gx*sc,20);ctx.lineTo(ox+gx*sc,H-20);ctx.stroke();ctx.beginPath();ctx.moveTo(30,oy+gx*sc);ctx.lineTo(W-30,oy+gx*sc);ctx.stroke();}
 ctx.strokeStyle="#cfe6ff";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(30,oy);ctx.lineTo(W-30,oy);ctx.moveTo(ox,20);ctx.lineTo(ox,H-20);ctx.stroke();ctx.fillStyle="#fff";ctx.font="700 20px sans-serif";ctx.fillText("x",W-48,oy-12);ctx.fillText("y",ox+12,42);ctx.fillText("O",ox+8,oy+24);
 function X(x){return ox+x*sc;}function Y(y){return oy-y*sc;}
-function arrow(x1,y1,x2,y2,color,label){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(x1),Y(y1));ctx.lineTo(X(x2),Y(y2));ctx.stroke();var ang=Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1));ctx.beginPath();ctx.moveTo(X(x2),Y(y2));ctx.lineTo(X(x2)-14*Math.cos(ang-0.42),Y(y2)-14*Math.sin(ang-0.42));ctx.lineTo(X(x2)-14*Math.cos(ang+0.42),Y(y2)-14*Math.sin(ang+0.42));ctx.closePath();ctx.fill();if(label)ctx.fillText(label,X(x2)+10,Y(y2)-10);}
+function arrow(x1,y1,x2,y2,color,label){ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(x1),Y(y1));ctx.lineTo(X(x2),Y(y2));ctx.stroke();var ang=Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1));ctx.beginPath();ctx.moveTo(X(x2),Y(y2));ctx.lineTo(X(x2)-14*Math.cos(ang-0.42),Y(y2)-14*Math.sin(ang-0.42));ctx.lineTo(X(x2)-14*Math.cos(ang+0.42),Y(y2)-14*Math.sin(ang+0.42));ctx.closePath();ctx.fill();if(label){var plain=label.replace(/\u20d7/g,""),lx=X(x2)+10,ly=Y(y2)-10;ctx.fillText(plain,lx,ly);ctx.strokeStyle=color;ctx.lineWidth=2.4;var cx=lx;plain.split("+").forEach(function(part){var w=ctx.measureText(part).width;ctx.beginPath();ctx.moveTo(cx,ly-24);ctx.lineTo(cx+w-2,ly-24);ctx.stroke();ctx.beginPath();ctx.moveTo(cx+w+4,ly-24);ctx.lineTo(cx+w-4,ly-28);ctx.lineTo(cx+w-4,ly-20);ctx.closePath();ctx.fill();cx+=w+ctx.measureText("+").width;});}}
 function curve(fn,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();var started=false;for(var x=-8;x<=8;x+=0.08){var y=fn(x);if(!isFinite(y)||y<-7||y>7){started=false;continue;}if(!started){ctx.moveTo(X(x),Y(y));started=true;}else ctx.lineTo(X(x),Y(y));}ctx.stroke();}
 function line(p,q,color){ctx.strokeStyle=color;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(p[0]),Y(p[1]));ctx.lineTo(X(q[0]),Y(q[1]));ctx.stroke();}
 var type=LESSONS[currentLesson].sim.type,read="";
-if(type==="vector"){arrow(0,0,a,b,"#ffe45c","u⃗");arrow(0,0,b,a,"#57c8ff","v⃗");arrow(0,0,a+b,a+b,"#5df0a5","u⃗+v⃗");read="u⃗ = ("+fmt(a)+"; "+fmt(b)+"), v⃗ = ("+fmt(b)+"; "+fmt(a)+") nên u⃗ + v⃗ = ("+fmt(a+b)+"; "+fmt(a+b)+").";}
-else if(type==="dot"){arrow(0,0,4,1,"#ffe45c","a⃗");arrow(0,0,a,b,"#57c8ff","b⃗");var d=4*a+b,na=Math.sqrt(17),nb=Math.sqrt(a*a+b*b);read="a⃗·b⃗ = <b>"+fmt(d)+"</b>"+(Math.abs(d)<1e-9?". Hai vectơ vuông góc.":d>0?". Góc giữa hai vectơ là góc nhọn.":". Góc giữa hai vectơ là góc tù.");}
+if(type==="vector"){arrow(0,0,a,b,"#ffe45c","u⃗");arrow(0,0,b,a,"#57c8ff","v⃗");arrow(0,0,a+b,a+b,"#5df0a5","u⃗+v⃗");read="<span class=vec>u</span> = ("+fmt(a)+"; "+fmt(b)+"), <span class=vec>v</span> = ("+fmt(b)+"; "+fmt(a)+") nên <span class=vec>u</span> + <span class=vec>v</span> = ("+fmt(a+b)+"; "+fmt(a+b)+").";}
+else if(type==="dot"){arrow(0,0,4,1,"#ffe45c","a⃗");arrow(0,0,a,b,"#57c8ff","b⃗");var d=4*a+b,na=Math.sqrt(17),nb=Math.sqrt(a*a+b*b);read="<span class=vec>a</span>·<span class=vec>b</span> = <b>"+fmt(d)+"</b>"+(Math.abs(d)<1e-9?". Hai vectơ vuông góc.":d>0?". Góc giữa hai vectơ là góc nhọn.":". Góc giữa hai vectơ là góc tù.");}
 else if(type==="func"||type==="parabola"||type==="sign"){curve(function(x){return a===0?b:0.35*a*x*x+b;},"#ffe45c");read="Đồ thị y = "+fmt(0.35*a)+"x² "+(b<0?"− "+fmt(-b):"+ "+fmt(b))+". "+(a>0?"Parabol mở lên trên.":a<0?"Parabol mở xuống dưới.":"Hệ số của x² bằng 0 nên đồ thị là đường thẳng nằm ngang.");}
 else if(type==="equation"){curve(function(x){return Math.sqrt(Math.max(0,9-x*x));},"#57c8ff");curve(function(x){return -Math.sqrt(Math.max(0,9-x*x));},"#57c8ff");line([-8,a],[8,a],"#ffe45c");read="Đường thẳng y = "+fmt(a)+" cắt đường tròn x² + y² = 9 tại "+(Math.abs(a)<3?"2 điểm":Math.abs(a)===3?"1 điểm (tiếp xúc)":"0 điểm")+". Khi đặt ẩn phụ phải kèm điều kiện của ẩn phụ.";}
 else if(type==="line"||type==="angleDist"){line([-8,a*(-8)/4+b],[8,a*8/4+b],"#ffe45c");line([-8,-a*(-8)/4-b],[8,-a*8/4-b],"#57c8ff");ctx.fillStyle="#ff5d6c";ctx.beginPath();ctx.arc(X(3),Y(3),8,0,7);ctx.fill();ctx.fillText("M",X(3)+12,Y(3)-10);var den=Math.sqrt((a/4)*(a/4)+1);read="Khoảng cách từ M(3; 3) đến đường thẳng màu vàng xấp xỉ <b>"+fmt(Math.abs(a*3/4-b+ -3)/den)+"</b> đơn vị độ dài.";}
